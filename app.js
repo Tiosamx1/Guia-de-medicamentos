@@ -8,6 +8,8 @@ const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 D.forEach(d=>{if(d.n==='Aminofilina')d.g='resp'});
+if(typeof FORMAS!=='undefined')D.forEach(d=>{const f=FORMAS[d.n];if(!f)return;d.formas=f;
+  d.via=[...new Set(f.map(x=>x[0]).filter(l=>!/^Associa/.test(l)).flatMap(l=>l.replace(/\s*\(.*\)/,'').split('/')))].join(', ')});
 D.sort((a,b)=>a.n.localeCompare(b.n,'pt',{sensitivity:'base'}));
 D.forEach((d,i)=>d.id=i);
 
@@ -167,7 +169,7 @@ const rowHtml=(d,i)=>`<button class="row" data-id="${d.id}" style="--i:${Math.mi
 const letterOf=d=>norm(d.n)[0].toUpperCase();
 function renderList(){
   const q=norm($('#q').value.trim());
-  const items=D.filter(d=>(!group||d.g===group)&&(!q||norm([d.n,d.a,d.c,d.u].join(' ')).includes(q)));
+  const items=D.filter(d=>(!group||d.g===group)&&(!q||norm([d.n,d.a,d.c,d.u,d.via].join(' ')).includes(q)));
   const by={};items.forEach(d=>(by[letterOf(d)]=by[letterOf(d)]||[]).push(d));
   $('#count').textContent=items.length===D.length?`${D.length} medicamentos`:`${items.length} de ${D.length} medicamentos`;
   $('#list').innerHTML=items.length?Object.keys(by).map(L=>`<div class="group" id="L-${L}"><h2 class="letter-h">${L}</h2><div class="list">${by[L].map(rowHtml).join('')}</div></div>`).join('')
@@ -245,7 +247,7 @@ function openDetail(id){
       <div class="tags"><span class="tag">${esc(d.c)}</span><span class="tag">Via: ${esc(d.via)}</span>${d.hv?hvTag:''}</div></div>
     <div class="label-use"><p class="eyebrow">Para que serve</p><p>${esc(d.u)}</p></div>
     <div class="sec"><h3><i></i>Indicações</h3>${ul(d.ind)}</div>
-    <div class="sec"><h3><i></i>Apresentação</h3><p>${esc(d.apr)}</p></div>
+    ${d.formas?`<div class="sec"><h3><i></i>Apresentações e vias</h3><div class="formas">${d.formas.map(f=>`<div class="forma"><span class="via-chip">${esc(f[0])}</span><div class="f-body"><p class="f-apr">${esc(f[1])}</p>${f[2]?`<p class="f-pos"><b>Dose usual:</b> ${esc(f[2])}</p>`:''}</div></div>`).join('')}</div></div>`:`<div class="sec"><h3><i></i>Apresentação</h3><p>${esc(d.apr)}</p></div>`}
     ${d.rec?`<div class="sec key"><h3><i></i>Reconstituição</h3><p>${esc(d.rec)}</p></div>`:''}
     <div class="sec key"><h3><i></i>Diluição e administração</h3>${ul(d.dil)}</div>
     <div class="sec"><h3><i></i>Posologia (adulto)</h3>${ul(d.pos)}</div>

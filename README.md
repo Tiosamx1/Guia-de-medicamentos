@@ -15,6 +15,7 @@ Site publicado: https://guia-de-diluicoes.vercel.app
 | `index.html` | Página do app (telas, estilos e login) |
 | `app.js` | Lógica: guia, ficha, favoritos, quiz, desempenho, perfil e cálculos |
 | `data.js` a `data4.js` | Fichas dos medicamentos e perguntas do quiz |
+| `data5.js` | Apresentações por via (IV, IM, VO, tópica etc.) | Fichas dos medicamentos e perguntas do quiz |
 | `sw.js`, `manifest.webmanifest`, `icon.svg` | Instalação como app e uso offline |
 | `android/` | APK antigo para Android e seu código-fonte (versão anterior, sem login) |
 

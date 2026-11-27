@@ -1,5 +1,5 @@
-const CACHE='medicamentos-v7';
-const FILES=['/','/index.html','/data.js','/data2.js','/data3.js','/data4.js','/app.js','/manifest.webmanifest','/icon.svg'];
+const CACHE='medicamentos-v8';
+const FILES=['/','/index.html','/data.js','/data2.js','/data3.js','/data4.js','/data5.js','/app.js','/manifest.webmanifest','/icon.svg'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c));return r}).catch(()=>caches.match(e.request).then(h=>h||caches.match('/index.html'))))});
