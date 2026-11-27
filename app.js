@@ -1,4 +1,4 @@
-const G={atb:'Antimicrobianos',cv:'Cardiovascular',dor:'Dor e sedação',gi:'Digestivo',resp:'Respiratório',ele:'Eletrólitos e soluções',coag:'Coagulação',neuro:'Neuro e psiquiatria',hor:'Hormônios e corticoides',ant:'Antídotos',out:'Outros'};
+const G={atb:'Antimicrobianos',cv:'Cardiovascular',dor:'Dor e sedação',anest:'Anestesia e intubação',gi:'Digestivo',resp:'Respiratório',ele:'Eletrólitos e soluções',coag:'Coagulação',neuro:'Neuro e psiquiatria',hor:'Hormônios e corticoides',ant:'Antídotos',out:'Outros'};
 const CAT={cls:'Identificação de classe do fármaco',ind:'Indicação (para que serve)',dil:'Diluição e reconstituição',pos:'Posologia',ae:'Efeitos adversos'};
 const CATS={cls:'Classe',ind:'Indicação',dil:'Diluição',pos:'Posologia',ae:'Efeitos adversos'};
 const CLS_IDS=['Cefazolina#1','Cefepima#1','Meropenem#0'];
