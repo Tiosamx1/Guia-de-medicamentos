@@ -1,0 +1,1080 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1D5FC4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Diluições">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Guia de Diluições</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap">
+<style>
+/* Layout: app de bolso — uma coluna, barra de abas inferior fixa, fichas como "rótulo de ampola" */
+:root{
+  --bg:#F3F6F8; --surface:#FFFFFF; --surface-2:#EAF0F4; --ink:#10202A; --muted:#566974; --line:#D8E1E7;
+  --accent:#1D5FC4; --accent-ink:#FFFFFF; --accent-soft:#E2EBFA;
+  --alert:#A85A06; --alert-soft:#FCEFD9;
+  --ok:#1C7A4B; --ok-soft:#DFF3E8; --bad:#B42318; --bad-soft:#FBE4E1;
+  --shadow:0 1px 2px rgba(16,32,42,.06),0 4px 14px rgba(16,32,42,.06);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0C1317; --surface:#141F26; --surface-2:#1A2830; --ink:#E5EDF1; --muted:#93A5AF; --line:#25343D;
+  --accent:#7AABF4; --accent-ink:#0C1317; --accent-soft:#1A2B45;
+  --alert:#F2AA55; --alert-soft:#352612;
+  --ok:#55C792; --ok-soft:#12301F; --bad:#F4837A; --bad-soft:#3A1A17;
+  --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0C1317; --surface:#141F26; --surface-2:#1A2830; --ink:#E5EDF1; --muted:#93A5AF; --line:#25343D;
+  --accent:#7AABF4; --accent-ink:#0C1317; --accent-soft:#1A2B45;
+  --alert:#F2AA55; --alert-soft:#352612;
+  --ok:#55C792; --ok-soft:#12301F; --bad:#F4837A; --bad-soft:#3A1A17;
+  --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-.01em}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+
+/* Topo */
+.top{padding-block:18px 6px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-mark{width:34px;height:34px;flex:none}
+.brand h1{font-size:24px;font-weight:800}
+.brand p{margin:0;font-size:13px;color:var(--muted)}
+
+/* Busca fixa */
+.sticky{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding-block:10px 8px}
+.search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:0 12px;height:46px}
+.search svg{flex:none;color:var(--muted)}
+.search input{flex:1;min-width:0;border:0;background:transparent;font:inherit;color:var(--ink);height:100%;outline:none}
+.search input::placeholder{color:var(--muted)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-block:10px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:500;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.letters{display:flex;gap:2px;overflow-x:auto;padding-top:8px;scrollbar-width:none}
+.letters::-webkit-scrollbar{display:none}
+.letters button{flex:none;width:30px;height:30px;border:0;background:transparent;border-radius:8px;font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--accent)}
+.letters button:disabled{color:var(--line);cursor:default}
+.letters button:not(:disabled):active{background:var(--accent-soft)}
+
+/* Lista */
+.count{font-size:13px;color:var(--muted);margin:8px 0 0}
+.group{margin-top:18px}
+.letter-h{font-family:var(--f-display);font-weight:800;font-size:28px;color:var(--accent);line-height:1;margin:0 0 8px 2px}
+.list{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:12px 14px;min-height:64px}
+.row:first-child{border-top:0}
+.row:active{background:var(--surface-2)}
+.row-main{flex:1;min-width:0}
+.row-name{font-weight:700;font-size:16.5px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.row-alias{font-weight:500;color:var(--muted);font-size:14px}
+.row-use{font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.row svg{flex:none;color:var(--muted)}
+.hv{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--alert);background:var(--alert-soft);padding:2px 7px;border-radius:6px;white-space:nowrap}
+.star-on{color:var(--alert)}
+.empty{text-align:center;color:var(--muted);padding:40px 16px}
+.empty h3{color:var(--ink);font-size:19px;margin-bottom:6px}
+.note{font-size:13px;color:var(--muted);margin:22px 2px 0}
+
+/* Ficha */
+.det-bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;align-items:center;gap:8px;padding-block:10px}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);border-radius:12px;flex:none}
+.det-bar .t{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .15s}
+.det-bar.scrolled .t{opacity:1}
+.label{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.label-top{padding:18px 18px 16px;border-bottom:1px dashed var(--line)}
+.label-top h2{font-size:32px;font-weight:800;line-height:1.05;margin-top:4px}
+.label-top .alias{color:var(--muted);margin:4px 0 0;font-size:15px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.tag{font-size:12.5px;font-weight:600;background:var(--surface-2);color:var(--ink);padding:4px 9px;border-radius:7px}
+.label-use{padding:14px 18px;background:var(--accent-soft)}
+.label-use p{margin:2px 0 0;font-weight:600;font-size:16px}
+.sec{padding:16px 18px;border-top:1px solid var(--line)}
+.sec h3{font-family:var(--f-body);font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.sec h3 i{width:8px;height:8px;border-radius:2px;background:var(--accent);display:inline-block}
+.sec.key{background:var(--surface-2)}
+.sec.key h3 i{background:var(--alert)}
+.sec.warn h3 i{background:var(--bad)}
+.sec p{margin:0}
+.sec ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.sec li::marker{color:var(--accent)}
+.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:0 18px;height:48px;font-weight:700;font-size:15.5px;background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.btn.wide{flex:1;min-width:150px}
+.btn:active{transform:translateY(1px)}
+
+/* Quiz */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.panel+.panel{margin-top:12px}
+.panel h2{font-size:21px;margin-bottom:4px}
+.panel .sub{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+.opt-group{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.fld-label{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px;letter-spacing:.04em;text-transform:uppercase}
+.stat{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin-top:12px}
+.stat .nm{font-size:14.5px;font-weight:600}
+.stat .pc{font-size:14px;color:var(--muted)}
+.bar{grid-column:1/-1;height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--accent);border-radius:99px}
+.hist{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.hist div{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-top:1px solid var(--line);padding-top:8px}
+.hist div span:first-child{color:var(--muted);min-width:0}
+.q-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;padding-top:12px}
+.q-prog{height:6px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin-bottom:16px}
+.q-prog span{display:block;height:100%;background:var(--accent);transition:width .25s}
+.q-cat{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:6px}
+.q-text{font-family:var(--f-display);font-weight:700;font-size:22px;line-height:1.25;margin:0 0 16px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:13px 14px;font-size:16px;min-height:54px}
+.opt b{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--surface-2);font-size:13px;font-family:var(--f-mono)}
+.opt span{min-width:0}
+.opt:not(:disabled):active{border-color:var(--accent)}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.right b{background:var(--ok);color:var(--surface)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt.wrong b{background:var(--bad);color:var(--surface)}
+.opt.dim{opacity:.55}
+.fb{margin-top:14px;border-radius:14px;padding:14px 16px;border:1px solid var(--line);background:var(--surface)}
+.fb h3{font-size:18px;margin-bottom:4px}
+.fb.ok h3{color:var(--ok)} .fb.no h3{color:var(--bad)}
+.fb p{margin:0 0 10px}
+.fb .link{background:none;border:0;padding:0;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.next{margin-top:14px;width:100%}
+.result{text-align:center;padding:26px 18px}
+.result .big{font-family:var(--f-display);font-weight:800;font-size:64px;line-height:1;margin:8px 0}
+.result .big small{font-size:28px;color:var(--muted)}
+.review{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.review .it{border-top:1px solid var(--line);padding-top:10px;font-size:15px}
+.review .it p{margin:0}
+.review .it .ans{color:var(--ok);font-weight:600;margin-top:4px}
+
+/* Cálculos */
+.calc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.calc .full{grid-column:1/-1}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.field input,.field select{width:100%;height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;padding:0 12px;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.field select{font-family:var(--f-body)}
+.out{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.out div{background:var(--accent-soft);border-radius:12px;padding:10px 12px}
+.out div span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.out div strong{font-family:var(--f-mono);font-size:22px;font-variant-numeric:tabular-nums}
+.formula{font-size:13px;color:var(--muted);margin:12px 0 0;font-family:var(--f-mono)}
+
+/* Abas inferiores */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(8px,env(safe-area-inset-left,0px));padding-right:max(8px,env(safe-area-inset-right,0px))}
+.tabbar .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tab{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 8px;font-size:12px;font-weight:600;color:var(--muted)}
+.tab[aria-current="page"]{color:var(--accent)}
+.tab svg{width:24px;height:24px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+@media (min-width:600px){.label-top h2{font-size:38px}.q-text{font-size:24px}}
+</style>
+</head>
+<body>
+<main>
+  <!-- GUIA -->
+  <section id="v-guia" class="view">
+    <div class="wrap">
+      <header class="top">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="12" y="2" width="10" height="5" rx="1.5" fill="var(--accent)"/><path d="M11 9h12v3l2 3v14a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V15l2-3z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><rect x="11" y="18" width="12" height="6" rx="1" fill="var(--accent)"/></svg>
+          <div><h1>Guia de Diluições</h1><p>Medicamentos de A a Z para estudo</p></div>
+        </div>
+      </header>
+    </div>
+    <div class="sticky"><div class="wrap">
+      <label class="search" for="q">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Buscar medicamento, classe ou uso" autocomplete="off">
+      </label>
+      <div class="chips" id="groups"></div>
+      <div class="letters" id="letters"></div>
+    </div></div>
+    <div class="wrap">
+      <p class="count" id="count"></p>
+      <div id="list"></div>
+      <p class="note">Material de estudo com doses usuais para adultos. Sempre confira a prescrição, a bula e o protocolo da sua instituição antes de preparar ou administrar.</p>
+    </div>
+  </section>
+
+  <!-- FICHA -->
+  <section id="v-detalhe" class="view" hidden>
+    <div class="det-bar wrap" id="detbar">
+      <button class="icon-btn" id="back" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg></button>
+      <div class="t" id="det-t"></div>
+      <button class="icon-btn" id="fav-btn" aria-label="Favoritar"></button>
+    </div>
+    <div class="wrap" id="det"></div>
+  </section>
+
+  <!-- FAVORITOS -->
+  <section id="v-fav" class="view" hidden>
+    <div class="wrap">
+      <header class="top"><h1 style="font-size:28px;font-weight:800">Favoritos</h1><p class="sub" style="color:var(--muted);margin:2px 0 0">Os medicamentos que você marcou para revisar</p></header>
+      <div id="fav-list"></div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="v-quiz" class="view" hidden>
+    <div class="wrap" id="quiz"></div>
+  </section>
+
+  <!-- CÁLCULOS -->
+  <section id="v-calc" class="view" hidden>
+    <div class="wrap">
+      <header class="top"><h1 style="font-size:28px;font-weight:800">Cálculos</h1><p style="color:var(--muted);margin:2px 0 0">Gotejamento, dose e bomba de infusão</p></header>
+
+      <div class="panel">
+        <h2>Gotejamento</h2>
+        <p class="sub">Volume a infundir em um tempo determinado.</p>
+        <div class="calc">
+          <div class="field"><label for="g-v">Volume (mL)</label><input id="g-v" type="number" inputmode="decimal" value="500"></div>
+          <div class="field"><label for="g-t">Tempo (horas)</label><input id="g-t" type="number" inputmode="decimal" value="8"></div>
+        </div>
+        <div class="out" id="g-out"></div>
+        <p class="formula">macrogotas/min = V ÷ (T × 3)<br>microgotas/min = V ÷ T &nbsp;·&nbsp; 1 mL = 20 gotas = 60 microgotas</p>
+      </div>
+
+      <div class="panel">
+        <h2>Quantos mL aspirar</h2>
+        <p class="sub">Regra de três entre a dose prescrita e a apresentação disponível.</p>
+        <div class="calc">
+          <div class="field full"><label for="r-p">Dose prescrita (mg, UI ou mEq)</label><input id="r-p" type="number" inputmode="decimal" value="120"></div>
+          <div class="field"><label for="r-a">Ampola contém</label><input id="r-a" type="number" inputmode="decimal" value="240"></div>
+          <div class="field"><label for="r-m">Em quantos mL</label><input id="r-m" type="number" inputmode="decimal" value="10"></div>
+        </div>
+        <div class="out" id="r-out"></div>
+        <p class="formula">mL = dose prescrita × mL da ampola ÷ quantidade na ampola</p>
+      </div>
+
+      <div class="panel">
+        <h2>Droga vasoativa em BIC</h2>
+        <p class="sub">Converte dose em mcg/kg/min para mL/h.</p>
+        <div class="calc">
+          <div class="field full"><label for="b-s">Solução</label><select id="b-s"></select></div>
+          <div class="field"><label for="b-mg">Total da droga (mg)</label><input id="b-mg" type="number" inputmode="decimal"></div>
+          <div class="field"><label for="b-vol">Volume final (mL)</label><input id="b-vol" type="number" inputmode="decimal"></div>
+          <div class="field"><label for="b-d">Dose (mcg/kg/min)</label><input id="b-d" type="number" inputmode="decimal" value="0.1" step="0.01"></div>
+          <div class="field"><label for="b-w">Peso (kg)</label><input id="b-w" type="number" inputmode="decimal" value="70"></div>
+        </div>
+        <div class="out" id="b-out"></div>
+        <p class="formula">mL/h = dose × peso × 60 ÷ concentração (mcg/mL)</p>
+      </div>
+      <p class="note">Confira sempre com a prescrição e a padronização de soluções do seu hospital.</p>
+    </div>
+  </section>
+</main>
+
+<nav class="tabbar" aria-label="Seções">
+  <div class="in">
+    <button class="tab" data-v="guia" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2H6"/><path d="M9 8h6M9 12h4"/></svg>Guia</button>
+    <button class="tab" data-v="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Favoritos</button>
+    <button class="tab" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/></svg>Quiz</button>
+    <button class="tab" data-v="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>Cálculos</button>
+  </div>
+</nav>
+
+<script>
+const G={atb:'Antimicrobianos',cv:'Cardiovascular',dor:'Dor e sedação',gi:'Digestivo',ele:'Eletrólitos e soluções',coag:'Coagulação',neuro:'Neuro e psiquiatria',hor:'Hormônios e corticoides',ant:'Antídotos',out:'Outros'};
+const CAT={dil:'Diluição e reconstituição',pos:'Posologia',ae:'Efeitos adversos',ind:'Indicação e classe'};
+
+/* n nome · a outros nomes · c classe · g grupo · hv alta vigilância · u para que serve (resumo)
+   ind indicações · apr apresentação · rec reconstituição · dil diluição/administração · via · pos posologia adulto
+   ae efeitos adversos · cu cuidados · q quiz [categoria, pergunta, correta, errada, errada, errada, explicação] */
+const D=[
+{n:'Aciclovir',a:'Zovirax',c:'Antiviral',g:'atb',u:'Infecções por herpes simples e varicela-zóster',
+ind:['Herpes simples grave e encefalite herpética','Varicela e herpes-zóster em imunossuprimidos','Herpes genital grave'],
+apr:'Frasco-ampola com 250 mg de pó liofilizado.',rec:'250 mg em 10 mL de água destilada (25 mg/mL).',
+dil:['Diluir a dose em 100 mL de SF 0,9% ou SG 5% (concentração final de até 7 mg/mL).','Infundir em no mínimo 1 hora.','Nunca administrar em bolus nem IM.'],via:'IV',
+pos:['5 a 10 mg/kg IV de 8/8h, conforme a infecção.','Encefalite herpética: 10 mg/kg de 8/8h por 14 a 21 dias.','Ajustar na insuficiência renal.'],
+ae:['Nefrotoxicidade por cristalúria','Flebite e dor no local da infusão','Náuseas e vômitos','Neurotoxicidade: confusão, tremores, alucinações'],
+cu:['Manter o paciente bem hidratado.','Monitorar creatinina e diurese.','Solução é alcalina: atenção a extravasamento.'],
+q:[['dil','Qual o tempo mínimo de infusão do aciclovir IV?','60 minutos','Bolus em 1 minuto','5 minutos','10 minutos','Infusão rápida aumenta o risco de cristalúria e lesão renal. Infundir em no mínimo 1 hora.'],
+['ae','Qual efeito adverso do aciclovir IV é prevenido com boa hidratação?','Nefrotoxicidade por cristalúria','Hipoglicemia','Bradicardia','Hipercalcemia','O aciclovir pode cristalizar nos túbulos renais. Hidratar bem e monitorar a função renal.']]},
+
+{n:'Ácido tranexâmico',a:'Transamin',c:'Antifibrinolítico',g:'coag',u:'Controle de sangramentos por hiperfibrinólise',
+ind:['Trauma com sangramento ativo','Hemorragia pós-parto','Sangramentos cirúrgicos, menorragia e epistaxe'],
+apr:'Ampola de 250 mg/5 mL (50 mg/mL).',rec:'',
+dil:['Diluir 1 g (4 ampolas) em 100 mL de SF 0,9% ou SG 5%.','Infundir em 10 minutos. Não exceder 100 mg/min.','Pode ser feito IV direto lento, no mínimo em 10 min.'],via:'IV',
+pos:['Trauma: 1 g IV em 10 min nas primeiras 3 h, seguido de 1 g em 8 h.','Hemorragia pós-parto: 1 g IV em 10 min; repetir 1 g se o sangramento persistir após 30 min.'],
+ae:['Eventos trombóticos (TVP, TEP)','Náuseas, vômitos e diarreia','Hipotensão se infundido rápido','Convulsões em doses altas'],
+cu:['Avaliar história de trombose.','Respeitar a velocidade de infusão.'],
+q:[['pos','No trauma com sangramento, qual o esquema do ácido tranexâmico?','1 g IV em 10 min, seguido de 1 g em 8 h','10 g IV em bolus','100 mg VO dose única','1 g IM a cada hora','O CRASH-2 mostrou benefício quando iniciado nas primeiras 3 h: 1 g em 10 min e 1 g em 8 h.'],
+['ae','Qual o principal risco do ácido tranexâmico?','Eventos trombóticos','Hemorragia','Ototoxicidade','Hipercalemia','Por inibir a fibrinólise, pode favorecer trombose.']]},
+
+{n:'Adenosina',a:'Adenocard',c:'Antiarrítmico',g:'cv',hv:1,u:'Reverter taquicardia supraventricular paroxística',
+ind:['Taquicardia supraventricular paroxística (TSVP) estável','Auxílio diagnóstico de taquicardias de QRS estreito'],
+apr:'Ampola de 6 mg/2 mL (3 mg/mL).',rec:'',
+dil:['Não diluir. Bolus IV rápido (1 a 2 segundos).','Logo em seguida, flush de 20 mL de SF 0,9% e elevar o membro.','Usar acesso calibroso e próximo ao coração (fossa antecubital), com torneira de 3 vias.'],via:'IV',
+pos:['1ª dose: 6 mg IV em bolus rápido.','2ª dose: 12 mg IV se não reverter em 1 a 2 min.'],
+ae:['Assistolia ou pausa transitória','Rubor facial, dispneia e broncoespasmo','Dor torácica e sensação de morte iminente','Cefaleia'],
+cu:['Paciente monitorizado com ECG registrando.','Avisar o paciente sobre o mal-estar breve.','Cuidado em asmáticos.'],
+q:[['dil','Como administrar a adenosina?','Bolus IV rápido seguido de flush de 20 mL de SF e elevação do membro','Diluída em 250 mL em 1 hora','IM no deltoide','Infusão contínua por 24 h','A meia-vida é de segundos. Se não for rápido, a droga é metabolizada antes de chegar ao coração.'],
+['pos','Quais são a 1ª e a 2ª dose de adenosina na TSV do adulto?','6 mg e depois 12 mg','1 mg e depois 3 mg','50 mg e depois 100 mg','0,6 mg e depois 1,2 mg','Primeira dose 6 mg; sem resposta, 12 mg.'],
+['ae','Qual efeito transitório é esperado após a adenosina?','Pausa ou assistolia breve com sensação de morte iminente','Hipertensão por horas','Convulsões prolongadas','Hipoglicemia','O bloqueio do nó AV causa uma pausa de poucos segundos. Avise o paciente.']]},
+
+{n:'Adrenalina',a:'Epinefrina',c:'Catecolamina vasopressora',g:'cv',hv:1,u:'PCR, anafilaxia e choque',
+ind:['Parada cardiorrespiratória','Anafilaxia','Choque refratário e bradicardia sintomática','Broncoespasmo grave'],
+apr:'Ampola de 1 mg/mL (1 mL).',rec:'',
+dil:['PCR: 1 mg IV/IO sem diluir, seguido de flush de 20 mL de SF e elevação do membro.','Anafilaxia: IM sem diluir no vasto lateral da coxa.','Infusão contínua (exemplo): 4 mg + 246 mL de SG 5% = 16 mcg/mL, em BIC, preferencialmente em acesso central.'],via:'IV, IO, IM, SC, inalatória',
+pos:['PCR: 1 mg a cada 3 a 5 min.','Anafilaxia: 0,3 a 0,5 mg IM, repetir a cada 5 a 15 min se necessário.','Infusão: 0,01 a 0,5 mcg/kg/min ou 2 a 10 mcg/min, titulada.'],
+ae:['Taquicardia e arritmias','Hipertensão','Isquemia miocárdica','Hiperglicemia e hipocalemia','Ansiedade, tremores, cefaleia','Necrose se extravasar'],
+cu:['Proteger da luz; descartar se rosada ou marrom.','Monitorização cardíaca contínua.','Inativada por soluções alcalinas (bicarbonato).'],
+q:[['pos','Na PCR do adulto, qual a dose de adrenalina?','1 mg IV a cada 3 a 5 minutos','0,5 mg IM dose única','10 mg IV a cada 10 minutos','1 mg IV a cada 30 minutos','Na PCR: 1 mg IV/IO a cada 3 a 5 min, sempre com flush de 20 mL de SF.'],
+['pos','Na anafilaxia do adulto, qual a via e a dose de primeira escolha da adrenalina?','0,5 mg IM no vasto lateral da coxa','1 mg IV em bolus','0,05 mg SC no deltoide','5 mg IM no glúteo','A via IM no vasto lateral (0,3 a 0,5 mg) é a primeira escolha e pode ser repetida a cada 5 a 15 min.']]},
+
+{n:'Amicacina',a:'Novamin',c:'Aminoglicosídeo',g:'atb',u:'Infecções graves por gram-negativos, inclusive multirresistentes',
+ind:['Sepse e infecções hospitalares por gram-negativos','Infecção urinária complicada','Associação em infecções graves'],
+apr:'Ampolas de 100 mg/2 mL e 500 mg/2 mL.',rec:'',
+dil:['Diluir em 100 a 200 mL de SF 0,9% ou SG 5%.','Infundir em 30 a 60 minutos.'],via:'IV, IM',
+pos:['15 mg/kg/dia, em dose única diária ou dividida de 8/8h ou 12/12h.','Ajustar pela função renal e nível sérico.'],
+ae:['Nefrotoxicidade','Ototoxicidade (zumbido, perda auditiva, vertigem)','Bloqueio neuromuscular'],
+cu:['Monitorar creatinina, ureia e diurese.','Perguntar sobre zumbido e tontura.','Não misturar com penicilinas na mesma solução.'],
+q:[['ae','Quais os efeitos adversos clássicos dos aminoglicosídeos, como a amicacina?','Nefrotoxicidade e ototoxicidade','Hiperglicemia e ganho de peso','Constipação e boca seca','Hipertensão e cefaleia','Aminoglicosídeos lesam rim e ouvido interno. Monitorar função renal e queixas auditivas.'],
+['dil','Como administrar a amicacina IV?','Diluída em 100 a 200 mL de SF ou SG 5% em 30 a 60 min','Bolus IV direto sem diluir','Diluída em 10 mL de AD em 1 minuto','Apenas por via oral','A amicacina deve ser diluída e infundida em 30 a 60 minutos.']]},
+
+{n:'Aminofilina',a:'Teofilina',c:'Broncodilatador (metilxantina)',g:'out',u:'Broncoespasmo grave refratário na asma e DPOC',
+ind:['Crise grave de asma refratária','Exacerbação de DPOC','Apneia da prematuridade'],
+apr:'Ampola de 240 mg/10 mL (24 mg/mL).',rec:'',
+dil:['Diluir em 100 a 250 mL de SG 5% ou SF 0,9%.','Ataque em 20 a 30 minutos; não exceder 25 mg/min.','Manutenção em BIC.'],via:'IV',
+pos:['Ataque: 5 a 6 mg/kg em 20 a 30 min (se não usava teofilina).','Manutenção: 0,4 a 0,5 mg/kg/h.'],
+ae:['Taquicardia e arritmias','Náuseas e vômitos','Agitação, insônia, tremores','Convulsões (toxicidade)'],
+cu:['Faixa terapêutica estreita: observar sinais de toxicidade.','Monitorar frequência cardíaca.'],
+q:[['ae','Quais sinais indicam toxicidade por aminofilina?','Taquicardia, vômitos, agitação e convulsões','Bradicardia e hipotermia','Hipoglicemia e sonolência profunda','Rash e prurido isolados','A aminofilina tem faixa terapêutica estreita. A toxicidade é gastrointestinal, cardíaca e neurológica.'],
+['dil','Qual a velocidade máxima de infusão da aminofilina?','25 mg/min','100 mg/min','250 mg/min','Não há limite','Infusão rápida pode causar arritmias graves e parada cardíaca.']]},
+
+{n:'Amiodarona',a:'Ancoron, Atlansil',c:'Antiarrítmico classe III',g:'cv',hv:1,u:'Arritmias ventriculares e supraventriculares, incluindo FV/TV na PCR',
+ind:['FV e TV sem pulso refratárias ao choque','TV com pulso','Fibrilação atrial e flutter'],
+apr:'Ampola de 150 mg/3 mL (50 mg/mL).',rec:'',
+dil:['Diluir somente em SG 5%.','PCR: 300 mg em bolus IV/IO (pode ser puro ou em 20 mL de SG 5%).','Com pulso: 150 mg em 100 mL de SG 5% em 10 min.','Infusões acima de 2 mg/mL preferencialmente em acesso central. Em infusões longas, usar frasco de vidro ou bolsa sem PVC.'],via:'IV',
+pos:['PCR: 300 mg; 2ª dose 150 mg.','Com pulso: 150 mg em 10 min, depois 1 mg/min por 6 h e 0,5 mg/min por 18 h (cerca de 900 mg/24 h).'],
+ae:['Hipotensão e bradicardia','Flebite','Prolongamento do QT','Uso crônico: toxicidade pulmonar, tireoidiana e hepática; fotossensibilidade'],
+cu:['Monitorização cardíaca e da pressão.','Trocar o acesso periférico se houver flebite.'],
+q:[['dil','Em qual solução a amiodarona deve ser diluída?','Somente SG 5%','Somente SF 0,9%','Ringer lactato','Bicarbonato de sódio','A amiodarona é estável em SG 5%. Em SF pode precipitar.'],
+['pos','Na PCR em FV/TV sem pulso, qual a primeira dose de amiodarona?','300 mg IV em bolus','150 mg IV em 24 h','900 mg IV em bolus','50 mg IM','Primeira dose 300 mg IV/IO em bolus; segunda dose 150 mg.']]},
+
+{n:'Ampicilina',a:'Binotal',c:'Penicilina (aminopenicilina)',g:'atb',u:'Infecções por enterococo, Listeria e meningite',
+ind:['Infecções por enterococo','Meningite por Listeria','Infecções urinárias e respiratórias sensíveis'],
+apr:'Frasco-ampola de 500 mg ou 1 g.',rec:'500 mg em 5 mL ou 1 g em 10 mL de água destilada.',
+dil:['Diluir em 50 a 100 mL de SF 0,9% (preferível ao SG, onde perde estabilidade).','Infundir em 15 a 30 minutos.','Administrar logo após o preparo.'],via:'IV, IM',
+pos:['1 a 2 g IV de 4/4h ou 6/6h.','Meningite: 2 g de 4/4h.'],
+ae:['Reações alérgicas e anafilaxia','Rash cutâneo','Diarreia e colite pseudomembranosa','Flebite'],
+cu:['Confirmar alergia a penicilinas antes da 1ª dose.','Não misturar com aminoglicosídeos.'],
+q:[['dil','Qual o soro preferencial para diluir a ampicilina?','SF 0,9%','SG 5%','SG 10%','Manitol','A ampicilina perde estabilidade em soluções com glicose. Use SF 0,9% e administre logo.'],
+['ae','Qual a reação adversa mais grave da ampicilina?','Anafilaxia','Ototoxicidade','Hiperglicemia','Bradicardia','Como toda penicilina, pode causar anafilaxia.']]},
+
+{n:'Atropina',a:'Sulfato de atropina',c:'Anticolinérgico (antimuscarínico)',g:'cv',u:'Bradicardia sintomática e intoxicação por organofosforados',
+ind:['Bradicardia sintomática','Intoxicação por organofosforados e carbamatos','Redução de secreções (pré-anestesia)'],
+apr:'Ampola de 0,25 mg/mL ou 0,5 mg/mL (1 mL).',rec:'',
+dil:['Administrar IV em bolus, sem diluir, seguido de flush de SF.','Pode ser feita IM ou SC.'],via:'IV, IM, SC, IO',
+pos:['Bradicardia: 1 mg IV a cada 3 a 5 min, máximo 3 mg.','Organofosforados: 1 a 2 mg IV, dobrando a dose a cada 5 min até secar as secreções.'],
+ae:['Taquicardia','Boca seca','Midríase e visão turva','Retenção urinária','Rubor, hipertermia e confusão'],
+cu:['Doses abaixo de 0,5 mg podem causar bradicardia paradoxal.','Cuidado em glaucoma de ângulo fechado.'],
+q:[['pos','Na bradicardia sintomática do adulto, qual a dose de atropina?','1 mg IV a cada 3 a 5 min, máximo 3 mg','0,1 mg IV dose única','5 mg IV a cada 1 min','10 mg IM','Diretriz atual: 1 mg IV em bolus, repetindo até 3 mg.'],
+['ae','Quais efeitos esperados pelo bloqueio anticolinérgico da atropina?','Boca seca, taquicardia, midríase e retenção urinária','Miose, salivação e bradicardia','Diarreia e broncorreia','Hipotermia e sudorese','A atropina bloqueia o parassimpático: tudo seca e acelera.']]},
+
+{n:'Bicarbonato de sódio 8,4%',a:'Bicarbonato',c:'Alcalinizante',g:'ele',u:'Acidose metabólica grave e hipercalemia',
+ind:['Acidose metabólica grave','Hipercalemia','Intoxicação por antidepressivos tricíclicos','Alcalinização urinária'],
+apr:'Ampola de 10 mL a 8,4% (1 mEq/mL).',rec:'',
+dil:['Emergência: IV lento, puro ou diluído.','Correção programada: diluir em SG 5% ou AD conforme prescrição.','Lavar a via antes e depois.'],via:'IV',
+pos:['1 mEq/kg IV, repetir conforme gasometria.','Não é rotina na PCR.'],
+ae:['Alcalose metabólica','Hipernatremia e sobrecarga de volume','Hipocalemia e hipocalcemia','Necrose tecidual se extravasar'],
+cu:['Não misturar com cálcio (precipita) nem com catecolaminas (inativa).','Preferir veia calibrosa.'],
+q:[['dil','Com qual medicamento o bicarbonato de sódio NÃO deve ser misturado por formar precipitado?','Gluconato de cálcio','Soro fisiológico','Água destilada','SG 5%','Bicarbonato com cálcio forma carbonato de cálcio, que precipita.'],
+['ae','Qual o risco do extravasamento de bicarbonato de sódio 8,4%?','Necrose tecidual','Nenhum','Hipoglicemia local','Prurido leve apenas','É uma solução hipertônica e alcalina que lesa os tecidos.']]},
+
+{n:'Bromoprida',a:'Digesan',c:'Antiemético e procinético',g:'gi',u:'Náuseas, vômitos e distúrbios de motilidade digestiva',
+ind:['Náuseas e vômitos','Refluxo e distúrbios de motilidade','Preparo para exames digestivos'],
+apr:'Ampola de 10 mg/2 mL.',rec:'',
+dil:['IV lento (2 a 3 min), puro ou diluído em 10 a 20 mL de SF.','Pode ser diluída em 100 mL de SF e infundida em 15 a 20 min.','Também IM.'],via:'IV, IM',
+pos:['10 mg IV ou IM de 8/8h ou 12/12h.'],
+ae:['Sonolência e fadiga','Reações extrapiramidais (distonia, inquietação)','Galactorreia'],
+cu:['Contraindicada em obstrução ou hemorragia digestiva.','Observar movimentos involuntários.'],
+q:[['ae','Qual efeito adverso neurológico pode ocorrer com a bromoprida?','Reações extrapiramidais','Ototoxicidade','Convulsão por hipoglicemia','Neuropatia periférica','Como antagonista dopaminérgico, pode causar distonia e inquietação.'],
+['pos','Qual a posologia usual da bromoprida injetável no adulto?','10 mg de 8/8h ou 12/12h','100 mg de 1/1h','1 mg 1x por semana','50 mg em dose única diária','Dose usual: 10 mg até 3 vezes ao dia.']]},
+
+{n:'Cefazolina',a:'Kefazol',c:'Cefalosporina de 1ª geração',g:'atb',u:'Profilaxia cirúrgica e infecções de pele por gram-positivos',
+ind:['Profilaxia antibiótica cirúrgica','Infecções de pele e partes moles','Infecções por estafilococo sensível'],
+apr:'Frasco-ampola de 1 g.',rec:'1 g em 10 mL de água destilada.',
+dil:['IV direto lento em 3 a 5 min, ou','Diluir em 50 a 100 mL de SF 0,9% ou SG 5% e infundir em 30 min.'],via:'IV, IM',
+pos:['1 a 2 g IV de 8/8h.','Profilaxia: 2 g IV (3 g se 120 kg ou mais) até 60 min antes da incisão; repetir a cada 4 h de cirurgia.'],
+ae:['Reações alérgicas','Flebite','Diarreia'],
+cu:['Perguntar sobre alergia a penicilinas e cefalosporinas.','Registrar horário da profilaxia em relação à incisão.'],
+q:[['pos','Qual a dose de cefazolina na profilaxia cirúrgica de um adulto com menos de 120 kg?','2 g IV até 60 min antes da incisão','500 mg VO após a cirurgia','6 g IV 24 h antes','1 g IM no pós-operatório','Profilaxia: 2 g IV até 60 min antes da incisão, repetindo a cada 4 h.'],
+['ind','A cefazolina é uma cefalosporina de qual geração?','1ª geração','2ª geração','3ª geração','4ª geração','Cefazolina e cefalotina são de 1ª geração, ativas contra gram-positivos da pele.']]},
+
+{n:'Cefepima',a:'Maxcef',c:'Cefalosporina de 4ª geração',g:'atb',u:'Infecções hospitalares graves, inclusive por Pseudomonas e neutropenia febril',
+ind:['Neutropenia febril','Pneumonia hospitalar','Infecções por Pseudomonas aeruginosa'],
+apr:'Frasco-ampola de 1 g ou 2 g.',rec:'1 g em 10 mL de água destilada.',
+dil:['Diluir em 100 mL de SF 0,9% ou SG 5%.','Infundir em 30 minutos.'],via:'IV, IM',
+pos:['1 a 2 g IV de 8/8h ou 12/12h.','Ajustar na insuficiência renal.'],
+ae:['Neurotoxicidade (confusão, mioclonias, convulsões), sobretudo na insuficiência renal','Diarreia','Rash e reações alérgicas'],
+cu:['Monitorar função renal e nível de consciência.'],
+q:[['ae','Qual efeito adverso grave da cefepima ocorre principalmente em pacientes com insuficiência renal?','Neurotoxicidade, com encefalopatia e convulsões','Ototoxicidade','Síndrome do homem vermelho','Hiperplasia gengival','A cefepima se acumula na insuficiência renal. A dose deve ser ajustada.'],
+['ind','A cefepima é uma cefalosporina de qual geração?','4ª geração','1ª geração','2ª geração','3ª geração','A cefepima é de 4ª geração, com ação contra Pseudomonas.']]},
+
+{n:'Ceftriaxona',a:'Rocefin',c:'Cefalosporina de 3ª geração',g:'atb',u:'Pneumonia, meningite, pielonefrite e gonorreia',
+ind:['Pneumonia comunitária','Meningite bacteriana','Pielonefrite','Gonorreia'],
+apr:'Frasco-ampola de 500 mg ou 1 g (IV ou IM, com diluentes diferentes).',rec:'IV: 1 g em 10 mL de água destilada. IM: diluente próprio com lidocaína 1% (3,5 mL).',
+dil:['IV: diluir em 50 a 100 mL de SF 0,9% ou SG 5% e infundir em 30 min.','Nunca usar o diluente com lidocaína por via IV.','Não administrar com soluções que contenham cálcio.'],via:'IV, IM',
+pos:['1 a 2 g IV 1x ao dia.','Meningite: 2 g de 12/12h.'],
+ae:['Reações alérgicas','Diarreia','Pseudolitíase biliar','Flebite'],
+cu:['Não misturar com Ringer lactato nem gluconato de cálcio (precipitação).','IM profunda no glúteo.'],
+q:[['dil','Com qual tipo de solução a ceftriaxona NÃO pode ser administrada?','Soluções com cálcio, como Ringer lactato','SF 0,9%','SG 5%','Água destilada','Ceftriaxona com cálcio forma precipitado que pode se depositar em pulmões e rins.'],
+['dil','Para aplicação IM da ceftriaxona, qual diluente é usado?','Lidocaína 1% (diluente próprio)','Bicarbonato de sódio','Glicose 50%','Cloreto de potássio','A lidocaína reduz a dor da IM. Esse preparo nunca pode ser feito IV.']]},
+
+{n:'Cetoprofeno',a:'Profenid',c:'Anti-inflamatório não esteroidal (AINE)',g:'dor',u:'Dor e inflamação moderadas',
+ind:['Dor pós-operatória','Cólica renal','Dor musculoesquelética e inflamatória'],
+apr:'Frasco-ampola de 100 mg (pó, uso IV) e ampola de 100 mg/2 mL (uso IM).',rec:'Frasco IV: reconstituir com 5 mL de água destilada ou SF.',
+dil:['IV: diluir em 100 a 150 mL de SF 0,9% ou SG 5% e infundir em 20 a 30 min.','IM: aplicar a ampola própria em músculo profundo.'],via:'IV, IM',
+pos:['100 mg de 12/12h ou 8/8h.','Máximo de 300 mg/dia.'],
+ae:['Dor epigástrica, úlcera e sangramento digestivo','Lesão renal','Reações alérgicas e broncoespasmo','Flebite'],
+cu:['Evitar em idosos, renais crônicos, gestantes no 3º trimestre e com úlcera.','Proteger da luz após o preparo.'],
+q:[['dil','Como administrar o cetoprofeno IV?','Diluído em 100 a 150 mL de SF ou SG 5% em 20 a 30 min','Bolus IV sem diluir','Via SC','IM no deltoide com 10 mL','O cetoprofeno IV é sempre diluído e infundido lentamente.'],
+['ae','Quais efeitos adversos são típicos dos AINEs como o cetoprofeno?','Dor epigástrica, sangramento digestivo e lesão renal','Depressão respiratória','Hiperglicemia','Distonia aguda','AINEs inibem prostaglandinas protetoras do estômago e do rim.']]},
+
+{n:'Clindamicina',a:'Dalacin C',c:'Lincosamida',g:'atb',u:'Infecções por anaeróbios e gram-positivos, de pele e partes moles',
+ind:['Infecções de pele e partes moles','Infecções por anaeróbios','Infecções ginecológicas e odontogênicas'],
+apr:'Ampola de 150 mg/mL (2 mL = 300 mg; 4 mL = 600 mg).',rec:'',
+dil:['Diluir em 50 a 100 mL de SF 0,9% ou SG 5% (máx. 18 mg/mL).','Infundir em 10 a 60 min, até 30 mg/min.','Nunca administrar em bolus.'],via:'IV, IM',
+pos:['600 a 900 mg IV de 8/8h ou 600 mg de 6/6h.'],
+ae:['Colite pseudomembranosa por C. difficile','Diarreia','Hipotensão e parada cardíaca se infundida rápido','Rash'],
+cu:['Comunicar diarreia durante o uso.'],
+q:[['dil','Como deve ser administrada a clindamicina IV?','Diluída e infundida em 10 a 60 min, nunca em bolus','Bolus IV rápido sem diluir','IM no deltoide com 10 mL','Diluída em 5 mL em 30 segundos','Bolus pode causar hipotensão grave e parada cardíaca.'],
+['ae','Qual complicação intestinal está fortemente associada à clindamicina?','Colite pseudomembranosa por C. difficile','Úlcera duodenal','Constipação crônica','Pancreatite','A clindamicina altera a flora intestinal e favorece o C. difficile.']]},
+
+{n:'Cloreto de potássio 19,1%',a:'KCl',c:'Eletrólito',g:'ele',hv:1,u:'Reposição de potássio na hipocalemia',
+ind:['Hipocalemia','Manutenção de potássio em soroterapia'],
+apr:'Ampola de 10 mL a 19,1% (cerca de 2,5 mEq/mL; 25 mEq por ampola).',rec:'',
+dil:['Sempre diluir. Nunca IV direto.','Veia periférica: concentração de até 40 mEq/L (ex.: 1 ampola em 500 mL).','Homogeneizar bem a bolsa após adicionar o KCl.','Usar bomba de infusão.'],via:'IV (diluído), VO',
+pos:['Conforme potássio sérico.','Velocidade máxima usual: 10 mEq/h em veia periférica; até 20 mEq/h em acesso central com monitorização.'],
+ae:['Hipercalemia, arritmias e parada cardíaca','Dor e flebite no local','Necrose se extravasar'],
+cu:['Medicamento de alta vigilância: dupla checagem.','Monitorar potássio, diurese e ECG.','Armazenar separado das outras ampolas.'],
+q:[['dil','Qual afirmação sobre o cloreto de potássio 19,1% está correta?','Nunca pode ser feito IV direto; sempre diluído','Pode ser feito em bolus na PCR','Pode ser feito IM','Dispensa bomba de infusão','KCl concentrado em bolus causa parada cardíaca. É medicamento de alta vigilância.'],
+['pos','Qual a velocidade máxima usual de reposição de KCl em veia periférica?','10 mEq/h','100 mEq/h','50 mEq em bolus','60 mEq/h','Periférico: até 10 mEq/h. Central com monitorização: até 20 mEq/h.']]},
+
+{n:'Dexametasona',a:'Decadron',c:'Corticoide',g:'hor',u:'Edema cerebral, inflamação grave e prevenção de náuseas na quimioterapia',
+ind:['Edema cerebral por tumor','Reações alérgicas e inflamatórias graves','Prevenção de náuseas e vômitos','Meningite bacteriana (adjuvante)'],
+apr:'Ampola de 4 mg/mL (2,5 mL = 10 mg) e 2 mg/mL.',rec:'',
+dil:['IV direto lento em 1 a 2 min, ou','Diluir em 50 a 100 mL de SF 0,9% ou SG 5% e infundir em 15 a 30 min.','IM profunda.'],via:'IV, IM',
+pos:['Varia de 4 a 20 mg/dia conforme a indicação.','Edema cerebral: 10 mg IV de ataque, depois 4 mg de 6/6h.'],
+ae:['Hiperglicemia','Imunossupressão e infecções','Insônia e agitação','Ardor perineal se injetada rápido','Retenção hídrica e hipertensão'],
+cu:['Monitorar glicemia capilar.','Administrar pela manhã quando dose única.'],
+q:[['ae','Qual efeito adverso metabólico é comum com dexametasona?','Hiperglicemia','Hipoglicemia','Hipercalemia','Hipotermia','Corticoides elevam a glicemia, principalmente em diabéticos.'],
+['ae','O que o paciente pode sentir se a dexametasona for injetada IV muito rápido?','Ardor ou prurido na região perineal','Dor de dente','Visão azulada','Gosto metálico','O bolus rápido causa queimação perineal. Injetar em 1 a 2 min ou diluir.']]},
+
+{n:'Diazepam',a:'Valium',c:'Benzodiazepínico',g:'neuro',hv:1,u:'Crise convulsiva, ansiedade aguda e abstinência alcoólica',
+ind:['Crise convulsiva e estado de mal epiléptico','Ansiedade e agitação','Síndrome de abstinência alcoólica'],
+apr:'Ampola de 10 mg/2 mL.',rec:'',
+dil:['IV direto, sem diluir, lento: até 5 mg/min.','Não diluir em soro (precipita).','Usar veia calibrosa; evitar IM (absorção irregular).'],via:'IV, VO, retal',
+pos:['Crise convulsiva: 10 mg IV (0,15 a 0,2 mg/kg), pode repetir 1 vez.'],
+ae:['Depressão respiratória','Hipotensão','Sedação excessiva','Flebite e dor no local'],
+cu:['Ter material de via aérea disponível.','Antídoto: flumazenil.'],
+q:[['dil','Por que o diazepam IV é feito sem diluir em soro?','Porque precipita em soluções aquosas','Porque fica tóxico na luz','Porque vira gás','Porque o soro o inativa por completo','O diazepam tem baixa solubilidade em água e turva no soro.'],
+['ind','Qual o antídoto do diazepam?','Flumazenil','Naloxona','Protamina','Atropina','O flumazenil antagoniza os benzodiazepínicos.']]},
+
+{n:'Diclofenaco',a:'Voltaren',c:'Anti-inflamatório não esteroidal (AINE)',g:'dor',u:'Dor e inflamação, como cólica renal e dor musculoesquelética',
+ind:['Cólica renal','Dor musculoesquelética','Crises de gota e dor inflamatória'],
+apr:'Ampola de 75 mg/3 mL.',rec:'',
+dil:['Aplicar IM profunda no glúteo (ventroglúteo ou dorsoglúteo), sem diluir.','A apresentação comum não é para uso IV.'],via:'IM',
+pos:['75 mg IM 1x ao dia; excepcionalmente 2x ao dia.','Máximo de 150 mg/dia.'],
+ae:['Dor, abscesso ou necrose no local da injeção','Irritação gástrica e sangramento','Lesão renal','Reações alérgicas'],
+cu:['Alternar o local de aplicação.','Evitar em renais, úlcera e 3º trimestre de gestação.'],
+q:[['dil','Qual a via usual da ampola de diclofenaco 75 mg/3 mL?','IM profunda no glúteo','IV em bolus','SC no abdome','Intradérmica','A ampola comum é para IM profunda. Alterne os lados.'],
+['pos','Qual a dose máxima diária de diclofenaco?','150 mg','15 mg','1.500 mg','750 mg','Usual 75 mg/dia, máximo de 150 mg/dia.']]},
+
+{n:'Dipirona',a:'Metamizol, Novalgina',c:'Analgésico e antitérmico',g:'dor',u:'Dor e febre',
+ind:['Dor leve a moderada','Febre'],
+apr:'Ampola de 500 mg/mL (2 mL = 1 g).',rec:'',
+dil:['IV: diluir em 8 a 10 mL de AD ou SF e aplicar lentamente (mínimo 3 a 5 min), ou em 100 mL de SF em 15 a 30 min.','IM profunda.','O paciente deve estar deitado.'],via:'IV, IM, VO',
+pos:['1 g até de 6/6h.','Máximo de 4 g/dia.'],
+ae:['Hipotensão, principalmente na injeção rápida','Reações alérgicas e anafilaxia','Agranulocitose (rara e grave)'],
+cu:['Perguntar sobre alergia a dipirona.','Verificar a pressão arterial.'],
+q:[['ae','Qual efeito adverso hematológico grave, embora raro, está associado à dipirona?','Agranulocitose','Policitemia','Trombocitose','Hemofilia','A dipirona pode causar queda grave dos neutrófilos.'],
+['dil','Qual cuidado na administração IV de dipirona?','Aplicar lentamente, pois a injeção rápida pode causar hipotensão','Fazer em bolus rápido','Misturar com bicarbonato','Aplicar apenas SC','Injeção rápida causa hipotensão. Dilua e aplique devagar.'],
+['pos','Qual a dose máxima diária usual de dipirona no adulto?','4 g','500 mg','10 g','1 g','Dose de 1 g até de 6/6h, total máximo de 4 g/dia.']]},
+
+{n:'Dobutamina',a:'Dobutrex',c:'Inotrópico (agonista beta-1)',g:'cv',hv:1,u:'Insuficiência cardíaca com baixo débito e choque cardiogênico',
+ind:['Choque cardiogênico','Insuficiência cardíaca descompensada com baixo débito'],
+apr:'Ampola de 250 mg/20 mL (12,5 mg/mL).',rec:'',
+dil:['Solução padrão: 1 ampola (250 mg) + 230 mL de SG 5% ou SF 0,9% = 250 mL (1.000 mcg/mL).','Infundir em BIC, via exclusiva.'],via:'IV',
+pos:['2 a 20 mcg/kg/min, titulada.'],
+ae:['Taquicardia e arritmias','Hipertensão ou hipotensão','Angina','Cefaleia e náuseas'],
+cu:['Incompatível com bicarbonato.','Monitorização cardíaca contínua.','Solução pode ficar rosada sem perder potência.'],
+q:[['ind','Qual o principal efeito da dobutamina?','Aumenta a contratilidade do coração (inotrópico)','Vasoconstrição potente','Diurese','Sedação','A dobutamina estimula receptores beta-1 e aumenta o débito cardíaco.'],
+['pos','Qual a faixa usual de dose da dobutamina?','2 a 20 mcg/kg/min','2 a 20 mg/kg/min','0,1 a 0,5 mg/h','100 a 200 mcg/kg/min','Dose em microgramas por kg por minuto, titulada em BIC.']]},
+
+{n:'Dopamina',a:'Revivan',c:'Catecolamina (vasopressor e inotrópico)',g:'cv',hv:1,u:'Choque e bradicardia sintomática refratária à atropina',
+ind:['Choque com hipotensão','Bradicardia sintomática refratária à atropina'],
+apr:'Ampola de 50 mg/10 mL (5 mg/mL).',rec:'',
+dil:['Solução padrão: 5 ampolas (250 mg) + 200 mL de SG 5% = 250 mL (1.000 mcg/mL).','BIC, via exclusiva, preferencialmente acesso central.'],via:'IV',
+pos:['2 a 20 mcg/kg/min.','Doses mais altas têm maior efeito vasoconstritor.'],
+ae:['Taquiarritmias','Necrose se extravasar','Náuseas, cefaleia','Isquemia periférica'],
+cu:['Inativada por soluções alcalinas (bicarbonato).','Extravasamento: infiltrar fentolamina.'],
+q:[['ae','Qual o tratamento do extravasamento de dopamina?','Infiltrar fentolamina no local','Aplicar gelo e insulina','Massagear com álcool','Nada, é inofensivo','Catecolaminas causam necrose. A fentolamina reverte a vasoconstrição local.'],
+['dil','Qual tipo de solução inativa a dopamina?','Bicarbonato de sódio (soluções alcalinas)','SG 5%','SF 0,9%','Ringer lactato','Catecolaminas são inativadas em pH alcalino.']]},
+
+{n:'Enoxaparina',a:'Clexane',c:'Heparina de baixo peso molecular',g:'coag',hv:1,u:'Prevenção e tratamento de trombose venosa e embolia pulmonar',
+ind:['Profilaxia de TEV','Tratamento de TVP e TEP','Síndrome coronariana aguda'],
+apr:'Seringas preenchidas de 20, 40, 60, 80 e 100 mg.',rec:'',
+dil:['SC, sem diluir.','Não retirar a bolha de ar da seringa.','Aplicar no abdome, a 5 cm do umbigo, alternando lados; prega cutânea durante toda a aplicação.','Não aspirar e não massagear.'],via:'SC, IV',
+pos:['Profilaxia: 40 mg SC 1x ao dia.','Tratamento: 1 mg/kg SC de 12/12h.','Ajustar se clearance abaixo de 30 mL/min.'],
+ae:['Sangramento','Hematoma no local','Trombocitopenia induzida por heparina','Hipercalemia'],
+cu:['Monitorar plaquetas e sinais de sangramento.','Antídoto parcial: protamina.'],
+q:[['dil','Como aplicar a enoxaparina em seringa preenchida?','SC no abdome, sem retirar a bolha de ar e sem massagear','IM no deltoide','IV em bolus rápido','SC no braço, aspirando antes','A bolha garante que todo o medicamento seja injetado. Massagear aumenta o hematoma.'],
+['pos','Qual a dose profilática usual de enoxaparina para TEV no adulto?','40 mg SC 1x ao dia','1 mg/kg IV de 6/6h','400 mg SC 1x ao dia','4 mg VO de 8/8h','Profilaxia 40 mg/dia; tratamento 1 mg/kg de 12/12h.']]},
+
+{n:'Escopolamina',a:'Butilbrometo de escopolamina, Buscopan',c:'Antiespasmódico anticolinérgico',g:'gi',u:'Cólicas e espasmos abdominais',
+ind:['Cólicas gastrointestinais, biliares e renais','Espasmos do trato urinário'],
+apr:'Ampola de 20 mg/mL. Associação com dipirona: 20 mg + 2,5 g em 5 mL.',rec:'',
+dil:['IV lento, puro ou diluído em SF ou SG.','Pode ser diluída em 100 mL de SF e infundida em 15 a 20 min.','Também IM ou SC.'],via:'IV, IM, SC',
+pos:['20 mg IV, IM ou SC, até 100 mg/dia.'],
+ae:['Boca seca','Taquicardia','Retenção urinária','Visão turva','Hipotensão'],
+cu:['Evitar em glaucoma de ângulo fechado, hiperplasia de próstata e taquiarritmias.'],
+q:[['ae','Em qual condição a escopolamina deve ser evitada?','Glaucoma de ângulo fechado','Hipotireoidismo','Asma leve','Anemia ferropriva','O efeito anticolinérgico pode aumentar a pressão intraocular.'],
+['ae','Quais efeitos anticolinérgicos são esperados com a escopolamina?','Boca seca, taquicardia e retenção urinária','Diarreia e salivação','Bradicardia e miose','Hipoglicemia','Ela bloqueia o parassimpático, assim como a atropina.']]},
+
+{n:'Fenitoína',a:'Hidantal',c:'Anticonvulsivante',g:'neuro',u:'Estado de mal epiléptico e prevenção de convulsões',
+ind:['Estado de mal epiléptico','Profilaxia de convulsões (trauma, neurocirurgia)'],
+apr:'Ampola de 50 mg/mL (5 mL = 250 mg).',rec:'',
+dil:['Diluir somente em SF 0,9% (precipita em SG).','Concentração final de 1 a 10 mg/mL.','Usar filtro em linha e lavar a via com SF antes e depois.','Velocidade máxima de 50 mg/min.'],via:'IV',
+pos:['Ataque: 15 a 20 mg/kg.','Manutenção: 100 mg de 8/8h.'],
+ae:['Hipotensão, bradicardia e arritmias se infundida rápido','Flebite e síndrome da luva púrpura','Nistagmo, ataxia e sonolência','Uso crônico: hiperplasia gengival'],
+cu:['Monitorização cardíaca no ataque.','Não aplicar IM.','Usar logo após o preparo.'],
+q:[['dil','Em qual solução a fenitoína deve ser diluída?','Somente SF 0,9%','Somente SG 5%','SG 10%','Ringer com glicose','A fenitoína precipita em glicose. Use SF 0,9% e filtro.'],
+['dil','Qual a velocidade máxima de infusão da fenitoína no adulto?','50 mg/min','500 mg/min','5 g/min','1 mg/h','Acima de 50 mg/min há risco de hipotensão, arritmias e parada.']]},
+
+{n:'Fentanil',a:'Fentanila',c:'Analgésico opioide',g:'dor',hv:1,u:'Analgesia potente, sedação em UTI e intubação',
+ind:['Analgesia em dor intensa','Sedoanalgesia em UTI','Indução anestésica e intubação'],
+apr:'Ampola de 50 mcg/mL (2, 5 e 10 mL).',rec:'',
+dil:['Bolus: IV lento, puro ou diluído em SF.','Infusão (exemplo): 50 mL (2.500 mcg) + 200 mL de SF = 250 mL (10 mcg/mL); ou puro em seringa de BIC.'],via:'IV, IM',
+pos:['Bolus: 1 a 2 mcg/kg (analgesia: 25 a 100 mcg).','Infusão: 1 a 3 mcg/kg/h, titulada.'],
+ae:['Depressão respiratória','Rigidez torácica em bolus rápido','Bradicardia e hipotensão','Náuseas, constipação e prurido'],
+cu:['Medicamento controlado.','Antídoto: naloxona.','Monitorar FR e SpO2.'],
+q:[['ae','Qual efeito adverso pode ocorrer com bolus rápido de fentanil?','Rigidez torácica','Hipoglicemia','Poliúria','Hiperplasia gengival','A rigidez torácica dificulta a ventilação. Injetar devagar.'],
+['ind','Qual a potência do fentanil em relação à morfina?','Cerca de 100 vezes mais potente','Cerca de 2 vezes menos potente','Igual','10.000 vezes mais potente','Por isso as doses são em microgramas.']]},
+
+{n:'Fluconazol',a:'Zoltec',c:'Antifúngico (triazol)',g:'atb',u:'Infecções por Candida e criptococose',
+ind:['Candidemia e candidíase invasiva','Candidíase esofágica','Meningite criptocócica (consolidação)'],
+apr:'Bolsa de 2 mg/mL (100 mL = 200 mg).',rec:'',
+dil:['Pronto para uso. Não diluir.','Infundir no máximo a 10 mL/min (200 mg/h).'],via:'IV, VO',
+pos:['200 a 800 mg/dia.','Candidemia: ataque de 800 mg, depois 400 mg/dia.'],
+ae:['Hepatotoxicidade','Náuseas e dor abdominal','Prolongamento do QT','Rash'],
+cu:['Muitas interações (inibe o citocromo P450).','Monitorar enzimas hepáticas.'],
+q:[['dil','Como é administrada a bolsa de fluconazol 2 mg/mL?','Pronta para uso, sem diluir, até 10 mL/min','Diluída em 1 L de SG','Em bolus de 1 min','IM','A bolsa já vem na concentração final.'],
+['ae','Qual efeito adverso do fluconazol exige monitorização laboratorial?','Hepatotoxicidade','Ototoxicidade','Hiperplasia gengival','Rigidez torácica','Azóis podem elevar enzimas hepáticas e causar hepatite.']]},
+
+{n:'Flumazenil',a:'Lanexat',c:'Antagonista de benzodiazepínicos',g:'ant',u:'Reverter a sedação por benzodiazepínicos',
+ind:['Reversão de sedação por benzodiazepínicos','Suspeita de intoxicação isolada por benzodiazepínico'],
+apr:'Ampola de 0,5 mg/5 mL (0,1 mg/mL).',rec:'',
+dil:['IV direto, sem diluir; pode ser diluído em SF ou SG 5%.','Aplicar em 15 segundos cada dose.'],via:'IV',
+pos:['0,2 mg IV em 15 s; repetir 0,1 a 0,2 mg a cada 60 s.','Dose máxima usual de 1 mg (até 3 mg/h).'],
+ae:['Convulsões em usuários crônicos de benzodiazepínicos','Agitação e ansiedade','Náuseas e vômitos','Ressedação, por ter meia-vida curta'],
+cu:['Observar por várias horas após a reversão.','Evitar em intoxicação mista com tricíclicos.'],
+q:[['ae','Qual o risco do flumazenil em usuário crônico de benzodiazepínico?','Convulsões por abstinência','Hipoglicemia','Bradicardia extrema','Hipotermia','A reversão abrupta desencadeia abstinência e convulsões.'],
+['pos','Como administrar o flumazenil?','0,2 mg IV em 15 s, repetindo 0,1 a 0,2 mg a cada 60 s','10 mg IM dose única','5 mg IV em bolus','1 mg SC de 6/6h','Titular até reverter, com máximo usual de 1 mg.']]},
+
+{n:'Furosemida',a:'Lasix',c:'Diurético de alça',g:'cv',u:'Edema agudo de pulmão, congestão e edemas',
+ind:['Edema agudo de pulmão','Insuficiência cardíaca congestiva','Edemas renais e hepáticos','Hipercalemia (adjuvante)'],
+apr:'Ampola de 20 mg/2 mL (10 mg/mL).',rec:'',
+dil:['IV direto lento em 1 a 2 min, sem diluir.','Doses altas: diluir em SF e não exceder 4 mg/min.'],via:'IV, IM, VO',
+pos:['20 a 40 mg IV, repetir conforme resposta.','Edema agudo de pulmão: 40 a 80 mg IV.'],
+ae:['Hipocalemia e hiponatremia','Desidratação e hipotensão','Ototoxicidade em infusão rápida ou doses altas','Hiperuricemia'],
+cu:['Proteger da luz.','Controlar diurese, peso e eletrólitos.'],
+q:[['ae','Qual distúrbio eletrolítico é mais comum com furosemida?','Hipocalemia','Hipercalemia','Hipernatremia','Hipercalcemia','A furosemida aumenta a perda urinária de potássio.'],
+['dil','Qual cuidado com a furosemida IV em doses altas?','Infundir no máximo a 4 mg/min pelo risco de ototoxicidade','Fazer sempre em bolus rápido','Diluir em bicarbonato','Aplicar IM no deltoide','Infusão rápida de doses altas pode lesar a audição.']]},
+
+{n:'Gentamicina',a:'Garamicina',c:'Aminoglicosídeo',g:'atb',u:'Infecções por gram-negativos e sinergia em endocardite',
+ind:['Infecções por gram-negativos','Pielonefrite','Endocardite (associada a beta-lactâmico)'],
+apr:'Ampolas de 40 mg/mL, 80 mg/2 mL, 160 mg/2 mL e 280 mg/2 mL.',rec:'',
+dil:['Diluir em 100 mL de SF 0,9% ou SG 5%.','Infundir em 30 a 60 minutos.'],via:'IV, IM',
+pos:['3 a 5 mg/kg/dia, em dose única diária ou dividida de 8/8h.'],
+ae:['Nefrotoxicidade','Ototoxicidade','Bloqueio neuromuscular'],
+cu:['Não misturar com penicilinas na mesma solução ou equipo.','Monitorar função renal.'],
+q:[['pos','Qual a dose usual de gentamicina no adulto?','3 a 5 mg/kg/dia','30 a 50 mg/kg/dia','0,3 mg/kg/dia','300 mg/kg/dia','Dose diária total de 3 a 5 mg/kg.'],
+['dil','Qual cuidado ao administrar gentamicina junto com penicilinas?','Não misturar no mesmo frasco ou equipo, pois há inativação','Misturar para potencializar','Aplicar ambos IM no mesmo local','Nenhum cuidado','Beta-lactâmicos inativam aminoglicosídeos quando misturados.']]},
+
+{n:'Glicose 50%',a:'Glicose hipertônica',c:'Solução hipertônica de glicose',g:'ele',hv:1,u:'Hipoglicemia grave',
+ind:['Hipoglicemia grave','Hipercalemia (associada à insulina)'],
+apr:'Ampola de 10 mL a 50% (5 g de glicose).',rec:'',
+dil:['IV lento em veia calibrosa, puro ou diluído.','Lavar a veia com SF após a aplicação.'],via:'IV',
+pos:['Hipoglicemia: 20 a 50 mL IV (10 a 25 g de glicose).','Repetir conforme glicemia capilar.'],
+ae:['Flebite e necrose se extravasar (hipertônica)','Hiperglicemia de rebote'],
+cu:['Em etilistas e desnutridos, dar tiamina antes (risco de Wernicke).','Checar glicemia 15 min após.'],
+q:[['pos','Na hipoglicemia grave do adulto, qual a conduta usual com glicose 50%?','20 a 50 mL IV (10 a 25 g de glicose)','500 mL em bolus','1 mL SC','5 mL IM','A dose é repetida conforme a glicemia capilar.'],
+['ae','Qual o risco do extravasamento de glicose 50%?','Flebite e necrose tecidual','Nenhum','Hipotermia local','Coceira leve','A solução é muito hipertônica e lesa a veia e os tecidos.']]},
+
+{n:'Gluconato de cálcio 10%',a:'Cálcio',c:'Eletrólito',g:'ele',u:'Hipocalcemia, hipercalemia grave e intoxicação por magnésio',
+ind:['Hipocalcemia sintomática','Hipercalemia com alteração no ECG','Intoxicação por sulfato de magnésio'],
+apr:'Ampola de 10 mL a 10% (1 g; cerca de 4,6 mEq de cálcio).',rec:'',
+dil:['IV lento em 5 a 10 min, puro ou diluído em 100 mL de SF ou SG 5%.','Usar veia calibrosa.'],via:'IV',
+pos:['10 a 30 mL (1 a 3 g) IV lento, repetir conforme necessidade.'],
+ae:['Bradicardia e arritmias se infundido rápido','Hipotensão e sensação de calor','Necrose se extravasar'],
+cu:['Não misturar com bicarbonato nem ceftriaxona.','Cuidado em pacientes digitalizados.'],
+q:[['ind','O gluconato de cálcio 10% é o antídoto de qual medicamento?','Sulfato de magnésio','Morfina','Heparina','Diazepam','O cálcio antagoniza os efeitos do magnésio sobre a placa motora e o coração.'],
+['ind','Por que se usa gluconato de cálcio na hipercalemia grave?','Para estabilizar a membrana do miocárdio','Para eliminar o potássio pela urina','Para levar o potássio para o intestino','Para sedar o paciente','Ele não reduz o potássio; protege o coração de arritmias enquanto outras medidas agem.']]},
+
+{n:'Haloperidol',a:'Haldol',c:'Antipsicótico típico',g:'neuro',u:'Agitação psicomotora, psicose e delirium',
+ind:['Agitação psicomotora','Surtos psicóticos','Delirium'],
+apr:'Ampola de 5 mg/mL. Decanoato de 50 mg/mL (somente IM, uso mensal).',rec:'',
+dil:['IM, sem diluir.','A forma decanoato é exclusivamente IM profunda.','Uso IV só em ambiente monitorizado, por protocolo.'],via:'IM',
+pos:['Agitação: 2,5 a 5 mg IM, pode repetir a cada 30 a 60 min.'],
+ae:['Sintomas extrapiramidais: distonia aguda e acatisia','Sedação','Prolongamento do QT','Síndrome neuroléptica maligna','Hipotensão'],
+cu:['Observar rigidez, febre e alteração de consciência.','Pode ser associado a prometazina na contenção química.'],
+q:[['ae','Qual efeito adverso agudo é típico do haloperidol?','Distonia aguda e outros sintomas extrapiramidais','Ototoxicidade','Hipoglicemia grave','Colite pseudomembranosa','O bloqueio dopaminérgico causa sintomas extrapiramidais.'],
+['ae','Qual reação grave cursa com febre alta, rigidez muscular e confusão após haloperidol?','Síndrome neuroléptica maligna','Síndrome do homem vermelho','Reação de Jarisch-Herxheimer','Síndrome da luva púrpura','É uma emergência médica: suspender o antipsicótico.']]},
+
+{n:'Heparina não fracionada',a:'Heparina sódica',c:'Anticoagulante',g:'coag',hv:1,u:'Anticoagulação na trombose, embolia e síndrome coronariana',
+ind:['Profilaxia de TEV','Tratamento de TVP, TEP e síndrome coronariana','Circulação extracorpórea e hemodiálise'],
+apr:'Frasco de 5.000 UI/mL (5 mL = 25.000 UI). Ampola SC de 5.000 UI/0,25 mL.',rec:'',
+dil:['SC: sem diluir, no abdome; não aspirar nem massagear.','IV contínua (exemplo): 25.000 UI + 245 mL de SF = 250 mL (100 UI/mL), em BIC.'],via:'SC, IV',
+pos:['Profilaxia: 5.000 UI SC de 8/8h ou 12/12h.','Tratamento: bolus de 80 UI/kg e 18 UI/kg/h, ajustado pelo TTPa.'],
+ae:['Sangramento','Trombocitopenia induzida por heparina','Hematoma no local','Hipercalemia'],
+cu:['Dupla checagem da dose.','Monitorar TTPa e plaquetas.','Antídoto: sulfato de protamina.'],
+q:[['ind','Qual o antídoto da heparina?','Sulfato de protamina','Vitamina K','Flumazenil','Naloxona','A protamina se liga à heparina e a neutraliza.'],
+['pos','Qual exame é usado para ajustar a heparina IV contínua?','TTPa','Glicemia','TGO','Ureia','A dose é ajustada pelo TTPa, conforme protocolo.']]},
+
+{n:'Hidralazina',a:'Nepresol',c:'Vasodilatador anti-hipertensivo',g:'cv',u:'Crise hipertensiva, principalmente na gestação',
+ind:['Crise hipertensiva na pré-eclâmpsia e eclâmpsia','Emergências hipertensivas'],
+apr:'Ampola de 20 mg/mL.',rec:'',
+dil:['Diluir 1 ampola (20 mg) em 19 mL de AD = 20 mL (1 mg/mL).','Aplicar IV lento.'],via:'IV, IM',
+pos:['Gestante: 5 mg IV a cada 20 min, até 30 mg.','Meta: PA diastólica entre 90 e 100 mmHg.'],
+ae:['Taquicardia reflexa','Cefaleia e rubor','Hipotensão','Sofrimento fetal se a PA cair demais'],
+cu:['Aferir PA a cada 5 a 10 min após a dose.','Monitorar batimentos cardíacos fetais.'],
+q:[['dil','Como é feita a diluição usual da hidralazina 20 mg/mL?','1 mL + 19 mL de AD = 1 mg/mL','1 mL + 1 mL de glicose 50%','Não se dilui','1 mL em 1.000 mL de SF em bolus','Assim cada 5 mL contém 5 mg, facilitando a dose fracionada.'],
+['pos','Na crise hipertensiva da gestante, como usar a hidralazina?','5 mg IV a cada 20 min, até 30 mg','50 mg IV em bolus único','0,5 mg IM','200 mg IV de 1/1h','Doses pequenas e repetidas evitam queda brusca da PA e sofrimento fetal.']]},
+
+{n:'Hidrocortisona',a:'Solu-Cortef, Flebocortid',c:'Corticoide',g:'hor',u:'Insuficiência adrenal, choque séptico refratário, asma e anafilaxia',
+ind:['Insuficiência adrenal e crise addisoniana','Choque séptico refratário a vasopressor','Asma grave e anafilaxia (adjuvante)'],
+apr:'Frasco-ampola de 100 mg ou 500 mg (pó).',rec:'100 mg em 2 mL do diluente ou de água destilada.',
+dil:['IV direto lento (30 s a 1 min), ou','Diluir em 100 mL de SF 0,9% ou SG 5% e infundir em 20 a 30 min.'],via:'IV, IM',
+pos:['Choque séptico: 200 mg/dia (50 mg de 6/6h).','Asma/anafilaxia: 100 a 200 mg IV.','Crise adrenal: 100 mg IV, depois 50 mg de 6/6h.'],
+ae:['Hiperglicemia','Hipertensão e retenção de sódio','Hipocalemia','Imunossupressão'],
+cu:['Monitorar glicemia.','Não suspender abruptamente após uso prolongado.'],
+q:[['pos','No choque séptico refratário, qual dose de hidrocortisona costuma ser usada?','200 mg/dia (50 mg de 6/6h)','2 g/dia','5 mg/dia','20 mg a cada 2 semanas','Dose de estresse: cerca de 200 mg/dia.'],
+['ae','Quais efeitos adversos são esperados com hidrocortisona?','Hiperglicemia e retenção de sódio','Hipoglicemia e desidratação','Bradicardia grave','Ototoxicidade','Possui efeito glicocorticoide e mineralocorticoide.']]},
+
+{n:'Insulina regular',a:'Insulina humana R',c:'Hipoglicemiante (insulina de ação rápida)',g:'hor',hv:1,u:'Hiperglicemia, cetoacidose diabética e hipercalemia',
+ind:['Cetoacidose e estado hiperosmolar','Controle glicêmico hospitalar','Hipercalemia (com glicose)'],
+apr:'Frasco de 100 UI/mL (10 mL).',rec:'',
+dil:['SC: sem diluir, com seringa de insulina.','IV contínua: 100 UI + 100 mL de SF = 1 UI/mL; desprezar 20 a 50 mL pelo equipo antes de iniciar (adsorção ao plástico).','É a única insulina usada por via IV.'],via:'SC, IV, IM',
+pos:['Cetoacidose: 0,1 UI/kg/h IV após potássio de 3,3 mEq/L ou mais.','SC: conforme esquema e glicemia capilar.','Início SC em 30 min; pico em 2 a 3 h.'],
+ae:['Hipoglicemia','Hipocalemia','Lipodistrofia nos locais de aplicação'],
+cu:['Dupla checagem da dose.','Glicemia capilar de 1/1h na infusão IV.','Rodiziar locais de aplicação SC.'],
+q:[['dil','Qual é a insulina que pode ser usada por via IV?','Insulina regular','Insulina NPH','Insulina glargina','Insulina degludeca','Apenas a regular (e alguns análogos rápidos) pode ser usada IV. A NPH nunca.'],
+['dil','Por que se despreza parte da solução de insulina pelo equipo antes da infusão?','Porque a insulina adere ao plástico do frasco e do equipo','Para retirar glicose','Para diluir mais','Porque a insulina oxida na luz','Saturar o equipo garante que a dose prescrita chegue ao paciente.'],
+['ae','Qual distúrbio eletrolítico deve ser vigiado na insulina IV?','Hipocalemia','Hipernatremia','Hipercalcemia','Hipermagnesemia','A insulina leva o potássio para dentro das células.']]},
+
+{n:'Lidocaína 2% sem vasoconstritor',a:'Xylocaína',c:'Anestésico local e antiarrítmico classe IB',g:'cv',hv:1,u:'Anestesia local e arritmias ventriculares',
+ind:['Arritmias ventriculares (alternativa à amiodarona)','Anestesia local e bloqueios'],
+apr:'Frasco de 2% (20 mg/mL), 5 ou 20 mL.',rec:'',
+dil:['Arritmia: bolus IV sem diluir.','Manutenção: diluir em SG 5% em BIC.','Só usar IV a apresentação sem vasoconstritor.'],via:'IV, infiltração',
+pos:['Arritmia: 1 a 1,5 mg/kg IV; repetir 0,5 a 0,75 mg/kg (máx. 3 mg/kg).','Manutenção: 1 a 4 mg/min.'],
+ae:['Parestesia perioral, zumbido, gosto metálico','Confusão e convulsões','Bradicardia e hipotensão'],
+cu:['Conferir o rótulo: com ou sem vasoconstritor.','Monitorização cardíaca.'],
+q:[['dil','Qual apresentação de lidocaína pode ser usada IV como antiarrítmico?','Lidocaína 2% sem vasoconstritor','Lidocaína com adrenalina','Lidocaína gel','Lidocaína spray 10%','A forma com vasoconstritor é só para infiltração local.'],
+['ae','Quais são sinais precoces de toxicidade por lidocaína?','Parestesia perioral, zumbido e gosto metálico','Poliúria e sede','Diarreia','Hipertermia','Sinais neurológicos precedem convulsões e arritmias.']]},
+
+{n:'Meropenem',a:'Meronem',c:'Carbapenêmico',g:'atb',u:'Infecções hospitalares graves e por bactérias multirresistentes',
+ind:['Sepse hospitalar','Infecções por gram-negativos produtores de ESBL','Meningite e neutropenia febril'],
+apr:'Frasco-ampola de 500 mg ou 1 g.',rec:'1 g em 20 mL de água destilada (50 mg/mL).',
+dil:['Diluir em 50 a 200 mL de SF 0,9% (mais estável que em SG).','Infundir em 15 a 30 min, ou em infusão estendida de 3 h.'],via:'IV',
+pos:['1 g IV de 8/8h.','Meningite: 2 g de 8/8h.','Ajustar na insuficiência renal.'],
+ae:['Diarreia e colite','Convulsões (menos que o imipenem)','Náuseas, rash e flebite'],
+cu:['Reduz muito o nível de ácido valproico.','Perguntar sobre alergia a beta-lactâmicos.'],
+q:[['ind','A qual classe pertence o meropenem?','Carbapenêmicos','Aminoglicosídeos','Macrolídeos','Glicopeptídeos','Meropenem, imipenem e ertapenem são carbapenêmicos.'],
+['ae','Qual interação importante o meropenem tem com o ácido valproico?','Reduz o nível do valproato, com risco de convulsão','Eleva o valproato a níveis tóxicos','Nenhuma','Causa hipoglicemia','O efeito é rápido e intenso. A associação deve ser evitada.']]},
+
+{n:'Metoclopramida',a:'Plasil',c:'Antiemético e procinético',g:'gi',u:'Náuseas e vômitos, gastroparesia e preparo para exames',
+ind:['Náuseas e vômitos','Gastroparesia','Facilitar passagem de sonda e exames'],
+apr:'Ampola de 10 mg/2 mL.',rec:'',
+dil:['IV lento em no mínimo 3 min, ou','Diluir em 50 mL de SF e infundir em 15 min.','Também IM.'],via:'IV, IM',
+pos:['10 mg até 3 vezes ao dia.','Máximo de 30 mg/dia (0,5 mg/kg/dia).'],
+ae:['Reações extrapiramidais (distonia aguda), principalmente em jovens','Sonolência e inquietação','Discinesia tardia no uso prolongado'],
+cu:['Contraindicada em obstrução, perfuração ou hemorragia digestiva.','Tratar distonia com anticolinérgico ou anti-histamínico.'],
+q:[['dil','Como administrar a metoclopramida IV?','Lentamente, em no mínimo 3 min, ou diluída em 15 min','Em bolus de 5 segundos','Somente IM no deltoide','Diluída em 1.000 mL em 24 h','Injeção rápida aumenta ansiedade, inquietação e efeitos extrapiramidais.'],
+['ae','Qual efeito adverso, mais frequente em jovens, a metoclopramida pode causar?','Distonia aguda','Ototoxicidade','Hipoglicemia','Hiperplasia gengival','É uma reação extrapiramidal por bloqueio dopaminérgico.']]},
+
+{n:'Metronidazol',a:'Flagyl',c:'Nitroimidazólico (antimicrobiano)',g:'atb',u:'Infecções por anaeróbios, C. difficile e protozoários',
+ind:['Infecções abdominais e ginecológicas por anaeróbios','Colite por C. difficile','Amebíase e giardíase'],
+apr:'Bolsa de 500 mg/100 mL (5 mg/mL).',rec:'',
+dil:['Pronto para uso. Não diluir.','Infundir em 30 a 60 min.'],via:'IV, VO',
+pos:['500 mg IV de 8/8h.'],
+ae:['Gosto metálico','Náuseas','Efeito dissulfiram com álcool','Urina escura','Neuropatia periférica em uso prolongado'],
+cu:['Orientar a não ingerir álcool até 72 h após o fim.','Proteger da luz; não refrigerar.'],
+q:[['ae','O que ocorre se o paciente em uso de metronidazol ingerir álcool?','Efeito dissulfiram: náuseas, vômitos, rubor e taquicardia','Apenas sono profundo','Melhora da absorção','Nada','Evitar álcool durante e até 72 h após o tratamento.'],
+['dil','Como é administrada a bolsa de metronidazol 500 mg/100 mL?','Pronta para uso, em 30 a 60 min','Diluída em 1.000 mL','Em bolus de 1 min','IM','A bolsa já está na concentração de uso.']]},
+
+{n:'Midazolam',a:'Dormonid',c:'Benzodiazepínico',g:'dor',hv:1,u:'Sedação, intubação e crises convulsivas',
+ind:['Sedação para procedimentos e intubação','Sedação contínua em UTI','Crise convulsiva (IM ou IV)'],
+apr:'Ampolas de 5 mg/mL (3 e 10 mL) e 1 mg/mL (5 mL).',rec:'',
+dil:['Bolus: IV lento, puro ou diluído em SF.','Infusão (exemplo): 150 mg (30 mL) + 120 mL de SF = 150 mL (1 mg/mL).','Compatível com SF e SG 5%.'],via:'IV, IM, intranasal',
+pos:['Sedação: 0,05 a 0,1 mg/kg (titular 1 a 2,5 mg).','Infusão: 0,02 a 0,2 mg/kg/h.','Convulsão: 10 mg IM.'],
+ae:['Depressão respiratória','Hipotensão','Sedação excessiva e amnésia','Delirium e tolerância'],
+cu:['Medicamento controlado.','Monitorar FR, SpO2 e nível de sedação.','Antídoto: flumazenil.'],
+q:[['ae','Qual o principal risco do midazolam IV?','Depressão respiratória','Hipertensão grave','Hiperglicemia','Nefrotoxicidade','Sempre ter material de via aérea à beira-leito.'],
+['ind','Qual o antídoto do midazolam?','Flumazenil','Naloxona','Protamina','Glucagon','O flumazenil antagoniza os benzodiazepínicos.']]},
+
+{n:'Morfina',a:'Dimorf',c:'Analgésico opioide',g:'dor',hv:1,u:'Dor intensa, infarto e edema agudo de pulmão',
+ind:['Dor intensa aguda ou oncológica','Dispneia e dor no infarto e edema agudo de pulmão'],
+apr:'Ampola de 10 mg/mL (1 mL). Também 0,1 e 0,2 mg/mL (uso espinhal).',rec:'',
+dil:['Diluir 1 mL (10 mg) em 9 mL de SF ou AD = 1 mg/mL.','Aplicar IV lento (4 a 5 min).'],via:'IV, IM, SC, VO',
+pos:['2 a 4 mg IV, repetir a cada 5 a 15 min conforme a dor.','SC/IM: 5 a 10 mg de 4/4h.'],
+ae:['Depressão respiratória','Hipotensão','Náuseas e vômitos','Constipação','Retenção urinária e prurido'],
+cu:['Medicamento controlado.','Monitorar FR e nível de consciência.','Antídoto: naloxona.'],
+q:[['dil','Como é feita a diluição usual da morfina 10 mg/mL para uso IV?','1 mL (10 mg) + 9 mL de SF ou AD = 1 mg/mL','1 mL + 1 mL = 10 mg/mL','Não se dilui','1 mL + 999 mL','Assim cada mL contém 1 mg, facilitando a titulação.'],
+['ae','Qual o efeito adverso mais grave da morfina?','Depressão respiratória','Diarreia','Hipertensão','Hiperglicemia','Monitorar frequência respiratória e sedação.'],
+['ae','Qual efeito adverso dos opioides deve ser prevenido no uso prolongado?','Constipação intestinal','Diarreia','Ototoxicidade','Insônia','A constipação não diminui com o tempo. Associar laxante.']]},
+
+{n:'Naloxona',a:'Narcan',c:'Antagonista de opioides',g:'ant',u:'Reverter intoxicação por opioides',
+ind:['Intoxicação por opioides','Depressão respiratória por opioides'],
+apr:'Ampola de 0,4 mg/mL.',rec:'',
+dil:['Pode ser feita pura IV, IM ou SC.','Para titular: 1 ampola + 9 mL de SF = 0,04 mg/mL.'],via:'IV, IM, SC, intranasal',
+pos:['Intoxicação: 0,4 a 2 mg, repetir a cada 2 a 3 min (até 10 mg).','Depressão respiratória pós-operatória: 0,04 mg, titulado.'],
+ae:['Síndrome de abstinência aguda','Taquicardia e hipertensão','Edema pulmonar','Retorno da dor'],
+cu:['Observar por horas: a naloxona dura menos que muitos opioides.'],
+q:[['ae','Por que o paciente que recebeu naloxona deve permanecer em observação?','A naloxona dura menos que muitos opioides e a depressão respiratória pode voltar','Porque causa sono prolongado','Porque causa hipoglicemia tardia','Não precisa de observação','A ressedação é comum. Pode ser necessária infusão contínua.'],
+['pos','Qual a dose inicial usual de naloxona na intoxicação por opioide?','0,4 a 2 mg IV, IM ou SC, repetindo a cada 2 a 3 min','40 mg IV','0,001 mg','100 mg VO','Repetir até restabelecer a respiração.']]},
+
+{n:'Nitroprussiato de sódio',a:'Nipride',c:'Vasodilatador',g:'cv',hv:1,u:'Emergência hipertensiva com vasodilatação potente',
+ind:['Emergências hipertensivas','Dissecção de aorta (com betabloqueador)','Insuficiência cardíaca aguda com hipertensão'],
+apr:'Frasco-ampola de 50 mg/2 mL.',rec:'',
+dil:['Diluir 50 mg em 248 mL de SG 5% = 250 mL (200 mcg/mL).','Proteger o frasco e o equipo da luz.','BIC, via exclusiva.'],via:'IV',
+pos:['Iniciar com 0,3 a 0,5 mcg/kg/min e titular até 10 mcg/kg/min.'],
+ae:['Hipotensão grave','Intoxicação por cianeto e tiocianato','Taquicardia reflexa','Cefaleia e náuseas'],
+cu:['Descartar se a solução ficar azul, verde ou vermelho-escura.','Monitorar PA de forma contínua, preferencialmente invasiva.'],
+q:[['dil','Qual cuidado especial no preparo do nitroprussiato de sódio?','Proteger o frasco e o equipo da luz','Aquecer a 40 °C','Agitar vigorosamente','Diluir em bicarbonato','A luz degrada o nitroprussiato e libera cianeto.'],
+['ae','Qual toxicidade grave pode ocorrer com doses altas ou uso prolongado de nitroprussiato?','Intoxicação por cianeto e tiocianato','Intoxicação por chumbo','Hipercalcemia','Síndrome do homem vermelho','A molécula libera cianeto. Observar acidose metabólica.']]},
+
+{n:'Noradrenalina',a:'Norepinefrina',c:'Catecolamina vasopressora',g:'cv',hv:1,u:'Choque séptico e hipotensão grave (vasopressor de escolha)',
+ind:['Choque séptico','Choque distributivo e hipotensão grave'],
+apr:'Ampola de 4 mL (4 mg de noradrenalina base).',rec:'',
+dil:['Solução padrão comum: 4 ampolas (16 mg) + 234 mL de SG 5% = 250 mL (64 mcg/mL).','Preferir SG 5% (protege da oxidação).','BIC, acesso central e via exclusiva.'],via:'IV',
+pos:['0,05 a 1 mcg/kg/min, titulada para PAM de 65 mmHg ou mais.'],
+ae:['Necrose em extravasamento','Isquemia de extremidades','Arritmias','Hipertensão e bradicardia reflexa'],
+cu:['Nunca interromper bruscamente; trocar seringa ou bolsa sem pausa.','Extravasamento: fentolamina.','Controle rigoroso da PA.'],
+q:[['dil','Qual a via recomendada para noradrenalina em infusão contínua?','Acesso venoso central, em bomba de infusão','IM no deltoide','SC no abdome','Bolus em veia periférica fina','Pode ser iniciada em veia periférica calibrosa por pouco tempo, mas o ideal é acesso central.'],
+['ind','Qual a meta de PAM buscada com noradrenalina no choque séptico?','PAM de 65 mmHg ou mais','PAM de 130 mmHg ou mais','PAM até 40 mmHg','PAS acima de 200 mmHg','A meta inicial é PAM de 65 mmHg ou mais.']]},
+
+{n:'Omeprazol',a:'Losec',c:'Inibidor da bomba de prótons',g:'gi',u:'Úlcera, hemorragia digestiva alta e proteção gástrica',
+ind:['Hemorragia digestiva alta','Úlcera péptica','Profilaxia de úlcera de estresse'],
+apr:'Frasco-ampola de 40 mg + diluente de 10 mL.',rec:'Com o diluente próprio (10 mL).',
+dil:['IV lento em no mínimo 2,5 min (máx. 4 mL/min), ou','Diluir em 100 mL de SF ou SG 5% e infundir em 20 a 30 min.','Usar logo após o preparo.'],via:'IV, VO',
+pos:['40 mg IV 1x ao dia.','Hemorragia digestiva alta: 80 mg em bolus e 8 mg/h, ou 40 mg de 12/12h.'],
+ae:['Cefaleia','Diarreia e náuseas','Hipomagnesemia no uso prolongado','Maior risco de C. difficile'],
+cu:['Descartar se a solução mudar de cor.'],
+q:[['dil','Como reconstituir o omeprazol 40 mg IV?','Com o diluente próprio (10 mL) e aplicar lento em no mínimo 2,5 min','Com 1 mL de lidocaína','Com bicarbonato','Não precisa reconstituir','O pó deve ser reconstituído com o diluente que acompanha o frasco.'],
+['pos','Na hemorragia digestiva alta, como o omeprazol costuma ser prescrito?','80 mg IV em bolus, depois 8 mg/h','10 mg VO 1x por semana','800 mg IV em bolus','1 mg/h por 1 hora','Esquema clássico de bolus seguido de infusão contínua.']]},
+
+{n:'Ondansetrona',a:'Zofran, Vonau',c:'Antiemético (antagonista 5-HT3)',g:'gi',u:'Náuseas e vômitos pós-operatórios e por quimioterapia',
+ind:['Náuseas e vômitos por quimioterapia','Náuseas e vômitos pós-operatórios'],
+apr:'Ampolas de 4 mg/2 mL e 8 mg/4 mL.',rec:'',
+dil:['IV lento em 2 a 5 min, sem diluir, ou','Diluir em 50 a 100 mL de SF ou SG 5% e infundir em 15 min.','Também IM.'],via:'IV, IM, VO',
+pos:['4 a 8 mg IV de 8/8h.'],
+ae:['Cefaleia','Constipação','Prolongamento do QT','Tontura'],
+cu:['Cuidado em pacientes com QT longo ou distúrbios de potássio e magnésio.'],
+q:[['ae','Qual efeito adverso cardíaco a ondansetrona pode causar?','Prolongamento do intervalo QT','Bloqueio AV total sempre','Hipertensão maligna','Tamponamento','Evitar doses altas IV em pacientes com QT longo.'],
+['pos','Qual a dose usual de ondansetrona IV no adulto?','4 a 8 mg de 8/8h','80 mg de 1/1h','0,4 mg 1x ao dia','40 mg de 4/4h','Dose usual de 4 a 8 mg.']]},
+
+{n:'Oxacilina',a:'Staficilin-N',c:'Penicilina resistente à penicilinase',g:'atb',u:'Infecções por estafilococo sensível à oxacilina',
+ind:['Infecções por S. aureus sensível (MSSA)','Celulite, osteomielite e endocardite estafilocócica'],
+apr:'Frasco-ampola de 500 mg.',rec:'500 mg em 5 mL de água destilada.',
+dil:['Diluir em 50 a 100 mL de SF 0,9% ou SG 5%.','Infundir em 30 min.'],via:'IV, IM',
+pos:['1 a 2 g IV de 4/4h ou 6/6h.'],
+ae:['Flebite','Reações alérgicas','Nefrite intersticial','Hepatotoxicidade e neutropenia'],
+cu:['Trocar acesso periférico se houver flebite.','Confirmar alergia a penicilinas.'],
+q:[['ind','A oxacilina é usada principalmente contra qual microrganismo?','Staphylococcus aureus sensível à oxacilina','Pseudomonas aeruginosa','Fungos','Vírus herpes','É a droga de escolha para MSSA.'],
+['pos','Qual a posologia usual de oxacilina?','1 a 2 g IV de 4/4h ou 6/6h','100 mg VO 1x ao dia','10 g IV 1x por semana','500 mg IM dose única','Tem meia-vida curta, por isso o intervalo é curto.']]},
+
+{n:'Penicilina G benzatina',a:'Benzetacil',c:'Penicilina de depósito',g:'atb',u:'Sífilis e prevenção de febre reumática',
+ind:['Sífilis','Profilaxia de febre reumática','Faringite estreptocócica'],
+apr:'Frasco-ampola de 600.000 UI ou 1.200.000 UI.',rec:'1.200.000 UI com 4 mL de água destilada; agitar até suspensão homogênea.',
+dil:['Somente IM profunda, preferencialmente ventroglúteo ou dorsoglúteo.','Nunca IV.','Aplicar lentamente com agulha calibrosa.'],via:'IM',
+pos:['Sífilis primária, secundária e latente recente: 2,4 milhões UI IM dose única (1,2 milhão em cada glúteo).','Sífilis latente tardia ou terciária: 2,4 milhões UI 1x por semana por 3 semanas.'],
+ae:['Dor no local','Anafilaxia','Reação de Jarisch-Herxheimer','Síndrome de Hoigné (injeção IV acidental)'],
+cu:['Pode ser aplicada na atenção básica, com protocolo para anafilaxia.','Observar o paciente por 30 min.'],
+q:[['dil','Qual a via de administração da penicilina G benzatina?','Somente IM profunda, nunca IV','IV em bolus','SC','IV diluída em 100 mL','Por ser suspensão, a aplicação IV pode causar embolia e morte.'],
+['pos','Na sífilis primária, qual a dose de penicilina G benzatina?','2,4 milhões UI IM dose única (1,2 milhão em cada glúteo)','1.200 UI IV','24 milhões UI VO','600.000 UI IV de 4/4h','Dose única de 2,4 milhões UI.'],
+['ae','Qual reação com febre e mal-estar pode ocorrer nas primeiras 24 h após tratar sífilis?','Reação de Jarisch-Herxheimer','Síndrome do homem vermelho','Síndrome neuroléptica maligna','Rigidez torácica','Ocorre pela destruição maciça dos treponemas e não é alergia.']]},
+
+{n:'Piperacilina + tazobactam',a:'Tazocin',c:'Penicilina com inibidor de betalactamase',g:'atb',u:'Infecções hospitalares graves, incluindo Pseudomonas',
+ind:['Pneumonia hospitalar','Infecções abdominais','Neutropenia febril e sepse'],
+apr:'Frasco-ampola de 4 g + 0,5 g (4,5 g).',rec:'4,5 g em 20 mL de água destilada ou SF.',
+dil:['Diluir em 100 mL de SF 0,9% ou SG 5%.','Infundir em 30 min, ou em infusão estendida de 4 h.'],via:'IV',
+pos:['4,5 g IV de 6/6h ou 8/8h.'],
+ae:['Diarreia','Reações alérgicas','Trombocitopenia','Hipocalemia','Flebite'],
+cu:['Não misturar com aminoglicosídeos.','Confirmar alergia a penicilinas.'],
+q:[['pos','Qual a posologia usual da piperacilina + tazobactam?','4,5 g IV de 6/6h ou 8/8h','450 mg VO de 12/12h','45 g IV dose única','0,45 g IM 1x ao dia','Dose de 4,5 g, de 6/6h na maioria das infecções graves.'],
+['dil','Por que a piperacilina + tazobactam não deve ser misturada com aminoglicosídeos?','Porque inativa o aminoglicosídeo','Porque forma gás','Porque fica azul','Pode misturar sem problemas','Administrar em horários ou vias separadas.']]},
+
+{n:'Prometazina',a:'Fenergan',c:'Anti-histamínico H1 (fenotiazínico)',g:'out',u:'Reações alérgicas, náuseas e sedação',
+ind:['Reações alérgicas','Náuseas e vômitos','Sedação e agitação (associada ao haloperidol)'],
+apr:'Ampola de 50 mg/2 mL (25 mg/mL).',rec:'',
+dil:['Via preferencial: IM profunda, sem diluir.','IV só se indispensável: diluir e aplicar lento (máx. 25 mg/min) em veia calibrosa.'],via:'IM, IV',
+pos:['25 a 50 mg IM, até de 6/6h.'],
+ae:['Sedação intensa','Depressão respiratória','Hipotensão','Boca seca e retenção urinária','Lesão tecidual grave em extravasamento ou injeção intra-arterial'],
+cu:['Contraindicada em menores de 2 anos.','Interromper se houver dor ou queimação na injeção.'],
+q:[['ae','Qual a via preferencial da prometazina e por quê?','IM profunda, pois a IV pode causar lesão tecidual grave','IV em bolus, porque age mais rápido','SC, porque dói menos','Intradérmica','A prometazina é muito irritante e pode causar necrose e gangrena.'],
+['ae','Em qual faixa etária a prometazina é contraindicada?','Menores de 2 anos','Maiores de 60 anos','Adolescentes','Adultos jovens','Há risco de depressão respiratória fatal em crianças pequenas.']]},
+
+{n:'Sulfato de magnésio 50%',a:'MgSO4',c:'Eletrólito e anticonvulsivante',g:'ele',hv:1,u:'Prevenção e tratamento da eclâmpsia, hipomagnesemia e torsades de pointes',
+ind:['Pré-eclâmpsia grave e eclâmpsia','Hipomagnesemia','Torsades de pointes','Asma grave'],
+apr:'Ampola de 10 mL a 50% (5 g; 4 mEq/mL). Também a 10% e 20%.',rec:'',
+dil:['Ataque (Zuspan): 4 g = 8 mL de MgSO4 50% + 12 mL de AD, IV lento em 15 a 20 min (ou em 100 mL de SG 5%).','Manutenção: 10 mL de MgSO4 50% (5 g) + 490 mL de SG 5% a 100 mL/h = 1 g/h em BIC.'],via:'IV, IM',
+pos:['Zuspan: 4 g IV de ataque + 1 g/h por 24 h.','Torsades: 1 a 2 g IV em 5 a 20 min.'],
+ae:['Abolição do reflexo patelar (sinal inicial de toxicidade)','Depressão respiratória','Hipotensão e rubor','Bloqueio cardíaco e parada'],
+cu:['Antes de cada manutenção: reflexo patelar presente, FR de 16 ipm ou mais e diurese de 25 mL/h ou mais.','Ter gluconato de cálcio 10% à beira-leito (antídoto).'],
+q:[['pos','No esquema de Zuspan para pré-eclâmpsia grave, qual a dose de ataque de sulfato de magnésio?','4 g IV em 15 a 20 min','40 g IV em bolus','0,4 g IM','1 g VO','Ataque de 4 g IV, seguido de 1 g/h.'],
+['ae','Qual sinal clínico indica intoxicação inicial por magnésio?','Abolição do reflexo patelar','Midríase','Hipertermia','Poliúria','O reflexo some antes da depressão respiratória. Checar sempre.'],
+['ind','Qual o antídoto da intoxicação por sulfato de magnésio?','Gluconato de cálcio 10%','Naloxona','Flumazenil','Protamina','10 mL de gluconato de cálcio 10% IV lento.']]},
+
+{n:'Tenoxicam',a:'Tilatil',c:'Anti-inflamatório não esteroidal (AINE)',g:'dor',u:'Dor e inflamação articular e pós-operatória',
+ind:['Dor pós-operatória','Artrites e dor musculoesquelética','Crise de gota'],
+apr:'Frasco-ampola de 20 mg + diluente de 2 mL.',rec:'Com o diluente de 2 mL (água destilada).',
+dil:['IV direto lento ou IM, após reconstituição.','Pode ser diluído em 100 mL de SF.'],via:'IV, IM, VO',
+pos:['20 mg 1x ao dia (até 40 mg/dia por 2 dias em dor aguda).'],
+ae:['Dor epigástrica e sangramento digestivo','Lesão renal','Reações alérgicas'],
+cu:['Meia-vida longa: dose única diária.','Evitar em renais e com úlcera.'],
+q:[['dil','Como preparar o tenoxicam 20 mg?','Reconstituir com o diluente de 2 mL e aplicar IV lento ou IM','Diluir em 1 L e infundir em 24 h','Não pode ser IV nem IM','Aplicar SC','O frasco vem com diluente próprio.'],
+['pos','Qual a posologia usual do tenoxicam?','20 mg 1x ao dia','200 mg de 6/6h','2 mg de 1/1h','20 mg de 4/4h','A meia-vida longa permite dose única diária.']]},
+
+{n:'Tramadol',a:'Tramal',c:'Analgésico opioide fraco',g:'dor',hv:1,u:'Dor moderada a intensa',
+ind:['Dor moderada a intensa','Dor pós-operatória'],
+apr:'Ampola de 50 mg/mL (1 e 2 mL).',rec:'',
+dil:['Diluir em 100 mL de SF 0,9% ou SG 5% e infundir em 20 a 30 min.','IV direto, se necessário, muito lento (2 a 3 min).'],via:'IV, IM, SC, VO',
+pos:['50 a 100 mg de 6/6h ou 8/8h.','Máximo de 400 mg/dia.'],
+ae:['Náuseas e vômitos (muito frequentes)','Tontura e sudorese','Convulsões','Síndrome serotoninérgica com antidepressivos','Depressão respiratória'],
+cu:['Associar antiemético.','Evitar em epilepsia não controlada.'],
+q:[['ae','Qual o efeito adverso mais frequente do tramadol IV?','Náuseas e vômitos','Ototoxicidade','Hipercalemia','Hiperplasia gengival','Por isso é comum associar antiemético e infundir lentamente.'],
+['pos','Qual a dose máxima diária de tramadol no adulto?','400 mg','40 mg','1.000 mg','4 g','Doses acima de 400 mg/dia aumentam o risco de convulsões.']]},
+
+{n:'Vancomicina',a:'Vancocina',c:'Glicopeptídeo',g:'atb',u:'Infecções por gram-positivos resistentes, como MRSA',
+ind:['Infecções por MRSA','Endocardite e meningite por gram-positivos resistentes','Colite por C. difficile (somente via oral)'],
+apr:'Frasco-ampola de 500 mg ou 1 g.',rec:'500 mg em 10 mL de água destilada.',
+dil:['Concentração máxima de 5 mg/mL: 500 mg em 100 mL ou mais; 1 g em 200 mL ou mais de SF ou SG 5%.','Infundir em no mínimo 60 min por grama (até 10 mg/min).'],via:'IV, VO',
+pos:['15 a 20 mg/kg IV de 8/8h ou 12/12h.','Ajustar pelo nível sérico (vale) e função renal.'],
+ae:['Síndrome do homem vermelho (infusão rápida)','Nefrotoxicidade','Ototoxicidade','Flebite','Neutropenia'],
+cu:['Coletar nível sérico antes da 4ª dose, conforme protocolo.','Se ocorrer rubor, reduzir a velocidade.'],
+q:[['ae','O que é a síndrome do homem vermelho?','Reação à infusão rápida de vancomicina, com rubor, prurido e hipotensão','Alergia a penicilinas','Intoxicação por ferro','Sinal de nefrotoxicidade','É uma liberação de histamina, não alergia verdadeira. Reduzir a velocidade.'],
+['dil','Qual o tempo mínimo de infusão de 1 g de vancomicina?','60 minutos','5 minutos','Bolus','10 minutos','Infundir em no mínimo 60 min por grama.'],
+['pos','Como se monitora a dose da vancomicina?','Nível sérico (vale) e função renal','Glicemia capilar','TTPa','Gasometria','A dose é ajustada pelo nível sérico.']]}
+];
+
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+D.sort((a,b)=>a.n.localeCompare(b.n,'pt',{sensitivity:'base'}));
+D.forEach((d,i)=>d.id=i);
+const KEY='guiadil.v1';
+const S={fav:[],stats:{},hist:[]};
+try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)Object.assign(S,r)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const isFav=d=>S.fav.includes(d.n);
+const chev='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>';
+const starSvg=on=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>`;
+const hvTag='<span class="hv">Alta vigilância</span>';
+
+/* ---------- navegação ---------- */
+let view='guia',from='guia';const scrollMem={};
+function show(v){
+  scrollMem[view]=window.scrollY;
+  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
+  const tabV=v==='detalhe'?from:v;
+  document.querySelectorAll('.tab').forEach(t=>t.dataset.v===tabV?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'));
+  view=v;
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  const v=t.dataset.v;
+  if(v==='fav')renderFav();
+  if(v==='quiz'&&!QZ.active)renderQuizHome();
+  show(v);window.scrollTo(0,v===view?0:0);
+}));
+
+/* ---------- guia ---------- */
+let group='';
+function renderGroups(){
+  const used=[...new Set(D.map(d=>d.g))];
+  $('#groups').innerHTML=`<button class="chip" data-g="" aria-pressed="${!group}">Todos</button>`+
+    Object.keys(G).filter(k=>used.includes(k)).map(k=>`<button class="chip" data-g="${k}" aria-pressed="${group===k}">${G[k]}</button>`).join('');
+}
+$('#groups').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;group=b.dataset.g;renderGroups();renderList()});
+const rowHtml=d=>`<button class="row" data-id="${d.id}"><div class="row-main"><div class="row-name">${esc(d.n)}${d.hv?hvTag:''}${isFav(d)?'<span class="star-on" aria-label="favorito">★</span>':''}</div><div class="row-use">${esc(d.u)}</div></div>${chev}</button>`;
+const letterOf=d=>norm(d.n)[0].toUpperCase();
+function renderList(){
+  const q=norm($('#q').value.trim());
+  const items=D.filter(d=>(!group||d.g===group)&&(!q||norm([d.n,d.a,d.c,d.u].join(' ')).includes(q)));
+  const by={};items.forEach(d=>(by[letterOf(d)]=by[letterOf(d)]||[]).push(d));
+  $('#count').textContent=items.length===D.length?`${D.length} medicamentos`:`${items.length} de ${D.length} medicamentos`;
+  $('#list').innerHTML=items.length?Object.keys(by).map(L=>`<div class="group" id="L-${L}"><h2 class="letter-h">${L}</h2><div class="list">${by[L].map(rowHtml).join('')}</div></div>`).join('')
+    :`<div class="empty"><h3>Nada encontrado</h3><p>Tente outro nome ou limpe o filtro de grupo.</p></div>`;
+  $('#letters').innerHTML='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(L=>`<button data-l="${L}" ${by[L]?'':'disabled'}>${L}</button>`).join('');
+}
+$('#q').addEventListener('input',renderList);
+$('#letters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  const el=document.getElementById('L-'+b.dataset.l);const off=document.querySelector('#v-guia .sticky').offsetHeight+8;
+  window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off,behavior:'smooth'})});
+document.addEventListener('click',e=>{const r=e.target.closest('.row[data-id]');if(r)openDetail(+r.dataset.id)});
+
+/* ---------- ficha ---------- */
+let cur=null;
+const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+function openDetail(id){
+  const d=D[id];cur=d;if(view!=='detalhe')from=view;
+  $('#det-t').textContent=d.n;
+  $('#det').innerHTML=`<article class="label">
+    <div class="label-top"><p class="eyebrow">${G[d.g]}</p><h2>${esc(d.n)}</h2>${d.a?`<p class="alias">${esc(d.a)}</p>`:''}
+      <div class="tags"><span class="tag">${esc(d.c)}</span><span class="tag">Via: ${esc(d.via)}</span>${d.hv?hvTag:''}</div></div>
+    <div class="label-use"><p class="eyebrow">Para que serve</p><p>${esc(d.u)}</p></div>
+    <div class="sec"><h3><i></i>Indicações</h3>${ul(d.ind)}</div>
+    <div class="sec"><h3><i></i>Apresentação</h3><p>${esc(d.apr)}</p></div>
+    ${d.rec?`<div class="sec key"><h3><i></i>Reconstituição</h3><p>${esc(d.rec)}</p></div>`:''}
+    <div class="sec key"><h3><i></i>Diluição e administração</h3>${ul(d.dil)}</div>
+    <div class="sec"><h3><i></i>Posologia (adulto)</h3>${ul(d.pos)}</div>
+    <div class="sec warn"><h3><i></i>Efeitos adversos</h3>${ul(d.ae)}</div>
+    <div class="sec"><h3><i></i>Cuidados de enfermagem</h3>${ul(d.cu)}</div>
+  </article>
+  <div class="actions"><button class="btn wide" id="quiz-this">Quiz sobre ${esc(d.n.split(' ')[0])}</button></div>
+  <p class="note">Confirme sempre com a bula e o protocolo institucional.</p>`;
+  updFav();show('detalhe');window.scrollTo(0,0);
+  $('#quiz-this').onclick=()=>{startQuiz({drug:d.id,cat:'all',n:99});from='quiz';show('quiz');window.scrollTo(0,0)};
+}
+function updFav(){const on=isFav(cur);$('#fav-btn').innerHTML=starSvg(on);$('#fav-btn').classList.toggle('star-on',on);$('#fav-btn').setAttribute('aria-label',on?'Remover dos favoritos':'Adicionar aos favoritos')}
+$('#fav-btn').onclick=()=>{const i=S.fav.indexOf(cur.n);i>=0?S.fav.splice(i,1):S.fav.push(cur.n);save();updFav();renderList()};
+$('#back').onclick=()=>{const y=scrollMem[from]||0;if(from==='fav')renderFav();show(from);window.scrollTo(0,y)};
+window.addEventListener('scroll',()=>{if(view==='detalhe')$('#detbar').classList.toggle('scrolled',window.scrollY>90)},{passive:true});
+
+/* ---------- favoritos ---------- */
+function renderFav(){
+  const f=D.filter(isFav);
+  $('#fav-list').innerHTML=f.length?`<div class="list" style="margin-top:12px">${f.map(rowHtml).join('')}</div>
+    <div class="actions"><button class="btn wide" id="fav-quiz">Quiz só com favoritos</button></div>`
+    :`<div class="empty"><h3>Nenhum favorito ainda</h3><p>Abra a ficha de um medicamento e toque na estrela para guardá-lo aqui.</p></div>`;
+  const b=$('#fav-quiz');if(b)b.onclick=()=>{startQuiz({fav:true,cat:'all',n:20});show('quiz');window.scrollTo(0,0)};
+}
+
+/* ---------- quiz ---------- */
+function bank(){
+  const out=[];
+  D.forEach(d=>{
+    d.q.forEach((q,i)=>out.push({id:d.n+'#'+i,cat:q[0],d,text:q[1],ok:q[2],opts:[q[2],q[3],q[4],q[5]],exp:q[6]}));
+    const others=shuffle(D.filter(x=>x.g!==d.g));
+    out.push({id:'u#'+d.n,cat:'ind',d,text:`Para que serve: ${d.n}?`,ok:d.u,opts:[d.u,...others.slice(0,3).map(x=>x.u)],exp:`${d.n}: ${d.u.toLowerCase()}. Classe: ${d.c.toLowerCase()}.`});
+    out.push({id:'r#'+d.n,cat:'ind',d,text:`Qual medicamento é indicado para: ${d.u.charAt(0).toLowerCase()+d.u.slice(1)}?`,ok:d.n,opts:[d.n,...others.slice(3,6).map(x=>x.n)],exp:`${d.n} (${d.c.toLowerCase()}).`});
+    const cls=[...new Set(others.map(x=>x.c).filter(c=>c!==d.c))].slice(0,3);
+    if(cls.length===3)out.push({id:'c#'+d.n,cat:'ind',d,text:`A qual classe pertence: ${d.n}?`,ok:d.c,opts:[d.c,...cls],exp:`${d.n} é ${d.c.toLowerCase()}.`});
+  });
+  return out;
+}
+const QZ={active:false,cat:'all',n:10,list:[],i:0,score:0,wrong:[],cfg:null};
+function startQuiz(cfg){
+  QZ.cfg=cfg;let b=bank();
+  if(cfg.ids)b=b.filter(q=>cfg.ids.includes(q.id));
+  if(cfg.drug!=null)b=b.filter(q=>q.d.id===cfg.drug);
+  if(cfg.fav)b=b.filter(q=>isFav(q.d));
+  if(cfg.cat&&cfg.cat!=='all')b=b.filter(q=>q.cat===cfg.cat);
+  QZ.list=shuffle(b).slice(0,cfg.n||10).map(q=>({...q,opts:shuffle(q.opts)}));
+  QZ.i=0;QZ.score=0;QZ.wrong=[];QZ.active=true;
+  if(!QZ.list.length){QZ.active=false;renderQuizHome();return}
+  renderQ();
+}
+function renderQuizHome(){
+  QZ.active=false;
+  const cats=[['all','Todos os temas'],...Object.entries(CAT)];
+  const stat=Object.keys(CAT).map(k=>{const s=S.stats[k]||[0,0];const p=s[1]?Math.round(s[0]/s[1]*100):0;
+    return `<div class="stat"><span class="nm">${CAT[k]}</span><span class="pc mono">${s[1]?p+'% · '+s[0]+'/'+s[1]:'sem respostas'}</span><div class="bar"><span style="width:${p}%"></span></div></div>`}).join('');
+  const hist=S.hist.slice(-5).reverse();
+  $('#quiz').innerHTML=`<header class="top"><h1 style="font-size:28px;font-weight:800">Quiz</h1><p style="color:var(--muted);margin:2px 0 0">${bank().length} perguntas sobre os ${D.length} medicamentos do guia</p></header>
+  <div class="panel"><p class="fld-label">Tema</p><div class="opt-group" id="qz-cat">${cats.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${QZ.cat===k}">${l}</button>`).join('')}</div>
+    <p class="fld-label">Número de perguntas</p><div class="opt-group" id="qz-n">${[10,20,30,999].map(n=>`<button class="chip mono" data-n="${n}" aria-pressed="${QZ.n===n}">${n===999?'Todas':n}</button>`).join('')}</div>
+    <button class="btn" style="width:100%" id="qz-go">Começar quiz</button></div>
+  <div class="panel"><h2>Seu desempenho</h2><p class="sub">Acertos acumulados por tema, salvos neste aparelho.</p>${stat}
+    ${hist.length?`<p class="fld-label" style="margin-top:18px">Últimos quizzes</p><div class="hist">${hist.map(h=>`<div><span>${esc(h.t)} · ${esc(h.w)}</span><strong class="mono">${h.s}/${h.n}</strong></div>`).join('')}</div>`:''}</div>`;
+  $('#qz-cat').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;QZ.cat=b.dataset.k;renderQuizHome()};
+  $('#qz-n').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;QZ.n=+b.dataset.n;renderQuizHome()};
+  $('#qz-go').onclick=()=>{startQuiz({cat:QZ.cat,n:QZ.n});window.scrollTo(0,0)};
+}
+function renderQ(){
+  const q=QZ.list[QZ.i],tot=QZ.list.length;
+  $('#quiz').innerHTML=`<div class="q-top"><button class="icon-btn" id="qz-exit" aria-label="Sair do quiz"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <span class="mono" id="qz-sc" style="color:var(--muted);font-size:14px">${QZ.i+1} / ${tot} · ${QZ.score} acertos</span><span class="q-cat">${CAT[q.cat].split(' ')[0]}</span></div>
+  <div class="q-prog"><span style="width:${QZ.i/tot*100}%"></span></div>
+  <p class="q-text">${esc(q.text)}</p>
+  <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${'ABCD'[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>
+  <div id="qz-fb"></div>`;
+  $('#qz-exit').onclick=()=>{QZ.active=false;renderQuizHome();window.scrollTo(0,0)};
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+}
+function answer(i){
+  const q=QZ.list[QZ.i],right=q.opts[i]===q.ok;
+  const st=S.stats[q.cat]||(S.stats[q.cat]=[0,0]);st[1]++;if(right){st[0]++;QZ.score++}else QZ.wrong.push(q);save();
+  document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;const o=q.opts[k];
+    if(o===q.ok)b.classList.add('right');else if(k===i)b.classList.add('wrong');else b.classList.add('dim')});
+  const last=QZ.i===QZ.list.length-1;
+  $('#qz-sc').textContent=`${QZ.i+1} / ${QZ.list.length} · ${QZ.score} acertos`;
+  $('#qz-fb').innerHTML=`<div class="fb ${right?'ok':'no'}"><h3>${right?'Correto':'Resposta incorreta'}</h3>
+    ${right?'':`<p><strong>Certa:</strong> ${esc(q.ok)}</p>`}<p>${esc(q.exp||'')}</p>
+    <button class="link" id="qz-see">Ver ficha de ${esc(q.d.n)}</button></div>
+    <button class="btn next" id="qz-next">${last?'Ver resultado':'Próxima pergunta'}</button>`;
+  $('#qz-see').onclick=()=>openDetail(q.d.id);
+  $('#qz-next').onclick=()=>{if(last)finish();else{QZ.i++;renderQ()}window.scrollTo(0,0)};
+  $('#qz-next').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function finish(){
+  const n=QZ.list.length,s=QZ.score,p=Math.round(s/n*100),c=QZ.cfg;
+  const t=c.ids?'Revisão de erros':c.drug!=null?D[c.drug].n:c.fav?'Favoritos':(c.cat==='all'?'Todos os temas':CAT[c.cat]);
+  S.hist.push({t,w:new Date().toLocaleDateString('pt-BR'),s,n});S.hist=S.hist.slice(-20);save();
+  const msg=p>=90?'Excelente! Você domina este conteúdo.':p>=70?'Muito bom. Revise os erros para fixar.':p>=50?'No caminho certo. Vale reler as fichas.':'Continue estudando. Revise as fichas e tente de novo.';
+  QZ.active=false;
+  $('#quiz').innerHTML=`<div class="panel result" style="margin-top:16px"><p class="eyebrow">${esc(t)}</p><p class="big">${s}<small>/${n}</small></p><p style="font-weight:700;margin:0">${p}% de acertos</p><p style="color:var(--muted);margin:6px 0 0">${msg}</p>
+    <div class="actions" style="justify-content:center">${QZ.wrong.length?`<button class="btn wide" id="qz-redo">Refazer os ${QZ.wrong.length} erros</button>`:''}<button class="btn ghost wide" id="qz-new">Novo quiz</button></div></div>
+  ${QZ.wrong.length?`<div class="panel"><h2>Para revisar</h2><div class="review">${QZ.wrong.map(q=>`<div class="it"><p>${esc(q.text)}</p><p class="ans">${esc(q.ok)}</p><button class="link" style="background:none;border:0;padding:0;margin-top:4px;color:var(--accent);font-weight:700;text-decoration:underline" data-id="${q.d.id}">Ver ficha</button></div>`).join('')}</div></div>`:''}`;
+  const ids=QZ.wrong.map(q=>q.id);
+  const r=$('#qz-redo');if(r)r.onclick=()=>{startQuiz({ids,n:ids.length});window.scrollTo(0,0)};
+  $('#qz-new').onclick=()=>{renderQuizHome();window.scrollTo(0,0)};
+  document.querySelectorAll('.review [data-id]').forEach(b=>b.onclick=()=>openDetail(+b.dataset.id));
+}
+
+/* ---------- cálculos ---------- */
+const num=id=>parseFloat(String($(id).value).replace(',','.'));
+const fmt=(v,d=1)=>isFinite(v)?v.toLocaleString('pt-BR',{maximumFractionDigits:d}):'—';
+const box=(l,v)=>`<div><span>${l}</span><strong>${v}</strong></div>`;
+function calcG(){const v=num('#g-v'),t=num('#g-t');const ok=v>0&&t>0;
+  $('#g-out').innerHTML=box('Macrogotas/min',ok?fmt(v/(t*3),0):'—')+box('Microgotas/min',ok?fmt(v/t,0):'—')+box('mL/h (BIC)',ok?fmt(v/t,1):'—')}
+function calcR(){const p=num('#r-p'),a=num('#r-a'),m=num('#r-m');const ok=p>0&&a>0&&m>0;
+  $('#r-out').innerHTML=box('Aspirar',ok?fmt(p*m/a,2)+' mL':'—')+box('Concentração',ok?fmt(a/m,2)+' /mL':'—')}
+const SOL=[['Noradrenalina 16 mg / 250 mL',16,250,0.1],['Adrenalina 4 mg / 250 mL',4,250,0.05],['Dobutamina 250 mg / 250 mL',250,250,5],['Dopamina 250 mg / 250 mL',250,250,5],['Nitroprussiato 50 mg / 250 mL',50,250,0.5],['Personalizada',0,0,0]];
+$('#b-s').innerHTML=SOL.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
+function setSol(){const s=SOL[+$('#b-s').value];if(s[1]){$('#b-mg').value=s[1];$('#b-vol').value=s[2];$('#b-d').value=s[3]}calcB()}
+function calcB(){const mg=num('#b-mg'),vol=num('#b-vol'),d=num('#b-d'),w=num('#b-w');const c=mg*1000/vol;const ok=mg>0&&vol>0&&d>0&&w>0;
+  $('#b-out').innerHTML=box('Vazão',ok?fmt(d*w*60/c,1)+' mL/h':'—')+box('Concentração',mg>0&&vol>0?fmt(c,1)+' mcg/mL':'—')}
+['#g-v','#g-t'].forEach(i=>$(i).addEventListener('input',calcG));
+['#r-p','#r-a','#r-m'].forEach(i=>$(i).addEventListener('input',calcR));
+['#b-mg','#b-vol','#b-d','#b-w'].forEach(i=>$(i).addEventListener('input',calcB));
+$('#b-s').addEventListener('change',setSol);
+
+/* ---------- início ---------- */
+renderGroups();renderList();renderQuizHome();calcG();calcR();setSol();
+</script>
+
+</body>
+</html>
