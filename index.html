@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Guia de Medicamentos</title>
+<meta name="author" content="Thiago Moreira Chaves">
 <meta name="description" content="Guia de medicamentos com diluição, posologia, efeitos adversos, quiz e cálculos de enfermagem.">
 <meta name="theme-color" content="#1D5FC4">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -96,6 +97,10 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 .sec.ref li{font-size:14.5px}
 .sec a{color:var(--accent);font-weight:600;text-underline-offset:3px}
 .about p{margin:0 0 10px;font-size:15px}
+.auth .hero .credit{font-size:14px;color:var(--muted);margin:0;animation:rise .5s .12s var(--ease) both}
+.auth .hero .credit b{color:var(--accent)}
+.credit-foot{font-size:13px;color:var(--muted);text-align:center;margin:18px 2px 0;padding-top:14px;border-top:1px solid var(--line)}
+.credit-foot b{color:var(--ink)}
 .g-btn{display:flex;justify-content:center;min-height:44px}
 .or{display:flex;align-items:center;gap:10px;margin:14px 0 4px;color:var(--muted);font-size:13px}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -276,6 +281,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
     <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="12" y="2" width="10" height="5" rx="1.5" fill="var(--accent)"/><path d="M11 9h12v3l2 3v14a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V15l2-3z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><rect x="11" y="18" width="12" height="6" rx="1" fill="var(--accent)"/></svg>
     <h1>Guia de Medicamentos</h1>
     <p>Diluição, posologia, efeitos adversos, quiz e cálculos para estudar.</p>
+    <p class="credit">Criado por <b>Thiago Moreira Chaves</b> com Claude</p>
   </div>
   <div class="panel">
     <div id="g-wrap" hidden><div id="g-btn" class="g-btn"></div><div class="or"><span>ou use nome de usuário</span></div></div>
@@ -316,7 +322,8 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 <div class="chips" id="groups"></div><div class="letters" id="letters"></div>
 </div></div>
 <div class="wrap"><p class="count" id="count"></p><div id="list"></div>
-<p class="note">Material de estudo com doses usuais para adultos, escrito com base em referências usuais da prática clínica. Não substitui bula, protocolo institucional ou prescrição. Cada ficha traz a seção "Onde conferir".</p></div>
+<p class="note">Material de estudo com doses usuais para adultos, escrito com base em referências usuais da prática clínica. Não substitui bula, protocolo institucional ou prescrição. Cada ficha traz a seção "Onde conferir".</p>
+<p class="credit-foot">Guia de Medicamentos · criado por <b>Thiago Moreira Chaves</b>, Estudante de Enfermagem, com o apoio do Claude (Anthropic)</p></div>
 </section>
 <section id="v-detalhe" class="view" hidden>
 <div class="det-bar wrap" id="detbar"><button class="icon-btn" id="back" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg></button><div class="t" id="det-t"></div><button class="icon-btn" id="fav-btn" aria-label="Favoritar"></button></div>
@@ -346,7 +353,8 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 <p>O Guia de Medicamentos é um material de estudo. As fichas foram escritas com base em referências usuais da prática clínica e não foram copiadas de uma fonte única. Doses, diluições e tempos de infusão variam entre fabricantes e instituições.</p>
 <p>Antes de preparar ou administrar qualquer medicamento, confirme em:</p>
 <ul><li>Bula para o profissional de saúde, no <a href="https://consultas.anvisa.gov.br/#/bulario/" target="_blank" rel="noopener">Bulário Eletrônico da ANVISA</a></li><li>Guia de diluição e protocolos da sua instituição</li><li>Prescrição médica e orientação da farmácia</li></ul>
-<p style="margin:10px 0 0">Cada ficha tem a seção "Onde conferir", com as diretrizes específicas daquele medicamento.</p></div>
+<p style="margin:10px 0 0">Cada ficha tem a seção "Onde conferir", com as diretrizes específicas daquele medicamento.</p>
+<p style="margin:10px 0 0"><b>Autoria:</b> Thiago Moreira Chaves, Estudante de Enfermagem</p></div>
 <div class="panel"><h2>Sessão</h2><p class="sub" id="p-sess"></p><button class="btn ghost full" id="logout">Sair da conta</button></div>
 <p class="note">Conta salva somente neste aparelho e neste navegador. Em outro celular, crie uma conta nova.</p>
 </div></section>
