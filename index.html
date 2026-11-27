@@ -96,6 +96,11 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 .sec.ref li{font-size:14.5px}
 .sec a{color:var(--accent);font-weight:600;text-underline-offset:3px}
 .about p{margin:0 0 10px;font-size:15px}
+.g-btn{display:flex;justify-content:center;min-height:44px}
+.or{display:flex;align-items:center;gap:10px;margin:14px 0 4px;color:var(--muted);font-size:13px}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.avatar img{width:100%;height:100%;border-radius:inherit;object-fit:cover}
+.gtag{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;background:var(--surface-2);padding:3px 9px;border-radius:7px;margin-top:6px}
 .about ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
 .actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:0 18px;height:48px;font-weight:700;font-size:15.5px;background:var(--accent);color:var(--accent-ink)}
@@ -273,6 +278,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
     <p>Diluição, posologia, efeitos adversos, quiz e cálculos para estudar.</p>
   </div>
   <div class="panel">
+    <div id="g-wrap" hidden><div id="g-btn" class="g-btn"></div><div class="or"><span>ou use nome de usuário</span></div></div>
     <div class="seg" role="tablist"><button id="t-login" role="tab" aria-selected="true">Entrar</button><button id="t-signup" role="tab" aria-selected="false">Criar conta</button></div>
     <form id="f-login" class="form" novalidate>
       <div class="field"><label for="l-user">Nome de usuário</label><input id="l-user" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
@@ -357,6 +363,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 <script src="/data.js"></script>
 <script src="/data2.js"></script>
 <script src="/data3.js"></script>
+<script src="/data4.js"></script>
 <script src="/app.js"></script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}</script>
 </body>

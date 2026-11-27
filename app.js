@@ -21,7 +21,7 @@ const dataKey=u=>'guiadil.dados.'+u;
 const save=()=>{if(USER)LS.set(dataKey(USER),S)};
 const accounts=()=>LS.get(AK,{});
 const acct=()=>accounts()[USER];
-const roleText=a=>a.role==='Outro'?(a.other||'Outro'):a.role;
+const roleText=a=>!a.role?'Complete seu perfil':a.role==='Outro'?(a.other||'Outro'):a.role;
 const isFav=d=>S.fav.includes(d.n);
 
 async function hashPw(pw,salt){
@@ -82,6 +82,7 @@ $('#f-login').addEventListener('submit',async e=>{
   const a=accounts()[u];
   if(!u||!p){err.textContent='Preencha o nome de usuário e a senha.';return}
   if(!a){err.textContent='Não existe conta com esse nome de usuário neste aparelho. Toque em "Criar conta".';return}
+  if(a.google){err.textContent='Esta conta usa o Google. Toque em "Continuar com Google".';return}
   if(await hashPw(p,a.salt)!==a.hash){err.textContent='Senha incorreta. Confira e tente de novo.';return}
   startSession(u,$('#l-rem').checked);
 });
@@ -111,9 +112,10 @@ function renderHello(){
 /* ---------- perfil ---------- */
 function renderProfile(){
   const a=acct();
-  $('#p-av').textContent=a.name.split(' ').filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+  const ini=a.name.split(' ').filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+  $('#p-av').innerHTML=a.pic?`<img src="${esc(a.pic)}" alt="" referrerpolicy="no-referrer">`:esc(ini);
   $('#p-name-t').textContent=a.name;
-  $('#p-meta').textContent=`@${USER} · ${roleText(a)}`;
+  $('#p-meta').innerHTML=a.google?`${esc(a.email||'')} · ${esc(roleText(a))}<br><span class="gtag">Conta Google</span>`:`@${esc(USER)} · ${esc(roleText(a))}`;
   $('#p-name').value=a.name;$('#p-role').value=a.role;$('#p-other').value=a.other||'';$('#p-other-f').hidden=a.role!=='Outro';$('#p-err').textContent='';
   $('#p-sess').textContent=LS.get(SK,null)===USER?'Login salvo neste aparelho. O app abre direto na sua conta.':'Login não salvo. Ao fechar o navegador, será preciso entrar de novo.';
 }
@@ -126,7 +128,7 @@ $('#f-prof').addEventListener('submit',e=>{
   const all=accounts();Object.assign(all[USER],{name,role,other:role==='Outro'?other:''});LS.set(AK,all);
   renderProfile();renderHello();toast('Perfil salvo');
 });
-$('#logout').onclick=()=>{LS.del(SK);SS.del(SK);USER=null;S=null;showAuth()};
+$('#logout').onclick=()=>{try{window.google&&google.accounts.id.disableAutoSelect()}catch(e){}LS.del(SK);SS.del(SK);USER=null;S=null;showAuth()};
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
 
 /* ---------- navegação ---------- */
@@ -202,6 +204,10 @@ const REF={
   tox:'Centro de Informação e Assistência Toxicológica (CIATox) da sua região',
   btf:'Diretrizes da Brain Trauma Foundation para traumatismo craniano grave',
   sbp:'Sociedade Brasileira de Pediatria, para doses pediátricas',
+  avc:'Diretrizes da AHA/ASA para AVC isquêmico agudo e Linha de Cuidado do AVC (Ministério da Saúde)',
+  icc:'Diretriz Brasileira de Insuficiência Cardíaca (Sociedade Brasileira de Cardiologia)',
+  hda:'Consenso Baveno sobre hipertensão portal e diretrizes da Sociedade Brasileira de Hepatologia',
+  hipona:'Diretriz europeia de hiponatremia (ESE/ESICM/ERBP, 2014) e protocolo da instituição',
   atb:'Protocolo da CCIH da instituição, para indicação, dose e ajuste renal de antimicrobianos'
 };
 const REFS={
@@ -217,7 +223,7 @@ const REFS={
   'Diazepam':['epi'],'Fenitoína':['epi'],'Fenobarbital':['epi'],
   'Midazolam':['sedacao','epi'],'Fentanil':['sedacao'],'Propofol':['sedacao','iot'],'Cetamina':['iot'],'Etomidato':['iot'],'Succinilcolina':['iot'],'Rocurônio':['iot'],
   'Flumazenil':['tox'],'Naloxona':['tox'],'Paracetamol':['tox','sbp'],
-  'Manitol 20%':['btf'],'Amoxicilina':['sbp'],'Cefalexina':['sbp'],'Azitromicina':['sbp']
+  'Manitol 20%':['btf'],'Alteplase':['avc'],'Sulfato de protamina':['anticoag'],'Digoxina':['icc'],'Espironolactona':['icc','has'],'Enalapril':['has','icc'],'Atenolol':['has'],'Metildopa':['obst','has'],'Insulina NPH':['sbd'],'Acetilcisteína':['tox'],'Dexmedetomidina':['sedacao'],'Sugamadex':['iot'],'Octreotida':['hda'],'Albumina humana 20%':['hda'],'Cloreto de sódio 20%':['hipona'],'Sulfato ferroso':['sbp'],'Albendazol':['sbp'],'Carbamazepina':['epi'],'Amoxicilina':['sbp'],'Cefalexina':['sbp'],'Azitromicina':['sbp']
 };
 function refsFor(d){
   const k=['anvisa',...(REFS[d.n]||[])];
@@ -400,6 +406,33 @@ function calcB(){const mg=num('#b-mg'),vol=num('#b-vol'),d=num('#b-d'),w=num('#b
 ['#b-mg','#b-vol','#b-d','#b-w'].forEach(i=>$(i).addEventListener('input',calcB));
 $('#b-s').addEventListener('change',setSol);
 calcG();calcR();setSol();
+
+/* ---------- login com Google ---------- */
+// ID do cliente OAuth criado no Google Cloud (tipo "Aplicativo da Web"). Vazio = botão oculto.
+const GOOGLE_CLIENT_ID='';
+function decodeJwt(t){const p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+  return JSON.parse(decodeURIComponent(atob(p).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join('')))}
+function onGoogle(r){
+  let p;try{p=decodeJwt(r.credential)}catch(e){toast('Não foi possível entrar com o Google. Tente de novo.');return}
+  const u='g.'+p.sub,all=accounts();
+  if(!all[u])all[u]={name:p.name||p.email,role:'',other:'',google:true,email:p.email,pic:p.picture||'',created:Date.now()};
+  else Object.assign(all[u],{email:p.email,pic:p.picture||all[u].pic});
+  LS.set(AK,all);
+  startSession(u,true);
+  if(!all[u].role){renderProfile();show('perfil');window.scrollTo(0,0);toast('Bem-vindo! Conte o que você faz para completar o perfil.')}
+  else toast('Olá, '+all[u].name.split(' ')[0]+'!');
+}
+function initGoogle(){
+  if(!GOOGLE_CLIENT_ID)return;
+  const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;
+  s.onload=()=>{try{
+    google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:onGoogle,auto_select:false,cancel_on_tap_outside:true});
+    const box=$('#g-btn');$('#g-wrap').hidden=false;
+    google.accounts.id.renderButton(box,{theme:'outline',size:'large',shape:'pill',text:'continue_with',locale:'pt-BR',width:Math.min(360,box.offsetWidth||320)});
+  }catch(e){}};
+  document.head.appendChild(s);
+}
+initGoogle();
 
 /* ---------- início ---------- */
 (function boot(){
