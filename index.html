@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Guia de Diluições</title>
-<meta name="description" content="Guia de bolso de diluições de medicamentos, com quiz e cálculos de enfermagem.">
+<title>Guia de Medicamentos</title>
+<meta name="description" content="Guia de medicamentos com diluição, posologia, efeitos adversos, quiz e cálculos de enfermagem.">
 <meta name="theme-color" content="#1D5FC4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Diluições">
+<meta name="apple-mobile-web-app-title" content="Medicamentos">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon.svg">
@@ -182,16 +182,89 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 .tab svg{width:24px;height:24px}
 .h1p{font-size:28px;font-weight:800}
 .subp{color:var(--muted);margin:2px 0 0}
-@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+/* ---------- movimento ---------- */
+:root{--hero1:#1D5FC4;--hero2:#0F8C86;--on-hero:#FFFFFF;--ease:cubic-bezier(.2,.8,.2,1)}
+@media (prefers-color-scheme: dark){:root{--hero1:#1F4C93;--hero2:#0C6662}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+@keyframes bounce{0%{transform:scale(1)}40%{transform:scale(1.25) translateY(-2px)}100%{transform:scale(1)}}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-12px) rotate(calc(var(--r,0deg) + 10deg))}}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(18px,-22px) scale(1.12)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes okPulse{0%{box-shadow:0 0 0 0 rgba(28,122,75,.45)}100%{box-shadow:0 0 0 16px rgba(28,122,75,0)}}
+@keyframes grow{from{width:0}}
+@keyframes ring{from{stroke-dashoffset:var(--full)}}
+.hero-band{position:relative;overflow:hidden;color:var(--on-hero);background:linear-gradient(135deg,var(--hero1),var(--hero2));border-radius:0 0 26px 26px;margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:22px}
+.hero-band::after{content:"";position:absolute;width:260px;height:260px;right:-80px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);animation:drift 9s ease-in-out infinite}
+.hero-in{position:relative;z-index:1}
+.hero-band .hello{margin:0;font-size:14.5px;font-weight:600;opacity:.92;animation:rise .5s var(--ease) both}
+.hero-band h1{font-size:34px;font-weight:800;line-height:1.02;margin:4px 0 14px;animation:rise .55s .06s var(--ease) both}
+.hero-stats{display:flex;gap:8px;flex-wrap:wrap}
+.hero-stats span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:6px 11px;font-size:13.5px;animation:pop .5s var(--ease) both}
+.hero-stats span:nth-child(2){animation-delay:.08s}.hero-stats span:nth-child(3){animation-delay:.16s}
+.hero-stats b{font-family:var(--f-mono);font-size:16px;margin-right:4px}
+.caps{position:absolute;inset:0;pointer-events:none}
+.caps i{position:absolute;width:44px;height:16px;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,.34) 50%,rgba(255,255,255,.14) 50%);animation:floaty 6s ease-in-out infinite}
+.caps i:nth-child(1){right:22px;top:26px;--r:-28deg}
+.caps i:nth-child(2){right:96px;top:72px;--r:18deg;width:30px;height:12px;animation-delay:-2s;animation-duration:7s}
+.caps i:nth-child(3){right:40px;bottom:22px;--r:40deg;animation-delay:-4s;animation-duration:8s}
+.caps i:nth-child(4){right:150px;top:18px;width:12px;height:12px;--r:0deg;animation-delay:-1s}
+.auth{position:relative;z-index:1}
+.auth-bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.auth-bg span{position:absolute;border-radius:50%;filter:blur(40px);opacity:.45;animation:drift 12s ease-in-out infinite}
+.auth-bg span:nth-child(1){width:280px;height:280px;left:-90px;top:-60px;background:var(--hero1)}
+.auth-bg span:nth-child(2){width:240px;height:240px;right:-80px;top:30%;background:var(--hero2);animation-delay:-4s}
+.auth-bg span:nth-child(3){width:200px;height:200px;left:20%;bottom:-80px;background:var(--accent-soft);animation-delay:-8s}
+.auth .hero svg{animation:floaty 5s ease-in-out infinite}
+.auth .hero h1,.auth .hero p{animation:rise .5s var(--ease) both}
+.auth .hero p{animation-delay:.08s}
+.auth .panel{animation:rise .55s .14s var(--ease) both}
+.form:not([hidden]){animation:rise .35s var(--ease) both}
+.view.enter{animation:rise .38s var(--ease) backwards}
+.list .row{animation:rise .45s var(--ease) backwards;animation-delay:calc(var(--i,0) * 32ms)}
+.letter-h{animation:pop .45s var(--ease) backwards}
+.chip{transition:background-color .2s,color .2s,border-color .2s,transform .12s}
+.chip:active,.btn:active,.icon-btn:active{transform:scale(.96)}
+.btn,.icon-btn{transition:transform .12s,filter .2s}
+.btn:hover{filter:brightness(1.06)}
+.label{animation:rise .45s var(--ease) both}
+.label .sec{animation:rise .45s var(--ease) backwards}
+.label .sec:nth-child(3){animation-delay:.05s}.label .sec:nth-child(4){animation-delay:.1s}.label .sec:nth-child(5){animation-delay:.15s}.label .sec:nth-child(6){animation-delay:.2s}.label .sec:nth-child(7){animation-delay:.25s}.label .sec:nth-child(8){animation-delay:.3s}.label .sec:nth-child(9){animation-delay:.35s}
+#fav-btn.star-on svg{animation:bounce .45s var(--ease)}
+.panel{animation:rise .45s var(--ease) backwards}
+.panel+.panel{animation-delay:.07s}.panel+.panel+.panel{animation-delay:.14s}.panel+.panel+.panel+.panel{animation-delay:.21s}
+.q-text{animation:rise .4s var(--ease) both}
+.opt{transition:border-color .2s,background-color .2s,opacity .25s,transform .12s;animation:rise .4s var(--ease) backwards;animation-delay:calc(var(--i,0) * 60ms + 80ms)}
+.opt:not(:disabled):active{transform:scale(.98)}
+.opt.right{animation:okPulse .8s ease-out}
+.opt.right b{animation:pop .4s var(--ease)}
+.opt.wrong{animation:shake .4s ease}
+.fb,.next{animation:rise .35s var(--ease) both}
+.bar span{animation:grow .9s var(--ease) backwards;animation-delay:calc(var(--i,0) * 90ms + 150ms)}
+.overall .big{animation:pop .6s var(--ease) both}
+.ring{display:block;margin:6px auto 4px}
+.ring circle{fill:none;stroke-width:12}
+.ring .trk{stroke:var(--surface-2)}
+.ring .val{stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%;animation:ring 1.2s var(--ease) both}
+.ring-wrap{position:relative;width:170px;margin:0 auto}
+.ring-wrap .big{position:absolute;inset:0;display:grid;place-items:center;margin:0}
+.toast{animation:rise .3s var(--ease) both}
+.tabbar .in{position:relative}
+.tab-ind{position:absolute;top:0;left:0;width:20%;height:3px;display:flex;justify-content:center;transition:transform .35s var(--ease)}
+.tab-ind::before{content:"";width:34px;height:3px;border-radius:0 0 4px 4px;background:var(--accent)}
+.tab[aria-current="page"] svg{animation:bounce .45s var(--ease)}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (min-width:600px){.label-top h2{font-size:38px}.q-text{font-size:24px}}
 </style>
 </head>
 <body>
+<div class="auth-bg" id="auth-bg" aria-hidden="true" hidden><span></span><span></span><span></span></div>
 <section id="v-auth" class="wrap auth" hidden>
   <div class="hero">
     <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="12" y="2" width="10" height="5" rx="1.5" fill="var(--accent)"/><path d="M11 9h12v3l2 3v14a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V15l2-3z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><rect x="11" y="18" width="12" height="6" rx="1" fill="var(--accent)"/></svg>
-    <h1>Guia de Diluições</h1>
-    <p>Medicamentos de A a Z, quiz e cálculos para estudar.</p>
+    <h1>Guia de Medicamentos</h1>
+    <p>Diluição, posologia, efeitos adversos, quiz e cálculos para estudar.</p>
   </div>
   <div class="panel">
     <div class="seg" role="tablist"><button id="t-login" role="tab" aria-selected="true">Entrar</button><button id="t-signup" role="tab" aria-selected="false">Criar conta</button></div>
@@ -220,7 +293,11 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 <div id="app" hidden>
 <main>
 <section id="v-guia" class="view">
-<div class="wrap"><header class="top"><div class="brand"><svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="12" y="2" width="10" height="5" rx="1.5" fill="var(--accent)"/><path d="M11 9h12v3l2 3v14a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V15l2-3z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><rect x="11" y="18" width="12" height="6" rx="1" fill="var(--accent)"/></svg><div><h1>Guia de Diluições</h1><p id="hello">Medicamentos de A a Z para estudo</p></div></div></header></div>
+<header class="hero-band"><div class="caps" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="wrap hero-in">
+<p class="hello" id="hello">Medicamentos de A a Z para estudo</p>
+<h1>Guia de Medicamentos</h1>
+<div class="hero-stats"><span><b id="hs-n">0</b>medicamentos</span><span><b id="hs-q">0</b>perguntas</span><span><b id="hs-p">—</b>de acertos</span></div>
+</div></header>
 <div class="sticky"><div class="wrap">
 <label class="search" for="q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar medicamento, classe ou uso" autocomplete="off"></label>
 <div class="chips" id="groups"></div><div class="letters" id="letters"></div>
@@ -256,7 +333,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 <p class="note">Conta salva somente neste aparelho e neste navegador. Em outro celular, crie uma conta nova.</p>
 </div></section>
 </main>
-<nav class="tabbar" aria-label="Seções"><div class="in">
+<nav class="tabbar" aria-label="Seções"><div class="in"><span class="tab-ind" id="tab-ind" aria-hidden="true"></span>
 <button class="tab" data-v="guia" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2H6"/><path d="M9 8h6M9 12h4"/></svg>Guia</button>
 <button class="tab" data-v="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Favoritos</button>
 <button class="tab" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/></svg>Quiz</button>

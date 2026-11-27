@@ -1,4 +1,4 @@
-# Guia de Diluições
+# Guia de Medicamentos
 
 Guia de bolso para estudo de enfermagem: 68 medicamentos em ordem alfabética, com diluição, reconstituição, posologia, efeitos adversos, indicações e cuidados de enfermagem. Inclui quiz com 353 perguntas, desempenho por matéria, favoritos, login por aparelho e calculadoras (gotejamento, regra de três e drogas vasoativas em BIC).
 

@@ -41,8 +41,27 @@ function authTab(t){
   $('#f-login').hidden=t!=='login';$('#f-signup').hidden=t!=='signup';$('#l-err').textContent='';$('#s-err').textContent='';
 }
 $('#t-login').onclick=()=>authTab('login');$('#t-signup').onclick=()=>authTab('signup');
+const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function countUp(el,to,suffix=''){
+  if(!el)return;if(to==null){el.textContent='—';return}
+  if(REDUCED){el.textContent=to+suffix;return}
+  const t0=performance.now(),dur=900;
+  const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suffix;if(k<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+function confetti(){
+  if(REDUCED)return;
+  const c=document.createElement('canvas');c.className='confetti';document.body.appendChild(c);
+  const dpr=Math.min(2,window.devicePixelRatio||1),W=innerWidth,H=innerHeight;c.width=W*dpr;c.height=H*dpr;
+  const x=c.getContext('2d');x.scale(dpr,dpr);
+  const cs=getComputedStyle(document.documentElement),cols=['--accent','--ok','--alert','--hero2'].map(v=>cs.getPropertyValue(v).trim()||'#1D5FC4');
+  const P=Array.from({length:110},()=>({x:W/2+(Math.random()-.5)*60,y:H*.35,vx:(Math.random()-.5)*11,vy:-Math.random()*11-4,w:6+Math.random()*6,h:4+Math.random()*4,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.floor(Math.random()*cols.length)]}));
+  const t0=performance.now();
+  (function f(t){x.clearRect(0,0,W,H);P.forEach(p=>{p.vy+=.32;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});
+    if(t-t0<2200)requestAnimationFrame(f);else c.remove()})(t0);
+}
 function showAuth(){
-  $('#app').hidden=true;$('#v-auth').hidden=false;
+  $('#app').hidden=true;$('#v-auth').hidden=false;$('#auth-bg').hidden=false;
   const last=LS.get(LK,'');if(last)$('#l-user').value=last;
   authTab(Object.keys(accounts()).length?'login':'signup');window.scrollTo(0,0);
 }
@@ -51,7 +70,7 @@ function startSession(u,remember){
   if(remember){LS.set(SK,u);SS.del(SK)}else{LS.del(SK);SS.set(SK,u)}
   LS.set(LK,u);
   S=Object.assign(blank(),LS.get(dataKey(u),{}));
-  $('#v-auth').hidden=true;$('#app').hidden=false;
+  $('#v-auth').hidden=true;$('#auth-bg').hidden=true;$('#app').hidden=false;
   ['#l-pass','#s-pass','#s-pass2'].forEach(i=>$(i).value='');
   QZ.tab='play';QZ.active=false;group='';$('#q').value='';
   renderHello();renderGroups();renderList();renderQuizHome();
@@ -83,7 +102,11 @@ $('#f-signup').addEventListener('submit',async e=>{
   startSession(u,$('#s-rem').checked);
   toast('Conta criada. Bons estudos, '+name.split(' ')[0]+'!');
 });
-function renderHello(){const a=acct();$('#hello').textContent=`Olá, ${a.name.split(' ')[0]} · ${roleText(a)}`}
+function renderHello(){
+  const a=acct();$('#hello').textContent=`Olá, ${a.name.split(' ')[0]} · ${roleText(a)}`;
+  const tot=Object.values(S.stats).reduce((m,s)=>[m[0]+s[0],m[1]+s[1]],[0,0]);
+  countUp($('#hs-n'),D.length);countUp($('#hs-q'),bank().length);countUp($('#hs-p'),pct(tot),'%');
+}
 
 /* ---------- perfil ---------- */
 function renderProfile(){
@@ -117,6 +140,10 @@ function show(v){
   const tabV=v==='detalhe'?from:v;
   document.querySelectorAll('.tab').forEach(t=>t.dataset.v===tabV?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'));
   view=v;
+  const sec=document.getElementById('v-'+v);sec.classList.remove('enter');void sec.offsetWidth;sec.classList.add('enter');
+  const tabs=[...document.querySelectorAll('.tab')],ti=tabs.findIndex(t=>t.dataset.v===tabV);
+  if(ti>=0)$('#tab-ind').style.transform=`translateX(${ti*100}%)`;
+  if(v==='guia'&&USER)renderHello();
 }
 document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
   const v=t.dataset.v;
@@ -134,7 +161,7 @@ function renderGroups(){
     Object.keys(G).filter(k=>used.includes(k)).map(k=>`<button class="chip" data-g="${k}" aria-pressed="${group===k}">${G[k]}</button>`).join('');
 }
 $('#groups').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;group=b.dataset.g;renderGroups();renderList()});
-const rowHtml=d=>`<button class="row" data-id="${d.id}"><div class="row-main"><div class="row-name">${esc(d.n)}${d.hv?hvTag:''}${isFav(d)?'<span class="star-on" aria-label="favorito">★</span>':''}</div><div class="row-use">${esc(d.u)}</div></div>${chev}</button>`;
+const rowHtml=(d,i)=>`<button class="row" data-id="${d.id}" style="--i:${Math.min(i||0,14)}"><div class="row-main"><div class="row-name">${esc(d.n)}${d.hv?hvTag:''}${isFav(d)?'<span class="star-on" aria-label="favorito">★</span>':''}</div><div class="row-use">${esc(d.u)}</div></div>${chev}</button>`;
 const letterOf=d=>norm(d.n)[0].toUpperCase();
 function renderList(){
   const q=norm($('#q').value.trim());
@@ -245,12 +272,13 @@ function playHtml(){
 function perfHtml(){
   const tot=Object.values(S.stats).reduce((a,s)=>[a[0]+s[0],a[1]+s[1]],[0,0]);
   const P=pct(tot);
-  const rows=Object.keys(CAT).map(k=>{const s=S.stats[k],p=pct(s);
-    return `<div class="stat"><span class="nm">${CAT[k]}</span><span class="pc ${lv(p)}">${p==null?'—':p+'%'}</span><div class="bar"><span class="${lv(p)}" style="width:${p||0}%"></span></div>
+  const rows=Object.keys(CAT).map((k,i)=>{const s=S.stats[k],p=pct(s);
+    return `<div class="stat"><span class="nm">${CAT[k]}</span><span class="pc ${lv(p)}">${p==null?'—':p+'%'}</span><div class="bar"><span class="${lv(p)}" style="width:${p||0}%;--i:${i}"></span></div>
       <span class="ct">${s&&s[1]?`${s[0]} de ${s[1]} acertos · `:'Sem respostas ainda · '}<button class="link perf-cat" data-k="${k}">praticar</button></span></div>`}).join('');
   const weak=Object.entries(S.drug||{}).filter(([,s])=>s[1]>=2).map(([n,s])=>({d:D.find(x=>x.n===n),p:pct(s),s})).filter(x=>x.d&&x.p<100).sort((a,b)=>a.p-b.p||b.s[1]-a.s[1]).slice(0,5);
   const hist=S.hist.slice(-8).reverse();
-  return `<div class="panel"><div class="overall"><span class="big ${lv(P)}">${P==null?'—':P+'%'}</span><div><h2>Desempenho geral</h2><p>${tot[1]?`${tot[0]} acertos em ${tot[1]} respostas`:'Responda um quiz para ver seu desempenho.'}</p></div></div></div>
+  setTimeout(()=>countUp($('#ov-big'),P,'%'),0);
+  return `<div class="panel"><div class="overall"><span class="big ${lv(P)}" id="ov-big">${P==null?'—':P+'%'}</span><div><h2>Desempenho geral</h2><p>${tot[1]?`${tot[0]} acertos em ${tot[1]} respostas`:'Responda um quiz para ver seu desempenho.'}</p></div></div></div>
   <div class="panel"><h2>Por matéria</h2><p class="sub">Porcentagem de acertos em cada tipo de pergunta.</p>${rows}</div>
   ${weak.length?`<div class="panel"><h2>Medicamentos para revisar</h2><p class="sub">Onde você mais errou (mínimo de 2 respostas).</p><div class="list">${weak.map(w=>`<button class="row" data-id="${w.d.id}"><div class="row-main"><div class="row-name">${esc(w.d.n)}</div><div class="row-use">${w.s[0]} de ${w.s[1]} acertos</div></div><span class="pct ${lv(w.p)}">${w.p}%</span>${chev}</button>`).join('')}</div></div>`:''}
   ${hist.length?`<div class="panel"><h2>Últimos quizzes</h2><div class="hist">${hist.map(h=>`<div><span>${esc(h.t)} · ${esc(h.w)}</span><strong class="mono">${h.s}/${h.n}</strong></div>`).join('')}</div></div>`:''}
@@ -262,7 +290,7 @@ function renderQ(){
     <span class="mono" id="qz-sc" style="color:var(--muted);font-size:14px">${QZ.i+1} / ${tot} · ${QZ.score} acertos</span><span class="q-cat">${CATS[q.cat]}</span></div>
   <div class="q-prog"><span style="width:${QZ.i/tot*100}%"></span></div>
   <p class="q-text">${esc(q.text)}</p>
-  <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${'ABCD'[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>
+  <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}" style="--i:${i}"><b>${'ABCD'[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>
   <div id="qz-fb"></div>`;
   $('#qz-exit').onclick=()=>{QZ.active=false;renderQuizHome();window.scrollTo(0,0)};
   document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
@@ -290,9 +318,13 @@ function finish(){
   S.hist.push({t,w:new Date().toLocaleDateString('pt-BR'),s,n});S.hist=S.hist.slice(-30);save();
   const msg=p>=90?'Excelente! Você domina este conteúdo.':p>=70?'Muito bom. Revise os erros para fixar.':p>=50?'No caminho certo. Vale reler as fichas.':'Continue estudando. Revise as fichas e tente de novo.';
   QZ.active=false;
-  $('#quiz').innerHTML=`<div class="panel result" style="margin-top:16px"><p class="eyebrow">${esc(t)}</p><p class="big">${s}<small>/${n}</small></p><p style="font-weight:700;margin:0">${p}% de acertos</p><p style="color:var(--muted);margin:6px 0 0">${msg}</p>
+  const R=72,C=2*Math.PI*R,col=p>=70?'var(--ok)':p>=50?'var(--alert)':'var(--bad)';
+  $('#quiz').innerHTML=`<div class="panel result" style="margin-top:16px"><p class="eyebrow">${esc(t)}</p>
+    <div class="ring-wrap"><svg class="ring" viewBox="0 0 170 170" width="170" height="170" aria-hidden="true"><circle class="trk" cx="85" cy="85" r="${R}"/><circle class="val" cx="85" cy="85" r="${R}" stroke="${col}" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p/100)}" style="--full:${C}"/></svg><p class="big"><span><span id="res-n">${s}</span><small>/${n}</small></span></p></div>
+    <p style="font-weight:700;margin:0">${p}% de acertos</p><p style="color:var(--muted);margin:6px 0 0">${msg}</p>
     <div class="actions" style="justify-content:center">${QZ.wrong.length?`<button class="btn wide" id="qz-redo">Refazer os ${QZ.wrong.length} erros</button>`:''}<button class="btn ghost wide" id="qz-new">Novo quiz</button><button class="btn ghost wide" id="qz-perf">Ver desempenho</button></div></div>
   ${QZ.wrong.length?`<div class="panel"><h2>Para revisar</h2><div class="review">${QZ.wrong.map(q=>`<div class="it"><p>${esc(q.text)}</p><p class="ans">${esc(q.ok)}</p><button class="link" style="margin-top:4px" data-id="${q.d.id}">Ver ficha</button></div>`).join('')}</div></div>`:''}`;
+  countUp($('#res-n'),s);if(p>=70)setTimeout(confetti,350);
   const ids=QZ.wrong.map(q=>q.id);
   const r=$('#qz-redo');if(r)r.onclick=()=>{startQuiz({ids,n:ids.length});window.scrollTo(0,0)};
   $('#qz-new').onclick=()=>{QZ.tab='play';renderQuizHome();window.scrollTo(0,0)};
