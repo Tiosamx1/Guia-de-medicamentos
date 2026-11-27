@@ -8,7 +8,7 @@ const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 D.forEach(d=>{if(d.n==='Aminofilina')d.g='resp'});
-if(typeof FORMAS!=='undefined')D.forEach(d=>{const f=FORMAS[d.n];if(!f)return;d.formas=f;
+if(typeof FORMAS!=='undefined')D.forEach(d=>{const f=FORMAS[d.n];if(!f){d.formas=[[d.via.split(/,\s*/).join('/'),d.apr,d.pos[0]]];return}d.formas=f;
   d.via=[...new Set(f.map(x=>x[0]).filter(l=>!/^Associa/.test(l)).flatMap(l=>l.replace(/\s*\(.*\)/,'').split('/')))].join(', ')});
 D.sort((a,b)=>a.n.localeCompare(b.n,'pt',{sensitivity:'base'}));
 D.forEach((d,i)=>d.id=i);
