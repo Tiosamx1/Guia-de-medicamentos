@@ -409,7 +409,7 @@ calcG();calcR();setSol();
 
 /* ---------- login com Google ---------- */
 // ID do cliente OAuth criado no Google Cloud (tipo "Aplicativo da Web"). Vazio = botão oculto.
-const GOOGLE_CLIENT_ID='';
+const GOOGLE_CLIENT_ID='42357320461-66b6bd40pfaqoaolkg86r76tvfo58eq3.apps.googleusercontent.com';
 function decodeJwt(t){const p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
   return JSON.parse(decodeURIComponent(atob(p).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join('')))}
 function onGoogle(r){
