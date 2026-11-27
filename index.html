@@ -91,6 +91,12 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 .sec p{margin:0}
 .sec ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .sec li::marker{color:var(--accent)}
+.sec.ref h3 i{background:var(--muted)}
+.sec.ref .ref-note{font-size:13.5px;color:var(--muted);margin:0 0 10px}
+.sec.ref li{font-size:14.5px}
+.sec a{color:var(--accent);font-weight:600;text-underline-offset:3px}
+.about p{margin:0 0 10px;font-size:15px}
+.about ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:14.5px}
 .actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:0 18px;height:48px;font-weight:700;font-size:15.5px;background:var(--accent);color:var(--accent-ink)}
 .btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
@@ -288,6 +294,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
     </form>
   </div>
   <p class="note">Sua conta, seus favoritos e seu desempenho ficam salvos neste aparelho e neste navegador.</p>
+  <p class="note" style="margin-top:8px">Material de estudo. Não substitui bula, protocolo institucional ou prescrição.</p>
 </section>
 
 <div id="app" hidden>
@@ -303,7 +310,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 <div class="chips" id="groups"></div><div class="letters" id="letters"></div>
 </div></div>
 <div class="wrap"><p class="count" id="count"></p><div id="list"></div>
-<p class="note">Material de estudo com doses usuais para adultos. Sempre confira a prescrição, a bula e o protocolo da sua instituição antes de preparar ou administrar.</p></div>
+<p class="note">Material de estudo com doses usuais para adultos, escrito com base em referências usuais da prática clínica. Não substitui bula, protocolo institucional ou prescrição. Cada ficha traz a seção "Onde conferir".</p></div>
 </section>
 <section id="v-detalhe" class="view" hidden>
 <div class="det-bar wrap" id="detbar"><button class="icon-btn" id="back" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg></button><div class="t" id="det-t"></div><button class="icon-btn" id="fav-btn" aria-label="Favoritar"></button></div>
@@ -329,6 +336,11 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 <p class="err" id="p-err"></p>
 <button class="btn full" type="submit">Salvar alterações</button>
 </form></div>
+<div class="panel about"><h2>Sobre o conteúdo</h2>
+<p>O Guia de Medicamentos é um material de estudo. As fichas foram escritas com base em referências usuais da prática clínica e não foram copiadas de uma fonte única. Doses, diluições e tempos de infusão variam entre fabricantes e instituições.</p>
+<p>Antes de preparar ou administrar qualquer medicamento, confirme em:</p>
+<ul><li>Bula para o profissional de saúde, no <a href="https://consultas.anvisa.gov.br/#/bulario/" target="_blank" rel="noopener">Bulário Eletrônico da ANVISA</a></li><li>Guia de diluição e protocolos da sua instituição</li><li>Prescrição médica e orientação da farmácia</li></ul>
+<p style="margin:10px 0 0">Cada ficha tem a seção "Onde conferir", com as diretrizes específicas daquele medicamento.</p></div>
 <div class="panel"><h2>Sessão</h2><p class="sub" id="p-sess"></p><button class="btn ghost full" id="logout">Sair da conta</button></div>
 <p class="note">Conta salva somente neste aparelho e neste navegador. Em outro celular, crie uma conta nova.</p>
 </div></section>

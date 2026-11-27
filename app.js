@@ -178,6 +178,56 @@ $('#letters').addEventListener('click',e=>{const b=e.target.closest('button');if
   window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off,behavior:'smooth'})});
 document.addEventListener('click',e=>{const r=e.target.closest('[data-id]');if(r&&!$('#app').hidden)openDetail(+r.dataset.id)});
 
+/* ---------- onde conferir ---------- */
+const REF={
+  anvisa:'Bula para o profissional de saúde no <a href="https://consultas.anvisa.gov.br/#/bulario/" target="_blank" rel="noopener">Bulário Eletrônico da ANVISA</a>: apresentação, reconstituição, diluentes e tempo de infusão',
+  inst:'Guia de diluição e protocolos da sua instituição (farmácia hospitalar, CCIH e comissão de farmácia e terapêutica)',
+  ftn:'Formulário Terapêutico Nacional e RENAME (Ministério da Saúde)',
+  base:'Bases de referência clínica, como Micromedex, Lexicomp ou UpToDate, para compatibilidade e estabilidade IV',
+  ismp:'Lista de medicamentos potencialmente perigosos do ISMP Brasil (alta vigilância)',
+  aha:'Diretrizes da American Heart Association para RCP e atendimento cardiovascular de emergência (2020 e atualizações)',
+  sepse:'Surviving Sepsis Campaign: diretrizes internacionais para sepse e choque séptico (2021)',
+  ist:'PCDT para Atenção Integral às Pessoas com IST (Ministério da Saúde)',
+  obst:'Manual de Gestação de Alto Risco (Ministério da Saúde) e protocolos da FEBRASGO',
+  crash:'Estudos CRASH-2 (Lancet, 2010) e WOMAN (Lancet, 2017)',
+  has:'Diretrizes Brasileiras de Hipertensão Arterial (Sociedade Brasileira de Cardiologia)',
+  sca:'Diretrizes da Sociedade Brasileira de Cardiologia sobre síndromes coronarianas agudas',
+  dlp:'Diretriz Brasileira de Dislipidemias (Sociedade Brasileira de Cardiologia)',
+  anticoag:'Diretrizes da Sociedade Brasileira de Cardiologia sobre antiagregantes e anticoagulantes',
+  sbd:'Diretrizes da Sociedade Brasileira de Diabetes',
+  gina:'Global Initiative for Asthma (GINA)',
+  epi:'Diretriz da American Epilepsy Society para estado de mal epiléptico (2016)',
+  iot:'Protocolo de intubação em sequência rápida da instituição e recomendações da AMIB',
+  sedacao:'Diretrizes de analgesia e sedação em UTI (AMIB e Society of Critical Care Medicine)',
+  tox:'Centro de Informação e Assistência Toxicológica (CIATox) da sua região',
+  btf:'Diretrizes da Brain Trauma Foundation para traumatismo craniano grave',
+  sbp:'Sociedade Brasileira de Pediatria, para doses pediátricas',
+  atb:'Protocolo da CCIH da instituição, para indicação, dose e ajuste renal de antimicrobianos'
+};
+const REFS={
+  'Adrenalina':['aha'],'Amiodarona':['aha'],'Atropina':['aha'],'Adenosina':['aha'],'Lidocaína 2% sem vasoconstritor':['aha'],'Dopamina':['aha','sepse'],'Bicarbonato de sódio 8,4%':['aha'],'Gluconato de cálcio 10%':['aha'],
+  'Noradrenalina':['sepse'],'Vasopressina':['sepse'],'Hidrocortisona':['sepse'],'Dobutamina':['sepse'],
+  'Penicilina G benzatina':['ist'],'Sulfato de magnésio 50%':['obst','aha'],'Hidralazina':['obst'],'Terbutalina':['obst','gina'],
+  'Ácido tranexâmico':['crash'],
+  'Captopril':['has'],'Losartana':['has'],'Anlodipino':['has'],'Hidroclorotiazida':['has'],'Nitroprussiato de sódio':['has'],'Furosemida':['has'],
+  'AAS':['sca'],'Clopidogrel':['sca','anticoag'],'Isossorbida':['sca'],'Nitroglicerina':['sca'],'Metoprolol':['sca','aha'],'Morfina':['sca'],
+  'Sinvastatina':['dlp'],'Varfarina':['anticoag'],'Heparina não fracionada':['anticoag'],'Enoxaparina':['anticoag'],'Vitamina K':['anticoag','sbp'],
+  'Insulina regular':['sbd'],'Metformina':['sbd'],'Glibenclamida':['sbd'],'Glicose 50%':['sbd'],
+  'Salbutamol':['gina'],'Aminofilina':['gina'],'Prednisona':['gina'],
+  'Diazepam':['epi'],'Fenitoína':['epi'],'Fenobarbital':['epi'],
+  'Midazolam':['sedacao','epi'],'Fentanil':['sedacao'],'Propofol':['sedacao','iot'],'Cetamina':['iot'],'Etomidato':['iot'],'Succinilcolina':['iot'],'Rocurônio':['iot'],
+  'Flumazenil':['tox'],'Naloxona':['tox'],'Paracetamol':['tox','sbp'],
+  'Manitol 20%':['btf'],'Amoxicilina':['sbp'],'Cefalexina':['sbp'],'Azitromicina':['sbp']
+};
+function refsFor(d){
+  const k=['anvisa',...(REFS[d.n]||[])];
+  if(d.hv)k.push('ismp');
+  if(d.g==='atb')k.push('atb');
+  if(/IV|IM|SC/.test(d.via))k.push('base');
+  k.push('inst','ftn');
+  return [...new Set(k)].map(x=>`<li>${REF[x]}</li>`).join('');
+}
+
 /* ---------- ficha ---------- */
 let cur=null;
 const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -195,9 +245,10 @@ function openDetail(id){
     <div class="sec"><h3><i></i>Posologia (adulto)</h3>${ul(d.pos)}</div>
     <div class="sec warn"><h3><i></i>Efeitos adversos</h3>${ul(d.ae)}</div>
     <div class="sec"><h3><i></i>Cuidados de enfermagem</h3>${ul(d.cu)}</div>
+    <div class="sec ref"><h3><i></i>Onde conferir</h3><p class="ref-note">Referências sugeridas para confirmar esta ficha. O texto foi escrito com base em referências usuais e não foi copiado de uma fonte única.</p><ul>${refsFor(d)}</ul></div>
   </article>
   <div class="actions"><button class="btn wide" id="quiz-this">Quiz sobre ${esc(d.n.split(' ')[0])}</button></div>
-  <p class="note">Confirme sempre com a bula e o protocolo institucional.</p>`;
+  <p class="note">Material de estudo. Antes de preparar ou administrar, confirme na bula, no protocolo da sua instituição e na prescrição.</p>`;
   updFav();show('detalhe');window.scrollTo(0,0);
   $('#quiz-this').onclick=()=>{QZ.tab='play';startQuiz({drug:d.id,cat:'all',n:99});from='quiz';show('quiz');window.scrollTo(0,0)};
 }
