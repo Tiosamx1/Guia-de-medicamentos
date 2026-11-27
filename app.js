@@ -1,0 +1,325 @@
+const G={atb:'Antimicrobianos',cv:'Cardiovascular',dor:'Dor e sedação',gi:'Digestivo',resp:'Respiratório',ele:'Eletrólitos e soluções',coag:'Coagulação',neuro:'Neuro e psiquiatria',hor:'Hormônios e corticoides',ant:'Antídotos',out:'Outros'};
+const CAT={cls:'Identificação de classe do fármaco',ind:'Indicação (para que serve)',dil:'Diluição e reconstituição',pos:'Posologia',ae:'Efeitos adversos'};
+const CATS={cls:'Classe',ind:'Indicação',dil:'Diluição',pos:'Posologia',ae:'Efeitos adversos'};
+const CLS_IDS=['Cefazolina#1','Cefepima#1','Meropenem#0'];
+const ROLES=['Estudante de enfermagem','Técnico(a) de enfermagem','Enfermeiro(a)','Estudante de medicina','Médico(a)','Estudante de farmácia','Farmacêutico(a)','Professor(a)','Outro'];
+const $=s=>document.querySelector(s);
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+D.forEach(d=>{if(d.n==='Aminofilina')d.g='resp'});
+D.sort((a,b)=>a.n.localeCompare(b.n,'pt',{sensitivity:'base'}));
+D.forEach((d,i)=>d.id=i);
+
+/* ---------- armazenamento ---------- */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const SS={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}},del(k){try{sessionStorage.removeItem(k)}catch(e){}}};
+const AK='guiadil.contas',SK='guiadil.sessao',LK='guiadil.ultimo';
+let USER=null,S=null;
+const blank=()=>({fav:[],stats:{},hist:[],drug:{}});
+const dataKey=u=>'guiadil.dados.'+u;
+const save=()=>{if(USER)LS.set(dataKey(USER),S)};
+const accounts=()=>LS.get(AK,{});
+const acct=()=>accounts()[USER];
+const roleText=a=>a.role==='Outro'?(a.other||'Outro'):a.role;
+const isFav=d=>S.fav.includes(d.n);
+
+async function hashPw(pw,salt){
+  const txt=salt+':'+pw;
+  if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(txt));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+  let h=5381;for(let i=0;i<txt.length;i++)h=((h<<5)+h+txt.charCodeAt(i))|0;return 'f'+(h>>>0).toString(16);
+}
+const newSalt=()=>Array.from({length:16},()=>Math.floor(Math.random()*16).toString(16)).join('');
+
+/* ---------- login ---------- */
+function fillRoles(sel){sel.innerHTML='<option value="">Escolha uma opção</option>'+ROLES.map(r=>`<option>${r}</option>`).join('')}
+fillRoles($('#s-role'));fillRoles($('#p-role'));
+$('#s-role').addEventListener('change',()=>{$('#s-other-f').hidden=$('#s-role').value!=='Outro'});
+$('#p-role').addEventListener('change',()=>{$('#p-other-f').hidden=$('#p-role').value!=='Outro'});
+function authTab(t){
+  $('#t-login').setAttribute('aria-selected',t==='login');$('#t-signup').setAttribute('aria-selected',t==='signup');
+  $('#f-login').hidden=t!=='login';$('#f-signup').hidden=t!=='signup';$('#l-err').textContent='';$('#s-err').textContent='';
+}
+$('#t-login').onclick=()=>authTab('login');$('#t-signup').onclick=()=>authTab('signup');
+function showAuth(){
+  $('#app').hidden=true;$('#v-auth').hidden=false;
+  const last=LS.get(LK,'');if(last)$('#l-user').value=last;
+  authTab(Object.keys(accounts()).length?'login':'signup');window.scrollTo(0,0);
+}
+function startSession(u,remember){
+  USER=u;
+  if(remember){LS.set(SK,u);SS.del(SK)}else{LS.del(SK);SS.set(SK,u)}
+  LS.set(LK,u);
+  S=Object.assign(blank(),LS.get(dataKey(u),{}));
+  $('#v-auth').hidden=true;$('#app').hidden=false;
+  ['#l-pass','#s-pass','#s-pass2'].forEach(i=>$(i).value='');
+  QZ.tab='play';QZ.active=false;group='';$('#q').value='';
+  renderHello();renderGroups();renderList();renderQuizHome();
+  show('guia');window.scrollTo(0,0);
+}
+$('#f-login').addEventListener('submit',async e=>{
+  e.preventDefault();const err=$('#l-err');
+  const u=$('#l-user').value.trim().toLowerCase(),p=$('#l-pass').value;
+  const a=accounts()[u];
+  if(!u||!p){err.textContent='Preencha o nome de usuário e a senha.';return}
+  if(!a){err.textContent='Não existe conta com esse nome de usuário neste aparelho. Toque em "Criar conta".';return}
+  if(await hashPw(p,a.salt)!==a.hash){err.textContent='Senha incorreta. Confira e tente de novo.';return}
+  startSession(u,$('#l-rem').checked);
+});
+$('#f-signup').addEventListener('submit',async e=>{
+  e.preventDefault();const err=$('#s-err');
+  const u=$('#s-user').value.trim().toLowerCase(),name=$('#s-name').value.trim(),role=$('#s-role').value,other=$('#s-other').value.trim(),p=$('#s-pass').value,p2=$('#s-pass2').value;
+  if(!/^[a-z0-9._]{3,20}$/.test(u)){err.textContent='O nome de usuário precisa ter de 3 a 20 caracteres, só letras, números, ponto ou _.';return}
+  const all=accounts();
+  if(all[u]){err.textContent='Esse nome de usuário já existe neste aparelho. Escolha outro ou entre na conta.';return}
+  if(!name){err.textContent='Escreva seu nome.';return}
+  if(!role){err.textContent='Escolha o que você faz.';return}
+  if(role==='Outro'&&!other){err.textContent='Conte o que você faz.';return}
+  if(p.length<4){err.textContent='A senha precisa ter pelo menos 4 caracteres.';return}
+  if(p!==p2){err.textContent='As senhas não são iguais.';return}
+  const salt=newSalt();
+  all[u]={name,role,other:role==='Outro'?other:'',salt,hash:await hashPw(p,salt),created:Date.now()};
+  LS.set(AK,all);
+  startSession(u,$('#s-rem').checked);
+  toast('Conta criada. Bons estudos, '+name.split(' ')[0]+'!');
+});
+function renderHello(){const a=acct();$('#hello').textContent=`Olá, ${a.name.split(' ')[0]} · ${roleText(a)}`}
+
+/* ---------- perfil ---------- */
+function renderProfile(){
+  const a=acct();
+  $('#p-av').textContent=a.name.split(' ').filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+  $('#p-name-t').textContent=a.name;
+  $('#p-meta').textContent=`@${USER} · ${roleText(a)}`;
+  $('#p-name').value=a.name;$('#p-role').value=a.role;$('#p-other').value=a.other||'';$('#p-other-f').hidden=a.role!=='Outro';$('#p-err').textContent='';
+  $('#p-sess').textContent=LS.get(SK,null)===USER?'Login salvo neste aparelho. O app abre direto na sua conta.':'Login não salvo. Ao fechar o navegador, será preciso entrar de novo.';
+}
+$('#f-prof').addEventListener('submit',e=>{
+  e.preventDefault();const err=$('#p-err');
+  const name=$('#p-name').value.trim(),role=$('#p-role').value,other=$('#p-other').value.trim();
+  if(!name){err.textContent='Escreva seu nome.';return}
+  if(!role){err.textContent='Escolha o que você faz.';return}
+  if(role==='Outro'&&!other){err.textContent='Conte o que você faz.';return}
+  const all=accounts();Object.assign(all[USER],{name,role,other:role==='Outro'?other:''});LS.set(AK,all);
+  renderProfile();renderHello();toast('Perfil salvo');
+});
+$('#logout').onclick=()=>{LS.del(SK);SS.del(SK);USER=null;S=null;showAuth()};
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
+
+/* ---------- navegação ---------- */
+const chev='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg>';
+const starSvg=on=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="${on?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>`;
+const hvTag='<span class="hv">Alta vigilância</span>';
+let view='guia',from='guia';const scrollMem={};
+function show(v){
+  scrollMem[view]=window.scrollY;
+  document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
+  const tabV=v==='detalhe'?from:v;
+  document.querySelectorAll('.tab').forEach(t=>t.dataset.v===tabV?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'));
+  view=v;
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  const v=t.dataset.v;
+  if(v==='fav')renderFav();
+  if(v==='quiz'&&!QZ.active)renderQuizHome();
+  if(v==='perfil')renderProfile();
+  show(v);window.scrollTo(0,0);
+}));
+
+/* ---------- guia ---------- */
+let group='';
+function renderGroups(){
+  const used=[...new Set(D.map(d=>d.g))];
+  $('#groups').innerHTML=`<button class="chip" data-g="" aria-pressed="${!group}">Todos</button>`+
+    Object.keys(G).filter(k=>used.includes(k)).map(k=>`<button class="chip" data-g="${k}" aria-pressed="${group===k}">${G[k]}</button>`).join('');
+}
+$('#groups').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;group=b.dataset.g;renderGroups();renderList()});
+const rowHtml=d=>`<button class="row" data-id="${d.id}"><div class="row-main"><div class="row-name">${esc(d.n)}${d.hv?hvTag:''}${isFav(d)?'<span class="star-on" aria-label="favorito">★</span>':''}</div><div class="row-use">${esc(d.u)}</div></div>${chev}</button>`;
+const letterOf=d=>norm(d.n)[0].toUpperCase();
+function renderList(){
+  const q=norm($('#q').value.trim());
+  const items=D.filter(d=>(!group||d.g===group)&&(!q||norm([d.n,d.a,d.c,d.u].join(' ')).includes(q)));
+  const by={};items.forEach(d=>(by[letterOf(d)]=by[letterOf(d)]||[]).push(d));
+  $('#count').textContent=items.length===D.length?`${D.length} medicamentos`:`${items.length} de ${D.length} medicamentos`;
+  $('#list').innerHTML=items.length?Object.keys(by).map(L=>`<div class="group" id="L-${L}"><h2 class="letter-h">${L}</h2><div class="list">${by[L].map(rowHtml).join('')}</div></div>`).join('')
+    :`<div class="empty"><h3>Nada encontrado</h3><p>Tente outro nome ou limpe o filtro de grupo.</p></div>`;
+  $('#letters').innerHTML='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(L=>`<button data-l="${L}" ${by[L]?'':'disabled'}>${L}</button>`).join('');
+}
+$('#q').addEventListener('input',renderList);
+$('#letters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+  const el=document.getElementById('L-'+b.dataset.l);const off=document.querySelector('#v-guia .sticky').offsetHeight+8;
+  window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-off,behavior:'smooth'})});
+document.addEventListener('click',e=>{const r=e.target.closest('[data-id]');if(r&&!$('#app').hidden)openDetail(+r.dataset.id)});
+
+/* ---------- ficha ---------- */
+let cur=null;
+const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+function openDetail(id){
+  const d=D[id];cur=d;if(view!=='detalhe')from=view;
+  $('#det-t').textContent=d.n;
+  $('#det').innerHTML=`<article class="label">
+    <div class="label-top"><p class="eyebrow">${G[d.g]}</p><h2>${esc(d.n)}</h2>${d.a?`<p class="alias">${esc(d.a)}</p>`:''}
+      <div class="tags"><span class="tag">${esc(d.c)}</span><span class="tag">Via: ${esc(d.via)}</span>${d.hv?hvTag:''}</div></div>
+    <div class="label-use"><p class="eyebrow">Para que serve</p><p>${esc(d.u)}</p></div>
+    <div class="sec"><h3><i></i>Indicações</h3>${ul(d.ind)}</div>
+    <div class="sec"><h3><i></i>Apresentação</h3><p>${esc(d.apr)}</p></div>
+    ${d.rec?`<div class="sec key"><h3><i></i>Reconstituição</h3><p>${esc(d.rec)}</p></div>`:''}
+    <div class="sec key"><h3><i></i>Diluição e administração</h3>${ul(d.dil)}</div>
+    <div class="sec"><h3><i></i>Posologia (adulto)</h3>${ul(d.pos)}</div>
+    <div class="sec warn"><h3><i></i>Efeitos adversos</h3>${ul(d.ae)}</div>
+    <div class="sec"><h3><i></i>Cuidados de enfermagem</h3>${ul(d.cu)}</div>
+  </article>
+  <div class="actions"><button class="btn wide" id="quiz-this">Quiz sobre ${esc(d.n.split(' ')[0])}</button></div>
+  <p class="note">Confirme sempre com a bula e o protocolo institucional.</p>`;
+  updFav();show('detalhe');window.scrollTo(0,0);
+  $('#quiz-this').onclick=()=>{QZ.tab='play';startQuiz({drug:d.id,cat:'all',n:99});from='quiz';show('quiz');window.scrollTo(0,0)};
+}
+function updFav(){const on=isFav(cur);$('#fav-btn').innerHTML=starSvg(on);$('#fav-btn').classList.toggle('star-on',on);$('#fav-btn').setAttribute('aria-label',on?'Remover dos favoritos':'Adicionar aos favoritos')}
+$('#fav-btn').onclick=()=>{const i=S.fav.indexOf(cur.n);i>=0?S.fav.splice(i,1):S.fav.push(cur.n);save();updFav();renderList()};
+$('#back').onclick=()=>{const y=scrollMem[from]||0;if(from==='fav')renderFav();if(from==='quiz'&&!QZ.active)renderQuizHome();show(from);window.scrollTo(0,y)};
+window.addEventListener('scroll',()=>{if(view==='detalhe')$('#detbar').classList.toggle('scrolled',window.scrollY>90)},{passive:true});
+
+/* ---------- favoritos ---------- */
+function renderFav(){
+  const f=D.filter(isFav);
+  $('#fav-list').innerHTML=f.length?`<div class="list" style="margin-top:12px">${f.map(rowHtml).join('')}</div>
+    <div class="actions"><button class="btn wide" id="fav-quiz">Quiz só com favoritos</button></div>`
+    :`<div class="empty"><h3>Nenhum favorito ainda</h3><p>Abra a ficha de um medicamento e toque na estrela para guardá-lo aqui.</p></div>`;
+  const b=$('#fav-quiz');if(b)b.onclick=()=>{QZ.tab='play';startQuiz({fav:true,cat:'all',n:20});show('quiz');window.scrollTo(0,0)};
+}
+
+/* ---------- quiz ---------- */
+let BANK=null;
+function bank(){
+  if(BANK)return BANK;
+  const out=[];
+  D.forEach(d=>{
+    d.q.forEach((q,i)=>{const id=d.n+'#'+i;out.push({id,cat:CLS_IDS.includes(id)?'cls':q[0],d,text:q[1],ok:q[2],opts:[q[2],q[3],q[4],q[5]],exp:q[6]})});
+    const others=shuffle(D.filter(x=>x.g!==d.g));
+    out.push({id:'u#'+d.n,cat:'ind',d,text:`Para que serve: ${d.n}?`,ok:d.u,opts:[d.u,...others.slice(0,3).map(x=>x.u)],exp:`${d.n}: ${d.u.toLowerCase()}.`});
+    out.push({id:'r#'+d.n,cat:'ind',d,text:`Qual medicamento é indicado para: ${d.u.charAt(0).toLowerCase()+d.u.slice(1)}?`,ok:d.n,opts:[d.n,...others.slice(3,6).map(x=>x.n)],exp:`${d.n} (${d.c.toLowerCase()}).`});
+    const cls=[...new Set(others.map(x=>x.c).filter(c=>c!==d.c))].slice(0,3);
+    if(cls.length===3)out.push({id:'c#'+d.n,cat:'cls',d,text:`A qual classe pertence: ${d.n}?`,ok:d.c,opts:[d.c,...cls],exp:`${d.n} é ${d.c.toLowerCase()}.`});
+  });
+  return BANK=out;
+}
+const QZ={active:false,tab:'play',cat:'all',n:10,list:[],i:0,score:0,wrong:[],cfg:null,confirm:false};
+function startQuiz(cfg){
+  QZ.cfg=cfg;let b=bank();
+  if(cfg.ids)b=b.filter(q=>cfg.ids.includes(q.id));
+  if(cfg.drug!=null)b=b.filter(q=>q.d.id===cfg.drug);
+  if(cfg.fav)b=b.filter(q=>isFav(q.d));
+  if(cfg.cat&&cfg.cat!=='all')b=b.filter(q=>q.cat===cfg.cat);
+  QZ.list=shuffle(b).slice(0,cfg.n||10).map(q=>({...q,opts:shuffle(q.opts)}));
+  QZ.i=0;QZ.score=0;QZ.wrong=[];QZ.active=true;
+  if(!QZ.list.length){QZ.active=false;renderQuizHome();return}
+  renderQ();
+}
+const lv=p=>p==null?'lv-none':p>=70?'lv-ok':p>=50?'lv-mid':'lv-low';
+const pct=s=>s&&s[1]?Math.round(s[0]/s[1]*100):null;
+function renderQuizHome(){
+  QZ.active=false;
+  const head=`<header class="top"><h1 class="h1p">Quiz</h1><p class="subp">${bank().length} perguntas sobre os ${D.length} medicamentos do guia</p></header>
+  <div class="seg" role="tablist"><button id="qt-play" role="tab" aria-selected="${QZ.tab==='play'}">Praticar</button><button id="qt-perf" role="tab" aria-selected="${QZ.tab==='perf'}">Desempenho</button></div>`;
+  $('#quiz').innerHTML=head+(QZ.tab==='play'?playHtml():perfHtml());
+  $('#qt-play').onclick=()=>{QZ.tab='play';QZ.confirm=false;renderQuizHome()};
+  $('#qt-perf').onclick=()=>{QZ.tab='perf';renderQuizHome()};
+  if(QZ.tab==='play'){
+    $('#qz-cat').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;QZ.cat=b.dataset.k;renderQuizHome()};
+    $('#qz-n').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;QZ.n=+b.dataset.n;renderQuizHome()};
+    $('#qz-go').onclick=()=>{startQuiz({cat:QZ.cat,n:QZ.n});window.scrollTo(0,0)};
+  }else{
+    const r=$('#qz-reset');if(r)r.onclick=()=>{QZ.confirm=true;renderQuizHome()};
+    const n=$('#qz-no');if(n)n.onclick=()=>{QZ.confirm=false;renderQuizHome()};
+    const y=$('#qz-yes');if(y)y.onclick=()=>{S.stats={};S.hist=[];S.drug={};save();QZ.confirm=false;renderQuizHome();toast('Desempenho zerado')};
+    document.querySelectorAll('.perf-cat').forEach(b=>b.onclick=()=>{QZ.tab='play';QZ.cat=b.dataset.k;renderQuizHome();window.scrollTo(0,0)});
+  }
+}
+function playHtml(){
+  const cats=[['all','Todos os temas'],...Object.entries(CAT)];
+  return `<div class="panel"><p class="fld-label">Matéria</p><div class="opt-group" id="qz-cat">${cats.map(([k,l])=>`<button class="chip" data-k="${k}" aria-pressed="${QZ.cat===k}">${l}</button>`).join('')}</div>
+    <p class="fld-label">Número de perguntas</p><div class="opt-group" id="qz-n">${[10,20,30,999].map(n=>`<button class="chip mono" data-n="${n}" aria-pressed="${QZ.n===n}">${n===999?'Todas':n}</button>`).join('')}</div>
+    <button class="btn full" id="qz-go">Começar quiz</button></div>
+  <p class="note">Veja seus acertos por matéria na aba Desempenho.</p>`;
+}
+function perfHtml(){
+  const tot=Object.values(S.stats).reduce((a,s)=>[a[0]+s[0],a[1]+s[1]],[0,0]);
+  const P=pct(tot);
+  const rows=Object.keys(CAT).map(k=>{const s=S.stats[k],p=pct(s);
+    return `<div class="stat"><span class="nm">${CAT[k]}</span><span class="pc ${lv(p)}">${p==null?'—':p+'%'}</span><div class="bar"><span class="${lv(p)}" style="width:${p||0}%"></span></div>
+      <span class="ct">${s&&s[1]?`${s[0]} de ${s[1]} acertos · `:'Sem respostas ainda · '}<button class="link perf-cat" data-k="${k}">praticar</button></span></div>`}).join('');
+  const weak=Object.entries(S.drug||{}).filter(([,s])=>s[1]>=2).map(([n,s])=>({d:D.find(x=>x.n===n),p:pct(s),s})).filter(x=>x.d&&x.p<100).sort((a,b)=>a.p-b.p||b.s[1]-a.s[1]).slice(0,5);
+  const hist=S.hist.slice(-8).reverse();
+  return `<div class="panel"><div class="overall"><span class="big ${lv(P)}">${P==null?'—':P+'%'}</span><div><h2>Desempenho geral</h2><p>${tot[1]?`${tot[0]} acertos em ${tot[1]} respostas`:'Responda um quiz para ver seu desempenho.'}</p></div></div></div>
+  <div class="panel"><h2>Por matéria</h2><p class="sub">Porcentagem de acertos em cada tipo de pergunta.</p>${rows}</div>
+  ${weak.length?`<div class="panel"><h2>Medicamentos para revisar</h2><p class="sub">Onde você mais errou (mínimo de 2 respostas).</p><div class="list">${weak.map(w=>`<button class="row" data-id="${w.d.id}"><div class="row-main"><div class="row-name">${esc(w.d.n)}</div><div class="row-use">${w.s[0]} de ${w.s[1]} acertos</div></div><span class="pct ${lv(w.p)}">${w.p}%</span>${chev}</button>`).join('')}</div></div>`:''}
+  ${hist.length?`<div class="panel"><h2>Últimos quizzes</h2><div class="hist">${hist.map(h=>`<div><span>${esc(h.t)} · ${esc(h.w)}</span><strong class="mono">${h.s}/${h.n}</strong></div>`).join('')}</div></div>`:''}
+  <div class="panel">${QZ.confirm?`<p style="margin:0 0 12px;font-weight:600">Apagar todo o seu desempenho? Isso não pode ser desfeito.</p><div class="actions" style="margin-top:0"><button class="btn danger wide" id="qz-yes">Apagar</button><button class="btn ghost wide" id="qz-no">Cancelar</button></div>`:`<button class="btn ghost full" id="qz-reset">Zerar desempenho</button>`}</div>`;
+}
+function renderQ(){
+  const q=QZ.list[QZ.i],tot=QZ.list.length;
+  $('#quiz').innerHTML=`<div class="q-top"><button class="icon-btn" id="qz-exit" aria-label="Sair do quiz"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <span class="mono" id="qz-sc" style="color:var(--muted);font-size:14px">${QZ.i+1} / ${tot} · ${QZ.score} acertos</span><span class="q-cat">${CATS[q.cat]}</span></div>
+  <div class="q-prog"><span style="width:${QZ.i/tot*100}%"></span></div>
+  <p class="q-text">${esc(q.text)}</p>
+  <div class="opts">${q.opts.map((o,i)=>`<button class="opt" data-i="${i}"><b>${'ABCD'[i]}</b><span>${esc(o)}</span></button>`).join('')}</div>
+  <div id="qz-fb"></div>`;
+  $('#qz-exit').onclick=()=>{QZ.active=false;renderQuizHome();window.scrollTo(0,0)};
+  document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+}
+function answer(i){
+  const q=QZ.list[QZ.i],right=q.opts[i]===q.ok;
+  const st=S.stats[q.cat]||(S.stats[q.cat]=[0,0]);st[1]++;
+  S.drug=S.drug||{};const dr=S.drug[q.d.n]||(S.drug[q.d.n]=[0,0]);dr[1]++;
+  if(right){st[0]++;dr[0]++;QZ.score++}else QZ.wrong.push(q);save();
+  document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;const o=q.opts[k];
+    if(o===q.ok)b.classList.add('right');else if(k===i)b.classList.add('wrong');else b.classList.add('dim')});
+  const last=QZ.i===QZ.list.length-1;
+  $('#qz-sc').textContent=`${QZ.i+1} / ${QZ.list.length} · ${QZ.score} acertos`;
+  $('#qz-fb').innerHTML=`<div class="fb ${right?'ok':'no'}"><h3>${right?'Correto':'Resposta incorreta'}</h3>
+    ${right?'':`<p><strong>Certa:</strong> ${esc(q.ok)}</p>`}<p>${esc(q.exp||'')}</p>
+    <button class="link" id="qz-see">Ver ficha de ${esc(q.d.n)}</button></div>
+    <button class="btn next" id="qz-next">${last?'Ver resultado':'Próxima pergunta'}</button>`;
+  $('#qz-see').onclick=()=>openDetail(q.d.id);
+  $('#qz-next').onclick=()=>{if(last)finish();else{QZ.i++;renderQ()}window.scrollTo(0,0)};
+  $('#qz-next').scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function finish(){
+  const n=QZ.list.length,s=QZ.score,p=Math.round(s/n*100),c=QZ.cfg;
+  const t=c.ids?'Revisão de erros':c.drug!=null?D[c.drug].n:c.fav?'Favoritos':(c.cat==='all'?'Todos os temas':CAT[c.cat]);
+  S.hist.push({t,w:new Date().toLocaleDateString('pt-BR'),s,n});S.hist=S.hist.slice(-30);save();
+  const msg=p>=90?'Excelente! Você domina este conteúdo.':p>=70?'Muito bom. Revise os erros para fixar.':p>=50?'No caminho certo. Vale reler as fichas.':'Continue estudando. Revise as fichas e tente de novo.';
+  QZ.active=false;
+  $('#quiz').innerHTML=`<div class="panel result" style="margin-top:16px"><p class="eyebrow">${esc(t)}</p><p class="big">${s}<small>/${n}</small></p><p style="font-weight:700;margin:0">${p}% de acertos</p><p style="color:var(--muted);margin:6px 0 0">${msg}</p>
+    <div class="actions" style="justify-content:center">${QZ.wrong.length?`<button class="btn wide" id="qz-redo">Refazer os ${QZ.wrong.length} erros</button>`:''}<button class="btn ghost wide" id="qz-new">Novo quiz</button><button class="btn ghost wide" id="qz-perf">Ver desempenho</button></div></div>
+  ${QZ.wrong.length?`<div class="panel"><h2>Para revisar</h2><div class="review">${QZ.wrong.map(q=>`<div class="it"><p>${esc(q.text)}</p><p class="ans">${esc(q.ok)}</p><button class="link" style="margin-top:4px" data-id="${q.d.id}">Ver ficha</button></div>`).join('')}</div></div>`:''}`;
+  const ids=QZ.wrong.map(q=>q.id);
+  const r=$('#qz-redo');if(r)r.onclick=()=>{startQuiz({ids,n:ids.length});window.scrollTo(0,0)};
+  $('#qz-new').onclick=()=>{QZ.tab='play';renderQuizHome();window.scrollTo(0,0)};
+  $('#qz-perf').onclick=()=>{QZ.tab='perf';renderQuizHome();window.scrollTo(0,0)};
+}
+
+/* ---------- cálculos ---------- */
+const num=id=>parseFloat(String($(id).value).replace(',','.'));
+const fmt=(v,d=1)=>isFinite(v)?v.toLocaleString('pt-BR',{maximumFractionDigits:d}):'—';
+const box=(l,v)=>`<div><span>${l}</span><strong>${v}</strong></div>`;
+function calcG(){const v=num('#g-v'),t=num('#g-t');const ok=v>0&&t>0;
+  $('#g-out').innerHTML=box('Macrogotas/min',ok?fmt(v/(t*3),0):'—')+box('Microgotas/min',ok?fmt(v/t,0):'—')+box('mL/h (BIC)',ok?fmt(v/t,1):'—')}
+function calcR(){const p=num('#r-p'),a=num('#r-a'),m=num('#r-m');const ok=p>0&&a>0&&m>0;
+  $('#r-out').innerHTML=box('Aspirar',ok?fmt(p*m/a,2)+' mL':'—')+box('Concentração',ok?fmt(a/m,2)+' /mL':'—')}
+const SOL=[['Noradrenalina 16 mg / 250 mL',16,250,0.1],['Adrenalina 4 mg / 250 mL',4,250,0.05],['Dobutamina 250 mg / 250 mL',250,250,5],['Dopamina 250 mg / 250 mL',250,250,5],['Nitroprussiato 50 mg / 250 mL',50,250,0.5],['Personalizada',0,0,0]];
+$('#b-s').innerHTML=SOL.map((s,i)=>`<option value="${i}">${s[0]}</option>`).join('');
+function setSol(){const s=SOL[+$('#b-s').value];if(s[1]){$('#b-mg').value=s[1];$('#b-vol').value=s[2];$('#b-d').value=s[3]}calcB()}
+function calcB(){const mg=num('#b-mg'),vol=num('#b-vol'),d=num('#b-d'),w=num('#b-w');const c=mg*1000/vol;const ok=mg>0&&vol>0&&d>0&&w>0;
+  $('#b-out').innerHTML=box('Vazão',ok?fmt(d*w*60/c,1)+' mL/h':'—')+box('Concentração',mg>0&&vol>0?fmt(c,1)+' mcg/mL':'—')}
+['#g-v','#g-t'].forEach(i=>$(i).addEventListener('input',calcG));
+['#r-p','#r-a','#r-m'].forEach(i=>$(i).addEventListener('input',calcR));
+['#b-mg','#b-vol','#b-d','#b-w'].forEach(i=>$(i).addEventListener('input',calcB));
+$('#b-s').addEventListener('change',setSol);
+calcG();calcR();setSol();
+
+/* ---------- início ---------- */
+(function boot(){
+  const u=LS.get(SK,null)||SS.get(SK);
+  if(u&&accounts()[u])startSession(u,LS.get(SK,null)===u);else showAuth();
+})();

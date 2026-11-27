@@ -1,23 +1,30 @@
 # Guia de Diluições
 
-Guia de bolso para estudo de enfermagem: 57 medicamentos em ordem alfabética, com diluição, reconstituição, posologia, efeitos adversos, indicações e cuidados de enfermagem. Inclui um quiz com explicações e calculadoras de gotejamento, regra de três e drogas vasoativas em bomba de infusão.
+Guia de bolso para estudo de enfermagem: 68 medicamentos em ordem alfabética, com diluição, reconstituição, posologia, efeitos adversos, indicações e cuidados de enfermagem. Inclui quiz com 353 perguntas, desempenho por matéria, favoritos, login por aparelho e calculadoras (gotejamento, regra de três e drogas vasoativas em BIC).
+
+Site publicado: https://guia-de-diluicoes.vercel.app
 
 > Material de estudo com doses usuais para adultos. Sempre confira a prescrição, a bula e o protocolo da sua instituição.
 
-## Como usar
+## Arquivos
 
-| Arquivo | Para quê |
+| Arquivo | Conteúdo |
 |---|---|
-| `index.html` | Versão web instalável (PWA). Publicada no GitHub Pages, pode ser instalada no Android e no iPhone e funciona offline. |
-| `Guia-de-Diluicoes.html` | O app inteiro em um único arquivo. Basta abrir no navegador. |
-| `android/Diluicoes.apk` | Instalador direto para Android. |
-| `android/src/` | Código-fonte do APK (WebView que carrega o HTML). |
+| `index.html` | Página do app (telas, estilos e login) |
+| `app.js` | Lógica: guia, ficha, favoritos, quiz, desempenho, perfil e cálculos |
+| `data.js`, `data2.js` | Fichas dos medicamentos e perguntas do quiz |
+| `sw.js`, `manifest.webmanifest`, `icon.svg` | Instalação como app e uso offline |
+| `android/` | APK antigo para Android e seu código-fonte (versão anterior, sem login) |
+
+## Login
+
+As contas ficam salvas no navegador de cada aparelho (localStorage), com a senha guardada como hash SHA-256. Não há servidor: a conta não passa de um aparelho para outro.
 
 ## Instalar no celular
 
-Com o GitHub Pages ativado (Settings → Pages → Branch `main`, pasta `/root`), abra o link do site no celular:
+- **Android (Chrome):** abrir o site, menu ⋮ → **Instalar app**.
+- **iPhone (Safari):** abrir o site, Compartilhar → **Adicionar à Tela de Início**.
 
-- **Android (Chrome):** menu ⋮ → **Instalar app**.
-- **iPhone (Safari):** Compartilhar → **Adicionar à Tela de Início**.
+## Publicar
 
-Ou baixe `android/Diluicoes.apk` no Android e toque para instalar (permita instalar de fontes desconhecidas).
+É um site estático, sem etapa de build. Na Vercel, importe este repositório sem framework e sem comando de build.
