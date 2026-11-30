@@ -1,6 +1,6 @@
 # Guia de Medicamentos
 
-Guia de bolso para estudo de enfermagem: 158 medicamentos hospitalares e de farmácia, em ordem alfabética, com diluição, reconstituição, posologia, efeitos adversos, indicações e cuidados de enfermagem. Inclui quiz com 807 perguntas, desempenho por matéria, favoritos, login com nome de usuário ou conta Google e calculadoras (gotejamento, regra de três e drogas vasoativas em BIC).
+Guia de bolso para estudo de enfermagem: 158 medicamentos hospitalares e de farmácia, em ordem alfabética, com diluição, reconstituição, posologia, efeitos adversos, indicações e cuidados de enfermagem. Inclui quiz com cerca de 900 perguntas, desempenho por matéria, favoritos, login com nome de usuário ou conta Google e calculadoras (gotejamento, regra de três e drogas vasoativas em BIC).
 
 Autoria: **Thiago Moreira Chaves**, Estudante de Enfermagem, com o apoio do Claude (Anthropic).
 
@@ -16,6 +16,8 @@ Site publicado: https://guia-de-medicamentos.vercel.app
 | `app.js` | Lógica: guia, ficha, favoritos, quiz, desempenho, perfil e cálculos |
 | `data.js` a `data4.js`, `data6.js` | Fichas dos medicamentos e perguntas do quiz |
 | `data5.js` | Apresentações por via (IV, IM, VO, tópica etc.) |
+| `data7.js` | Compatibilidade em Y (fonte: planilha de Priscila Pinheiro, com colaboração de Juan Pablo, alunos FEAV) |
+| `data8.js` | Antídotos e antagonistas |
 | `sw.js`, `manifest.webmanifest`, `icon.svg` | Instalação como app e uso offline |
 | `android/` | APK antigo para Android e seu código-fonte (versão anterior, sem login) |
 

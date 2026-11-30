@@ -98,6 +98,23 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 .sec a{color:var(--accent);font-weight:600;text-underline-offset:3px}
 .about p{margin:0 0 10px;font-size:15px}
 .formas{display:flex;flex-direction:column;gap:10px}
+.sec.anti{background:var(--ok-soft)}
+.sec.anti h3 i{background:var(--ok)}
+.anti-main{font-weight:700;font-size:16.5px;margin:0}
+.anti-obs{margin:4px 0 0 !important;font-size:14.5px;color:var(--muted)}
+.sec.cmp h3 i{background:var(--hero2)}
+.cmp-t{font-weight:700;margin:8px 0 4px !important}
+.cmp-l{font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin:12px 0 6px !important}
+.cchips{display:flex;flex-wrap:wrap;gap:6px}
+.cchip{font-size:13.5px;font-weight:600;padding:4px 9px;border-radius:8px;border:1px solid transparent}
+.cchip.ci{background:var(--bad-soft);color:var(--bad);border-color:var(--bad)}
+.cchip.cv{background:var(--alert-soft);color:var(--alert)}
+.cchip.cc{background:var(--ok-soft);color:var(--ok)}
+.cchip.cn{background:var(--surface-2);color:var(--muted)}
+.sec.cmp details{margin-top:10px}
+.sec.cmp summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--accent);padding:4px 0}
+.sec.cmp details .cchips{margin-top:6px}
+.cmp-hr{border:0;border-top:1px dashed var(--line);margin:14px 0}
 .forma{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;background:var(--surface-2);border-radius:12px;padding:10px 12px}
 .via-chip{font-family:var(--f-mono);font-size:12px;font-weight:600;background:var(--accent);color:var(--accent-ink);padding:3px 8px;border-radius:7px;white-space:nowrap;max-width:9.5em;white-space:normal;text-align:center;line-height:1.3}
 .f-apr{margin:0;font-weight:600}
@@ -380,6 +397,8 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 <script src="/data4.js"></script>
 <script src="/data5.js"></script>
 <script src="/data6.js"></script>
+<script src="/data7.js"></script>
+<script src="/data8.js"></script>
 <script src="/app.js"></script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}</script>
 </body>

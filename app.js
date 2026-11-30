@@ -1,6 +1,6 @@
 const G={atb:'Antimicrobianos',cv:'Cardiovascular',dor:'Dor e sedação',anest:'Anestesia e intubação',gi:'Digestivo',resp:'Respiratório',ele:'Eletrólitos e soluções',coag:'Coagulação',neuro:'Neuro e psiquiatria',hor:'Hormônios e corticoides',ant:'Antídotos',out:'Outros'};
-const CAT={cls:'Identificação de classe do fármaco',ind:'Indicação (para que serve)',dil:'Diluição e reconstituição',pos:'Posologia',ae:'Efeitos adversos'};
-const CATS={cls:'Classe',ind:'Indicação',dil:'Diluição',pos:'Posologia',ae:'Efeitos adversos'};
+const CAT={cls:'Identificação de classe do fármaco',ind:'Indicação (para que serve)',dil:'Diluição e reconstituição',pos:'Posologia',ae:'Efeitos adversos',ant:'Antídotos e compatibilidade'};
+const CATS={cls:'Classe',ind:'Indicação',dil:'Diluição',pos:'Posologia',ae:'Efeitos adversos',ant:'Antídotos'};
 const CLS_IDS=['Cefazolina#1','Cefepima#1','Meropenem#0'];
 const ROLES=['Estudante de enfermagem','Técnico(a) de enfermagem','Enfermeiro(a)','Estudante de medicina','Médico(a)','Estudante de farmácia','Farmacêutico(a)','Professor(a)','Outro'];
 const $=s=>document.querySelector(s);
@@ -239,6 +239,29 @@ function refsFor(d){
   return [...new Set(k)].map(x=>`<li>${REF[x]}</li>`).join('');
 }
 
+/* ---------- antídoto e compatibilidade ---------- */
+function antiFor(d){
+  if(typeof ANTI!=='undefined'&&ANTI[d.n])return ANTI[d.n];
+  if(d.g==='atb')return['Sem antídoto específico','Suspender. Em anafilaxia: adrenalina IM (0,5 mg no adulto) e suporte.'];
+  if(/AINE/.test(d.c))return['Sem antídoto específico','Suspender; proteger o estômago e tratar sangramento ou lesão renal, se houver.'];
+  if(/Anti-histam/.test(d.c))return['Sem antídoto específico','Suporte; benzodiazepínico se houver agitação ou convulsão.'];
+  if(/ECA|angiotensina/.test(d.c))return['Sem antídoto específico','Hipotensão: deitar e repor volume. Angioedema: suspender para sempre e proteger a via aérea (adrenalina se necessário).'];
+  if(/Corticoide/.test(d.c))return['Sem antídoto específico','Após uso prolongado, não suspender de uma vez. Tratar hiperglicemia e hipertensão.'];
+  return['Sem antídoto específico','Suspender, se indicado, e tratar os sintomas (suporte).'];
+}
+const isSpecific=a=>!/^(Sem |Não se aplica|Suspender)/.test(a[0]);
+const chips=(arr,cls)=>arr.map(x=>`<span class="cchip ${cls}">${esc(x)}</span>`).join('');
+function compatHtml(d){
+  if(typeof COMPAT==='undefined'||!COMPAT[d.n])return'';
+  const blocks=COMPAT[d.n].map(b=>`${b.t?`<p class="cmp-t">${esc(b.t)}</p>`:''}
+    ${b.I.length?`<p class="cmp-l">Incompatível (${b.I.length})</p><div class="cchips">${chips(b.I,'ci')}</div>`:'<p class="cmp-l">Nenhuma incompatibilidade registrada na planilha.</p>'}
+    ${b.V.length?`<p class="cmp-l">Variável: depende da concentração ou do diluente (${b.V.length})</p><div class="cchips">${chips(b.V,'cv')}</div>`:''}
+    ${b.D.length?`<p class="cmp-l">Conferir: a planilha traz resultados diferentes (${b.D.length})</p><div class="cchips">${chips(b.D,'cv')}</div>`:''}
+    <details><summary>Compatível (${b.C.length})</summary><div class="cchips">${chips(b.C,'cc')}</div></details>
+    ${b.NT.length?`<details><summary>Não testado (${b.NT.length})</summary><div class="cchips">${chips(b.NT,'cn')}</div></details>`:''}`).join('<hr class="cmp-hr">');
+  return `<div class="sec cmp"><h3><i></i>Compatibilidade em Y</h3><p class="ref-note">Mistura no mesmo equipo ou torneirinha, por pouco tempo. Não vale para misturar na mesma seringa ou bolsa. Na dúvida, use via exclusiva ou lave a via com SF antes e depois.</p>${blocks}<p class="ref-note" style="margin-top:10px">Fonte: planilha de compatibilidade em Y de Priscila Pinheiro, com colaboração de Juan Pablo (alunos FEAV). Confirme no Micromedex ou com a farmácia do seu hospital.</p></div>`;
+}
+
 /* ---------- ficha ---------- */
 let cur=null;
 const ul=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
@@ -255,7 +278,9 @@ function openDetail(id){
     <div class="sec key"><h3><i></i>Diluição e administração</h3>${ul(d.dil)}</div>
     <div class="sec"><h3><i></i>Posologia (adulto)</h3>${ul(d.pos)}</div>
     <div class="sec warn"><h3><i></i>Efeitos adversos</h3>${ul(d.ae)}</div>
+    ${(()=>{const x=antiFor(d);return `<div class="sec anti"><h3><i></i>Antídoto / antagonista</h3><p class="anti-main">${esc(x[0])}</p>${x[1]?`<p class="anti-obs">${esc(x[1])}</p>`:''}</div>`})()}
     <div class="sec"><h3><i></i>Cuidados de enfermagem</h3>${ul(d.cu)}</div>
+    ${compatHtml(d)}
     <div class="sec ref"><h3><i></i>Onde conferir</h3><p class="ref-note">Referências sugeridas para confirmar esta ficha. O texto foi escrito com base em referências usuais e não foi copiado de uma fonte única.</p><ul>${refsFor(d)}</ul></div>
   </article>
   <div class="actions"><button class="btn wide" id="quiz-this">Quiz sobre ${esc(d.n.split(' ')[0])}</button></div>
@@ -290,6 +315,13 @@ function bank(){
     const cls=[...new Set(others.map(x=>x.c).filter(c=>c!==d.c))].slice(0,3);
     if(cls.length===3)out.push({id:'c#'+d.n,cat:'cls',d,text:`A qual classe pertence: ${d.n}?`,ok:d.c,opts:[d.c,...cls],exp:`${d.n} é ${d.c.toLowerCase()}.`});
   });
+  const specific=D.map(d=>[d,antiFor(d)]).filter(([,x])=>isSpecific(x));
+  const antiNames=[...new Set(specific.map(([,x])=>x[0]))];
+  specific.forEach(([d,x])=>{const wrong=shuffle(antiNames.filter(n=>n!==x[0])).slice(0,3);
+    if(wrong.length===3)out.push({id:'a#'+d.n,cat:'ant',d,text:`Qual o antídoto ou antagonista de ${d.n}?`,ok:x[0],opts:[x[0],...wrong],exp:x[1]||x[0]})});
+  if(typeof COMPAT!=='undefined')Object.entries(COMPAT).forEach(([n,bs])=>{const d=D.find(z=>z.n===n),b=bs[0];if(!d||!b.I.length||b.C.length<3)return;
+    const inc=b.I[Math.floor(Math.random()*b.I.length)];
+    out.push({id:'y#'+n,cat:'ant',d,text:`Segundo a planilha de compatibilidade, qual destes é INCOMPATÍVEL em Y com ${n}?`,ok:inc,opts:[inc,...shuffle(b.C).slice(0,3)],exp:`${inc} é incompatível em Y com ${n}. Use via separada ou lave a via antes e depois.`})});
   return BANK=out;
 }
 const QZ={active:false,tab:'play',cat:'all',n:10,list:[],i:0,score:0,wrong:[],cfg:null,confirm:false};
