@@ -110,7 +110,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 .tagline{font-family:var(--f-display);font-weight:700;font-size:17px;margin-top:14px !important}
 .welcome-actions{flex-direction:column;margin-top:14px}
 .doc-links{text-align:center}
-.brandline{margin:0;font-family:var(--f-display);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;animation:rise .5s var(--ease) both}
+.brandline{display:flex;align-items:center;gap:6px;margin:0;font-family:var(--f-display);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;animation:rise .5s var(--ease) both}
 .check span{line-height:1.4}
 .sec.anti{background:var(--ok-soft)}
 .sec.anti h3 i{background:var(--ok)}
@@ -220,7 +220,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 .hint{font-size:12.5px;color:var(--muted);margin:4px 0 0}
 .auth{min-height:100%;padding-block:28px 40px}
 .auth .hero{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:18px}
-.auth .hero svg{width:52px;height:52px}
+.auth .hero svg{width:64px;height:64px}
 .auth .hero h1{font-size:32px;font-weight:800;line-height:1.05}
 .auth .hero p{margin:0;color:var(--muted)}
 .avatar{width:64px;height:64px;border-radius:18px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:26px;flex:none}
@@ -313,7 +313,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 </head>
 <body>
 <section id="v-welcome" class="wrap auth welcome" hidden>
-  <div class="hero"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="12" y="2" width="10" height="5" rx="1.5" fill="var(--accent)"/><path d="M11 9h12v3l2 3v14a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V15l2-3z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><rect x="11" y="18" width="12" height="6" rx="1" fill="var(--accent)"/></svg></div>
+  <div class="hero"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="var(--accent-soft)"/><g transform="translate(7 7) scale(1.4167)" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.6s-7.6-4.6-7.6-10.3A4.4 4.4 0 0 1 12 7.7a4.4 4.4 0 0 1 7.6 2.6c0 5.7-7.6 10.3-7.6 10.3z"/><path d="M4.8 12.6h3.4l1.6-3.1 2.4 5.6 1.7-3.3h5.3"/></g></svg></div>
   <div class="panel legal" id="welcome-body"></div>
   <div class="actions welcome-actions"><button class="btn full" id="w-ok">Li e concordo — Continuar</button><button class="btn ghost full" id="w-exit">Sair da plataforma</button></div>
   <p class="note doc-links"><button type="button" class="link" data-doc="privacidade">Política de privacidade</button> · <button type="button" class="link" data-doc="termos">Termos de uso</button></p>
@@ -328,7 +328,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 <div class="auth-bg" id="auth-bg" aria-hidden="true" hidden><span></span><span></span><span></span></div>
 <section id="v-auth" class="wrap auth" hidden>
   <div class="hero">
-    <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="12" y="2" width="10" height="5" rx="1.5" fill="var(--accent)"/><path d="M11 9h12v3l2 3v14a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V15l2-3z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><rect x="11" y="18" width="12" height="6" rx="1" fill="var(--accent)"/></svg>
+    <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="var(--accent-soft)"/><g transform="translate(7 7) scale(1.4167)" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.6s-7.6-4.6-7.6-10.3A4.4 4.4 0 0 1 12 7.7a4.4 4.4 0 0 1 7.6 2.6c0 5.7-7.6 10.3-7.6 10.3z"/><path d="M4.8 12.6h3.4l1.6-3.1 2.4 5.6 1.7-3.3h5.3"/></g></svg>
     <h1>EnfBase</h1>
     <p>Conhecimento que fortalece a Enfermagem.</p>
     <p class="credit">Criado por <b>Thiago Moreira Chaves</b> com Claude</p>
@@ -366,7 +366,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 <section id="v-guia" class="view">
 <header class="hero-band"><div class="caps" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="wrap hero-in">
 <p class="hello" id="hello">Medicamentos de A a Z para estudo</p>
-<p class="brandline">EnfBase</p>
+<p class="brandline"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.6s-7.6-4.6-7.6-10.3A4.4 4.4 0 0 1 12 7.7a4.4 4.4 0 0 1 7.6 2.6c0 5.7-7.6 10.3-7.6 10.3z"/><path d="M4.8 12.6h3.4l1.6-3.1 2.4 5.6 1.7-3.3h5.3"/></svg>EnfBase</p>
 <h1>Guia de Medicamentos</h1>
 <div class="hero-stats"><span><b id="hs-n">0</b>medicamentos</span><span><b id="hs-q">0</b>perguntas</span><span><b id="hs-p">—</b>de acertos</span></div>
 </div></header>
