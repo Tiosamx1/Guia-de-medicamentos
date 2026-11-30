@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Guia de Medicamentos</title>
+<title>EnfBase</title>
 <meta name="author" content="Thiago Moreira Chaves">
-<meta name="description" content="Guia de medicamentos com diluição, posologia, efeitos adversos, quiz e cálculos de enfermagem.">
+<meta name="description" content="EnfBase: conhecimento que fortalece a Enfermagem. Guia de medicamentos, diluições, quiz e cálculos para estudo.">
 <meta name="theme-color" content="#1D5FC4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Medicamentos">
+<meta name="apple-mobile-web-app-title" content="EnfBase">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon.svg">
@@ -98,6 +98,20 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 .sec a{color:var(--accent);font-weight:600;text-underline-offset:3px}
 .about p{margin:0 0 10px;font-size:15px}
 .formas{display:flex;flex-direction:column;gap:10px}
+.legal{line-height:1.6}
+.legal h1{font-size:28px;font-weight:800;margin-bottom:4px}
+.legal h2{font-size:19px;margin:18px 0 6px}
+.legal p{margin:0 0 10px}
+.legal ul{margin:0 0 10px;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.legal .lead{font-size:17px;font-weight:600;color:var(--accent)}
+.legal .upd{font-size:13px;color:var(--muted)}
+.alert-box{background:var(--alert-soft);border:1px solid var(--alert);border-radius:14px;padding:14px 16px;margin:14px 0}
+.alert-box h2{color:var(--alert);margin-top:0}
+.tagline{font-family:var(--f-display);font-weight:700;font-size:17px;margin-top:14px !important}
+.welcome-actions{flex-direction:column;margin-top:14px}
+.doc-links{text-align:center}
+.brandline{margin:0;font-family:var(--f-display);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;animation:rise .5s var(--ease) both}
+.check span{line-height:1.4}
 .sec.anti{background:var(--ok-soft)}
 .sec.anti h3 i{background:var(--ok)}
 .anti-main{font-weight:700;font-size:16.5px;margin:0}
@@ -298,16 +312,29 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 </style>
 </head>
 <body>
+<section id="v-welcome" class="wrap auth welcome" hidden>
+  <div class="hero"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="12" y="2" width="10" height="5" rx="1.5" fill="var(--accent)"/><path d="M11 9h12v3l2 3v14a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V15l2-3z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><rect x="11" y="18" width="12" height="6" rx="1" fill="var(--accent)"/></svg></div>
+  <div class="panel legal" id="welcome-body"></div>
+  <div class="actions welcome-actions"><button class="btn full" id="w-ok">Li e concordo — Continuar</button><button class="btn ghost full" id="w-exit">Sair da plataforma</button></div>
+  <p class="note doc-links"><button type="button" class="link" data-doc="privacidade">Política de privacidade</button> · <button type="button" class="link" data-doc="termos">Termos de uso</button></p>
+</section>
+<section id="v-exit" class="wrap auth" hidden>
+  <div class="panel legal"><h1>Você saiu do EnfBase</h1><p>Para usar a plataforma, é preciso ler e concordar com o aviso de uso educacional.</p><p>Você pode fechar esta página ou voltar ao aviso quando quiser.</p><button class="btn full" id="x-back">Ler o aviso novamente</button></div>
+</section>
+<section id="v-doc" class="wrap auth" hidden>
+  <div class="det-bar"><button class="icon-btn" id="doc-back" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg></button><div class="t" style="opacity:1" id="doc-t"></div></div>
+  <div class="panel legal" id="doc-body"></div>
+</section>
 <div class="auth-bg" id="auth-bg" aria-hidden="true" hidden><span></span><span></span><span></span></div>
 <section id="v-auth" class="wrap auth" hidden>
   <div class="hero">
     <svg viewBox="0 0 34 34" aria-hidden="true"><rect x="12" y="2" width="10" height="5" rx="1.5" fill="var(--accent)"/><path d="M11 9h12v3l2 3v14a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V15l2-3z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/><rect x="11" y="18" width="12" height="6" rx="1" fill="var(--accent)"/></svg>
-    <h1>Guia de Medicamentos</h1>
-    <p>Diluição, posologia, efeitos adversos, quiz e cálculos para estudar.</p>
+    <h1>EnfBase</h1>
+    <p>Conhecimento que fortalece a Enfermagem.</p>
     <p class="credit">Criado por <b>Thiago Moreira Chaves</b> com Claude</p>
   </div>
   <div class="panel">
-    <div id="g-wrap" hidden><div id="g-btn" class="g-btn"></div><div class="or"><span>ou use nome de usuário</span></div></div>
+    <div id="g-wrap" hidden><div id="g-btn" class="g-btn"></div><p class="hint" style="text-align:center;margin-top:8px">Ao continuar com o Google, você concorda com os <button type="button" class="link" data-doc="termos">Termos de uso</button> e a <button type="button" class="link" data-doc="privacidade">Política de privacidade</button>.</p><div class="or"><span>ou use nome de usuário</span></div></div>
     <div class="seg" role="tablist"><button id="t-login" role="tab" aria-selected="true">Entrar</button><button id="t-signup" role="tab" aria-selected="false">Criar conta</button></div>
     <form id="f-login" class="form" novalidate>
       <div class="field"><label for="l-user">Nome de usuário</label><input id="l-user" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
@@ -324,12 +351,14 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
       <div class="field"><label for="s-pass">Senha</label><input id="s-pass" type="password" autocomplete="new-password"><p class="hint">Pelo menos 4 caracteres</p></div>
       <div class="field"><label for="s-pass2">Repita a senha</label><input id="s-pass2" type="password" autocomplete="new-password"></div>
       <label class="check"><input id="s-rem" type="checkbox" checked> Salvar login neste aparelho</label>
+      <label class="check"><input id="s-terms" type="checkbox"> <span>Li e aceito os <button type="button" class="link" data-doc="termos">Termos de uso</button> e a <button type="button" class="link" data-doc="privacidade">Política de privacidade</button></span></label>
       <p class="err" id="s-err"></p>
       <button class="btn full" type="submit">Criar conta</button>
     </form>
   </div>
   <p class="note">Sua conta, seus favoritos e seu desempenho ficam salvos neste aparelho e neste navegador.</p>
   <p class="note" style="margin-top:8px">Material de estudo. Não substitui bula, protocolo institucional ou prescrição.</p>
+  <p class="note doc-links"><button type="button" class="link" data-doc="sobre">Sobre o EnfBase</button> · <button type="button" class="link" data-doc="privacidade">Privacidade</button> · <button type="button" class="link" data-doc="termos">Termos de uso</button></p>
 </section>
 
 <div id="app" hidden>
@@ -337,6 +366,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 <section id="v-guia" class="view">
 <header class="hero-band"><div class="caps" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="wrap hero-in">
 <p class="hello" id="hello">Medicamentos de A a Z para estudo</p>
+<p class="brandline">EnfBase</p>
 <h1>Guia de Medicamentos</h1>
 <div class="hero-stats"><span><b id="hs-n">0</b>medicamentos</span><span><b id="hs-q">0</b>perguntas</span><span><b id="hs-p">—</b>de acertos</span></div>
 </div></header>
@@ -346,7 +376,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 </div></div>
 <div class="wrap"><p class="count" id="count"></p><div id="list"></div>
 <p class="note">Material de estudo com doses usuais para adultos, escrito com base em referências usuais da prática clínica. Não substitui bula, protocolo institucional ou prescrição. Cada ficha traz a seção "Onde conferir".</p>
-<p class="credit-foot">Guia de Medicamentos · criado por <b>Thiago Moreira Chaves</b>, Estudante de Enfermagem, com o apoio do Claude (Anthropic)</p></div>
+<p class="credit-foot">EnfBase · Guia de Medicamentos · criado por <b>Thiago Moreira Chaves</b>, Estudante de Enfermagem, com o apoio do Claude (Anthropic)</p></div>
 </section>
 <section id="v-detalhe" class="view" hidden>
 <div class="det-bar wrap" id="detbar"><button class="icon-btn" id="back" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg></button><div class="t" id="det-t"></div><button class="icon-btn" id="fav-btn" aria-label="Favoritar"></button></div>
@@ -373,12 +403,14 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 <button class="btn full" type="submit">Salvar alterações</button>
 </form></div>
 <div class="panel about"><h2>Sobre o conteúdo</h2>
-<p>O Guia de Medicamentos é um material de estudo. As fichas foram escritas com base em referências usuais da prática clínica e não foram copiadas de uma fonte única. Doses, diluições e tempos de infusão variam entre fabricantes e instituições.</p>
+<p>O Guia de Medicamentos do EnfBase é um material de estudo. As fichas foram escritas com base em referências usuais da prática clínica e não foram copiadas de uma fonte única. Doses, diluições e tempos de infusão variam entre fabricantes e instituições.</p>
 <p>Antes de preparar ou administrar qualquer medicamento, confirme em:</p>
 <ul><li>Bula para o profissional de saúde, no <a href="https://consultas.anvisa.gov.br/#/bulario/" target="_blank" rel="noopener">Bulário Eletrônico da ANVISA</a></li><li>Guia de diluição e protocolos da sua instituição</li><li>Prescrição médica e orientação da farmácia</li></ul>
 <p style="margin:10px 0 0">Cada ficha tem a seção "Onde conferir", com as diretrizes específicas daquele medicamento.</p>
 <p style="margin:10px 0 0"><b>Autoria:</b> Thiago Moreira Chaves, Estudante de Enfermagem</p></div>
+<div class="panel"><h2>Sobre o EnfBase</h2><p class="sub">Aviso, privacidade e termos.</p><div class="actions" style="margin-top:0;flex-direction:column"><button class="btn ghost full" data-doc="sobre">Sobre o EnfBase e aviso importante</button><button class="btn ghost full" data-doc="privacidade">Política de privacidade</button><button class="btn ghost full" data-doc="termos">Termos de uso</button></div></div>
 <div class="panel"><h2>Sessão</h2><p class="sub" id="p-sess"></p><button class="btn ghost full" id="logout">Sair da conta</button></div>
+<div class="panel"><h2>Excluir minha conta</h2><p class="sub">Apaga sua conta, seus favoritos e seu desempenho deste aparelho. Não pode ser desfeito.</p><div id="del-box"><button class="btn danger full" id="del-ask">Excluir minha conta</button></div></div>
 <p class="note">Conta salva somente neste aparelho e neste navegador. Em outro celular, crie uma conta nova.</p>
 </div></section>
 </main>

@@ -63,7 +63,7 @@ function confetti(){
     if(t-t0<2200)requestAnimationFrame(f);else c.remove()})(t0);
 }
 function showAuth(){
-  $('#app').hidden=true;$('#v-auth').hidden=false;$('#auth-bg').hidden=false;
+  ['#v-welcome','#v-exit','#v-doc','#app'].forEach(s=>$(s).hidden=true);$('#v-auth').hidden=false;$('#auth-bg').hidden=false;
   const last=LS.get(LK,'');if(last)$('#l-user').value=last;
   authTab(Object.keys(accounts()).length?'login':'signup');window.scrollTo(0,0);
 }
@@ -72,7 +72,7 @@ function startSession(u,remember){
   if(remember){LS.set(SK,u);SS.del(SK)}else{LS.del(SK);SS.set(SK,u)}
   LS.set(LK,u);
   S=Object.assign(blank(),LS.get(dataKey(u),{}));
-  $('#v-auth').hidden=true;$('#auth-bg').hidden=true;$('#app').hidden=false;
+  ['#v-welcome','#v-exit','#v-doc','#v-auth','#auth-bg'].forEach(s=>$(s).hidden=true);$('#app').hidden=false;
   ['#l-pass','#s-pass','#s-pass2'].forEach(i=>$(i).value='');
   QZ.tab='play';QZ.active=false;group='';$('#q').value='';
   renderHello();renderGroups();renderList();renderQuizHome();
@@ -99,6 +99,7 @@ $('#f-signup').addEventListener('submit',async e=>{
   if(role==='Outro'&&!other){err.textContent='Conte o que você faz.';return}
   if(p.length<4){err.textContent='A senha precisa ter pelo menos 4 caracteres.';return}
   if(p!==p2){err.textContent='As senhas não são iguais.';return}
+  if(!$('#s-terms').checked){err.textContent='Para criar a conta, leia e aceite os Termos de uso e a Política de privacidade.';return}
   const salt=newSalt();
   all[u]={name,role,other:role==='Outro'?other:'',salt,hash:await hashPw(p,salt),created:Date.now()};
   LS.set(AK,all);
@@ -471,8 +472,82 @@ function initGoogle(){
 }
 initGoogle();
 
+/* ---------- boas-vindas, aviso e documentos ---------- */
+const AVISO_V='2026-11-30',AVK='enfbase.aviso';
+const avisoOk=()=>{const x=LS.get(AVK,null);return !!(x&&x.v===AVISO_V)};
+const WELCOME_HTML=`<h1>Bem-vindo ao EnfBase!</h1>
+<p class="lead">Conhecimento que fortalece a Enfermagem.</p>
+<p>O EnfBase é uma plataforma digital desenvolvida com a finalidade de contribuir para o aprendizado, aperfeiçoamento e atualização dos conhecimentos em Enfermagem.</p>
+<p>Aqui você encontrará conteúdos educacionais sobre:</p>
+<ul><li>Farmacologia e medicamentos;</li><li>Diluições e cálculos de administração;</li><li>Procedimentos de Enfermagem;</li><li>Legislação e normas profissionais;</li><li>Diretrizes e atualizações científicas;</li><li>Materiais de estudo e aprendizagem.</li></ul>
+<div class="alert-box"><h2>⚠️ Aviso importante</h2>
+<p>O EnfBase possui finalidade exclusivamente educacional e informativa.</p>
+<p>A plataforma não substitui a formação profissional, o julgamento clínico, a avaliação individual do paciente, a prescrição, os protocolos institucionais ou as orientações dos órgãos competentes.</p>
+<p>Não utilize as informações disponibilizadas no aplicativo como orientação isolada para realizar procedimentos, preparar ou administrar medicamentos ou tomar decisões na assistência direta ao paciente.</p>
+<p style="margin:0">As informações devem ser utilizadas para estudo e aprofundamento do conhecimento. Na prática profissional, consulte sempre as fontes oficiais, as referências atualizadas, as prescrições e os protocolos da instituição.</p></div>
+<h2>Sobre o acesso</h2>
+<p>O cadastro é obrigatório para utilizar as funcionalidades da plataforma.</p>
+<p>Ao continuar, você declara que leu e compreendeu este aviso e que utilizará o EnfBase de acordo com sua finalidade educacional.</p>
+<p class="tagline">EnfBase — Uma base de conhecimento para quem cuida de pessoas.</p>`;
+const DOCS={
+sobre:['Sobre o EnfBase',()=>WELCOME_HTML+`<p class="upd">Aviso aceito neste aparelho em: ${(()=>{const x=LS.get(AVK,null);return x?new Date(x.em).toLocaleDateString('pt-BR'):'ainda não aceito'})()}.</p>`],
+privacidade:['Política de privacidade',()=>`<h1>Política de privacidade</h1><p class="upd">Atualizada em 30 de novembro de 2026.</p>
+<p>Esta política explica quais dados o EnfBase usa, para quê e como você controla esses dados, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
+<h2>1. Responsável</h2><p>O EnfBase é uma plataforma educacional criada por Thiago Moreira Chaves, Estudante de Enfermagem.</p>
+<h2>2. Dados usados e finalidade</h2><ul>
+<li><b>Cadastro com nome de usuário:</b> nome de usuário, seu nome, o que você faz e senha. Servem para identificar sua conta, personalizar a saudação e separar seus dados de estudo.</li>
+<li><b>Entrar com Google:</b> nome, e-mail e foto do perfil enviados pelo Google. Servem para identificar sua conta sem criar senha. O EnfBase não tem acesso à sua senha do Google.</li>
+<li><b>Dados de estudo:</b> favoritos, respostas e desempenho no quiz e histórico de quizzes. Servem para mostrar seu progresso.</li>
+<li><b>Aceite do aviso:</b> data em que você concordou com o aviso de uso educacional. Serve para registrar que o aviso foi apresentado.</li></ul>
+<h2>3. Onde os dados ficam</h2><p>Todos esses dados ficam guardados <b>somente no seu aparelho</b>, no armazenamento do navegador. O EnfBase não tem servidor nem banco de dados próprio: não recebe, não vende e não compartilha seus dados de cadastro ou de estudo.</p>
+<h2>4. Serviços de terceiros</h2><ul>
+<li><b>Vercel</b> (hospedagem do site): registra dados técnicos de acesso, como endereço IP, para funcionamento e segurança.</li>
+<li><b>Google</b>: processa o login quando você escolhe "Continuar com Google" e fornece as fontes de texto (Google Fonts), o que envolve o envio do seu endereço IP.</li></ul>
+<p>Cada serviço segue sua própria política de privacidade.</p>
+<h2>5. Proteção das senhas</h2><p>As senhas nunca são guardadas em texto: o EnfBase guarda apenas um código criptográfico (hash SHA-256 com salt). Como esse código fica no seu aparelho, use bloqueio de tela e não repita senhas de outros serviços.</p>
+<h2>6. O que não coletamos</h2><p>O EnfBase <b>não solicita dados de pacientes</b> nem informações clínicas identificáveis. Não insira esse tipo de informação em nenhum campo da plataforma.</p>
+<h2>7. Seus direitos</h2><p>Você pode acessar, corrigir e excluir seus dados a qualquer momento:</p><ul>
+<li><b>Corrigir:</b> Perfil → Seus dados.</li>
+<li><b>Excluir:</b> Perfil → Excluir minha conta. Isso apaga na hora a conta, os favoritos e o desempenho deste aparelho.</li>
+<li>Você também pode apagar os dados do site nas configurações do navegador.</li></ul>
+<h2>8. Alterações</h2><p>Esta política pode ser atualizada. A data no topo indica a versão em vigor.</p>
+<h2>9. Contato</h2><p>Dúvidas sobre privacidade podem ser enviadas ao responsável pela plataforma, Thiago Moreira Chaves.</p>`],
+termos:['Termos de uso',()=>`<h1>Termos de uso</h1><p class="upd">Atualizados em 30 de novembro de 2026.</p>
+<h2>1. Finalidade</h2><p>O EnfBase é uma plataforma de finalidade educacional e informativa, voltada ao aprendizado em Enfermagem.</p>
+<h2>2. Limites do conteúdo</h2><p>O conteúdo não substitui a formação profissional, o julgamento clínico, a avaliação individual do paciente, a prescrição, os protocolos institucionais ou as orientações dos órgãos competentes. Não use as informações como orientação isolada para procedimentos, preparo ou administração de medicamentos ou decisões na assistência ao paciente.</p>
+<h2>3. Qualidade do conteúdo</h2><p>O conteúdo é elaborado com base em referências usuais da prática clínica e pode conter erros ou ficar desatualizado. O EnfBase se compromete a revisar e corrigir o conteúdo quando forem identificados erros. Se encontrar algum, comunique o responsável.</p>
+<h2>4. Cadastro</h2><p>O cadastro é obrigatório para usar a plataforma. A conta é pessoal; informe dados verdadeiros e mantenha sua senha em sigilo.</p>
+<h2>5. Uso não permitido</h2><ul><li>Inserir dados de pacientes ou de terceiros.</li><li>Copiar o conteúdo para venda ou uso comercial.</li><li>Usar a plataforma para fins ilícitos.</li></ul>
+<h2>6. Autoria e fontes</h2><p>Conteúdo criado por Thiago Moreira Chaves, Estudante de Enfermagem, com o apoio do Claude (Anthropic). A compatibilidade em Y tem como fonte a planilha de Priscila Pinheiro, com colaboração de Juan Pablo (alunos FEAV).</p>
+<h2>7. Disponibilidade</h2><p>O EnfBase é gratuito e pode passar por mudanças ou ficar temporariamente fora do ar.</p>
+<h2>8. Encerramento da conta</h2><p>Você pode excluir sua conta a qualquer momento em Perfil → Excluir minha conta.</p>
+<h2>9. Seus direitos</h2><p>Aceitar estes termos não significa abrir mão de nenhum direito garantido por lei, incluindo os previstos na Lei Geral de Proteção de Dados e no Código de Defesa do Consumidor, quando aplicáveis. Estes termos seguem a legislação brasileira.</p>`]
+};
+const SCREENS=['#v-welcome','#v-exit','#v-auth','#app'];
+let docReturn=null,docScroll=0;
+function showScreen(id){SCREENS.concat('#v-doc').forEach(s=>$(s).hidden=s!==id);$('#auth-bg').hidden=id==='#app'||id==='#v-doc';window.scrollTo(0,0)}
+function showWelcome(){showScreen('#v-welcome')}
+function openDoc(k){const d=DOCS[k];if(!d)return;docReturn=SCREENS.find(s=>!$(s).hidden)||'#v-welcome';docScroll=window.scrollY;
+  $('#doc-t').textContent=d[0];$('#doc-body').innerHTML=d[1]();showScreen('#v-doc')}
+$('#doc-back').onclick=()=>{showScreen(docReturn||'#v-welcome');window.scrollTo(0,docScroll)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-doc]');if(b){e.preventDefault();openDoc(b.dataset.doc)}});
+$('#w-ok').onclick=()=>{LS.set(AVK,{v:AVISO_V,em:new Date().toISOString()});proceed()};
+$('#w-exit').onclick=()=>showScreen('#v-exit');
+$('#x-back').onclick=()=>showWelcome();
+// excluir conta
+function deleteAccount(){const all=accounts();delete all[USER];LS.set(AK,all);LS.del(dataKey(USER));if(LS.get(LK,'')===USER)LS.del(LK);LS.del(SK);SS.del(SK);
+  try{window.google&&google.accounts.id.disableAutoSelect()}catch(e){}USER=null;S=null;resetDel();showAuth();toast('Conta excluída deste aparelho.')}
+function resetDel(){$('#del-box').innerHTML='<button class="btn danger full" id="del-ask">Excluir minha conta</button>';$('#del-ask').onclick=askDel}
+function askDel(){$('#del-box').innerHTML='<p style="margin:0 0 10px;font-weight:600">Tem certeza? Sua conta, seus favoritos e seu desempenho serão apagados deste aparelho.</p><div class="actions" style="margin-top:0"><button class="btn danger wide" id="del-yes">Excluir</button><button class="btn ghost wide" id="del-no">Cancelar</button></div>';
+  $('#del-yes').onclick=deleteAccount;$('#del-no').onclick=resetDel}
+resetDel();
+
 /* ---------- início ---------- */
-(function boot(){
+function proceed(){
   const u=LS.get(SK,null)||SS.get(SK);
   if(u&&accounts()[u])startSession(u,LS.get(SK,null)===u);else showAuth();
+}
+(function boot(){
+  $('#welcome-body').innerHTML=WELCOME_HTML;
+  if(avisoOk())proceed();else showWelcome();
 })();

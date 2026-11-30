@@ -1,10 +1,14 @@
-# Guia de Medicamentos
+# EnfBase
+
+Conhecimento que fortalece a Enfermagem.
+
+## Guia de Medicamentos
 
 Guia de bolso para estudo de enfermagem: 158 medicamentos hospitalares e de farmácia, em ordem alfabética, com diluição, reconstituição, posologia, efeitos adversos, indicações e cuidados de enfermagem. Inclui quiz com cerca de 900 perguntas, desempenho por matéria, favoritos, login com nome de usuário ou conta Google e calculadoras (gotejamento, regra de três e drogas vasoativas em BIC).
 
 Autoria: **Thiago Moreira Chaves**, Estudante de Enfermagem, com o apoio do Claude (Anthropic).
 
-Site publicado: https://guia-de-medicamentos.vercel.app
+Site publicado: https://enfbase.vercel.app
 
 > Material de estudo com doses usuais para adultos. Sempre confira a prescrição, a bula e o protocolo da sua instituição.
 
@@ -33,3 +37,7 @@ As contas ficam salvas no navegador de cada aparelho (localStorage), com a senha
 ## Publicar
 
 É um site estático, sem etapa de build. Na Vercel, importe este repositório sem framework e sem comando de build.
+
+## Aviso, privacidade e termos
+
+No primeiro acesso, a plataforma mostra o aviso de uso educacional, com as opções "Li e concordo — Continuar" e "Sair da plataforma". O aviso fica disponível depois em Perfil → Sobre o EnfBase, junto com a Política de privacidade e os Termos de uso. Os dados ficam só no aparelho do usuário, que pode excluir a conta em Perfil → Excluir minha conta.
