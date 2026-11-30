@@ -210,6 +210,9 @@ const REF={
   icc:'Diretriz Brasileira de Insuficiência Cardíaca (Sociedade Brasileira de Cardiologia)',
   hda:'Consenso Baveno sobre hipertensão portal e diretrizes da Sociedade Brasileira de Hepatologia',
   hipona:'Diretriz europeia de hiponatremia (ESE/ESICM/ERBP, 2014) e protocolo da instituição',
+  hsa:'Diretrizes da AHA/ASA para hemorragia subaracnoide aneurismática',
+  flu:'Protocolo de Tratamento de Influenza (Ministério da Saúde)',
+  contra:'Protocolos de planejamento reprodutivo e anticoncepção de emergência (Ministério da Saúde)',
   atb:'Protocolo da CCIH da instituição, para indicação, dose e ajuste renal de antimicrobianos'
 };
 const REFS={
@@ -225,7 +228,7 @@ const REFS={
   'Diazepam':['epi'],'Fenitoína':['epi'],'Fenobarbital':['epi'],
   'Midazolam':['sedacao','epi'],'Fentanil':['sedacao'],'Propofol':['sedacao','iot'],'Cetamina':['iot'],'Etomidato':['iot'],'Succinilcolina':['iot'],'Rocurônio':['iot'],
   'Flumazenil':['tox'],'Naloxona':['tox'],'Paracetamol':['tox','sbp'],
-  'Manitol 20%':['btf'],'Alteplase':['avc'],'Sulfato de protamina':['anticoag'],'Digoxina':['icc'],'Espironolactona':['icc','has'],'Enalapril':['has','icc'],'Atenolol':['has'],'Metildopa':['obst','has'],'Insulina NPH':['sbd'],'Acetilcisteína':['tox'],'Dexmedetomidina':['sedacao'],'Sugamadex':['iot'],'Octreotida':['hda'],'Albumina humana 20%':['hda'],'Cloreto de sódio 20%':['hipona'],'Sulfato ferroso':['sbp'],'Albendazol':['sbp'],'Carbamazepina':['epi'],'Amoxicilina':['sbp'],'Cefalexina':['sbp'],'Azitromicina':['sbp']
+  'Manitol 20%':['btf'],'Cisatracúrio':['iot','sedacao'],'Neostigmina':['iot'],'Esmolol':['aha'],'Nimodipino':['hsa'],'Levetiracetam':['epi'],'Valproato':['epi'],'Cloreto de cálcio 10%':['aha'],'Terlipressina':['hda'],'Insulina lispro / asparte':['sbd'],'Insulina glargina':['sbd'],'Oseltamivir':['flu'],'Metilprednisolona':['gina'],'Budesonida':['gina'],'Ipratrópio':['gina'],'Montelucaste':['gina'],'Ácido fólico':['obst'],'Levonorgestrel 1,5 mg':['contra'],'Nifedipino':['has','obst'],'Propranolol':['has','hda'],'Ivermectina':['sbp'],'Loperamida':['sbp'],'Alteplase':['avc'],'Sulfato de protamina':['anticoag'],'Digoxina':['icc'],'Espironolactona':['icc','has'],'Enalapril':['has','icc'],'Atenolol':['has'],'Metildopa':['obst','has'],'Insulina NPH':['sbd'],'Acetilcisteína':['tox'],'Dexmedetomidina':['sedacao'],'Sugamadex':['iot'],'Octreotida':['hda'],'Albumina humana 20%':['hda'],'Cloreto de sódio 20%':['hipona'],'Sulfato ferroso':['sbp'],'Albendazol':['sbp'],'Carbamazepina':['epi'],'Amoxicilina':['sbp'],'Cefalexina':['sbp'],'Azitromicina':['sbp']
 };
 function refsFor(d){
   const k=['anvisa',...(REFS[d.n]||[])];
