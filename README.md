@@ -4,7 +4,7 @@ Conhecimento que fortalece a Enfermagem.
 
 ## Guia de Medicamentos
 
-Guia de bolso para estudo de enfermagem: 188 medicamentos hospitalares e de farmácia, em ordem alfabética, com diluição, reconstituição, posologia, efeitos adversos, indicações e cuidados de enfermagem. Inclui quiz com cerca de 1.000 perguntas, desempenho por matéria, favoritos, login com nome de usuário ou conta Google , aba Termos (glossário com pesquisa) e calculadoras (gotejamento, regra de três e drogas vasoativas em BIC).
+Guia de bolso para estudo de enfermagem: 188 medicamentos hospitalares e de farmácia, em ordem alfabética, com diluição, reconstituição, posologia, efeitos adversos, indicações e cuidados de enfermagem. Inclui quiz com cerca de 1.000 perguntas, desempenho por matéria, favoritos, login com nome de usuário ou conta Google, aba Termos (glossário com pesquisa) e calculadoras (gotejamento, regra de três e drogas vasoativas em BIC).
 
 Autoria: **Thiago Moreira Chaves**, Estudante de Enfermagem, com o apoio do Claude (Anthropic).
 
