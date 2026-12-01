@@ -156,8 +156,49 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
   if(v==='fav')renderFav();
   if(v==='quiz'&&!QZ.active)renderQuizHome();
   if(v==='perfil')renderProfile();
+  if(v==='termos'&&!$('#gl-list').innerHTML)renderGloss(true);
   show(v);window.scrollTo(0,0);
 }));
+
+
+/* ---------- termos técnicos (glossário) ---------- */
+const GT={'':'Todos',t:'Termos',s:'Siglas e abreviaturas',p:'Prefixos, sufixos e radicais'};
+const GL=(typeof GLOS!=='undefined'?GLOS:[]).map(([n,t,d],i)=>({n,t,d,i,k:norm(n),kd:norm(d),L:(norm(n).replace(/^[^a-z0-9]+/,'')[0]||'#').toUpperCase()}))
+  .sort((a,b)=>a.k.replace(/^[^a-z0-9]+/,'').localeCompare(b.k.replace(/^[^a-z0-9]+/,''),'pt'));
+const GLS={type:'',letter:'',shown:80};
+function glMark(text,q){
+  if(!q)return esc(text);
+  const n=norm(text);let out='',i=0,j;
+  while((j=n.indexOf(q,i))>=0){out+=esc(text.slice(i,j))+'<mark>'+esc(text.slice(j,j+q.length))+'</mark>';i=j+q.length}
+  return out+esc(text.slice(i));
+}
+function glFilter(){
+  const q=norm($('#gl-q').value.trim());
+  let items=GL.filter(g=>(!GLS.type||g.t===GLS.type)&&(!GLS.letter||g.L===GLS.letter));
+  if(q){
+    const sc=g=>g.k===q||g.k.replace(/[^a-z0-9]/g,'')===q.replace(/[^a-z0-9]/g,'')?0:g.k.startsWith(q)||g.k.replace(/^[^a-z0-9]+/,'').startsWith(q)?1:g.k.includes(q)?2:g.kd.includes(q)?3:9;
+    items=items.map(g=>[sc(g),g]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  }
+  return {q,items};
+}
+function renderGloss(reset){
+  if(reset)GLS.shown=80;
+  const {q,items}=glFilter();
+  $('#gl-types').innerHTML=Object.keys(GT).map(k=>`<button class="chip" data-t="${k}" aria-pressed="${GLS.type===k}">${GT[k]}</button>`).join('');
+  const has=new Set(GL.filter(g=>!GLS.type||g.t===GLS.type).map(g=>g.L));
+  $('#gl-letters').innerHTML='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(L=>`<button data-l="${L}" aria-pressed="${GLS.letter===L}" ${has.has(L)?'':'disabled'}>${L}</button>`).join('');
+  const tot=GL.filter(g=>!GLS.type||g.t===GLS.type).length;
+  $('#gl-count').textContent=(q||GLS.letter)?`${items.length} resultado${items.length===1?'':'s'}${GLS.letter?' na letra '+GLS.letter:''}`:`${tot} itens`;
+  const tag={t:'termo',s:'sigla',p:'prefixo/sufixo'};
+  $('#gl-list').innerHTML=items.length?items.slice(0,GLS.shown).map(g=>`<div class="gl-item"><h3><span>${glMark(g.n,q)}</span><span class="gl-tag">${tag[g.t]}</span></h3><p>${glMark(g.d,q)}</p></div>`).join('')
+    :`<div class="gl-empty">Nenhum termo encontrado${q?` para "${esc($('#gl-q').value.trim())}"`:''}.<br>Tente parte da palavra, sem acento, ou limpe os filtros.</div>`;
+  $('#gl-more').innerHTML=items.length>GLS.shown?`<button class="btn ghost gl-more" id="gl-more-b">Mostrar mais (${items.length-GLS.shown} restantes)</button>`:'';
+}
+$('#gl-q').addEventListener('input',()=>renderGloss(true));
+$('#gl-types').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;GLS.type=b.dataset.t;GLS.letter='';renderGloss(true)});
+$('#gl-letters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;GLS.letter=GLS.letter===b.dataset.l?'':b.dataset.l;renderGloss(true);
+  if(window.scrollY>0)window.scrollTo({top:0,behavior:'smooth'})});
+$('#gl-more').addEventListener('click',e=>{if(e.target.closest('#gl-more-b')){GLS.shown+=120;renderGloss()}});
 
 /* ---------- guia ---------- */
 let group='';
