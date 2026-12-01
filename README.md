@@ -24,7 +24,7 @@ Site publicado: https://enfbase.vercel.app
 | `data8.js` | Antídotos e antagonistas |
 | `data9.js` | Planilha completa de compatibilidade em Y (59 × 59), exibida em Guia → Compatibilidade em Y |
 | `data10.js` | Mais 30 medicamentos (letras Q, U e Z, entre outras), com vias, antídotos e perguntas |
-| `glos1.js` a `glos4.js` | Aba Termos: glossário com cerca de 1.750 termos, siglas, prefixos, sufixos e radicais, com pesquisa (definições escritas para o EnfBase) |
+| `glos1.js` a `glos6.js` | Aba Termos: glossário com cerca de 2.270 itens (1.650 termos técnicos), siglas, prefixos, sufixos e radicais, com pesquisa (definições escritas para o EnfBase) |
 | `sw.js`, `manifest.webmanifest`, `icon.svg` | Instalação como app e uso offline |
 | `android/` | APK antigo para Android e seu código-fonte (versão anterior, sem login) |
 
