@@ -22,6 +22,7 @@ Site publicado: https://enfbase.vercel.app
 | `data5.js` | Apresentações por via (IV, IM, VO, tópica etc.) |
 | `data7.js` | Compatibilidade em Y (fonte: planilha de Priscila Pinheiro, com colaboração de Juan Pablo, alunos FEAV) |
 | `data8.js` | Antídotos e antagonistas |
+| `data9.js` | Planilha completa de compatibilidade em Y (59 × 59), exibida em Guia → Compatibilidade em Y |
 | `sw.js`, `manifest.webmanifest`, `icon.svg` | Instalação como app e uso offline |
 | `android/` | APK antigo para Android e seu código-fonte (versão anterior, sem login) |
 

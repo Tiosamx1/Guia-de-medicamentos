@@ -252,17 +252,62 @@ function antiFor(d){
   return['Sem antídoto específico','Suspender, se indicado, e tratar os sintomas (suporte).'];
 }
 const isSpecific=a=>!/^(Sem |Não se aplica|Suspender)/.test(a[0]);
-const chips=(arr,cls)=>arr.map(x=>`<span class="cchip ${cls}">${esc(x)}</span>`).join('');
+const chips=(arr,cls,A)=>arr.map(x=>`<button type="button" class="cchip ${cls}" data-ya="${esc(A||'')}" data-yb="${esc(x)}">${esc(x)}</button>`).join('');
 function compatHtml(d){
   if(typeof COMPAT==='undefined'||!COMPAT[d.n])return'';
-  const blocks=COMPAT[d.n].map(b=>`${b.t?`<p class="cmp-t">${esc(b.t)}</p>`:''}
-    ${b.I.length?`<p class="cmp-l">Incompatível (${b.I.length})</p><div class="cchips">${chips(b.I,'ci')}</div>`:'<p class="cmp-l">Nenhuma incompatibilidade registrada na planilha.</p>'}
-    ${b.V.length?`<p class="cmp-l">Variável: depende da concentração ou do diluente (${b.V.length})</p><div class="cchips">${chips(b.V,'cv')}</div>`:''}
-    ${b.D.length?`<p class="cmp-l">Conferir: a planilha traz resultados diferentes (${b.D.length})</p><div class="cchips">${chips(b.D,'cv')}</div>`:''}
-    <details><summary>Compatível (${b.C.length})</summary><div class="cchips">${chips(b.C,'cc')}</div></details>
-    ${b.NT.length?`<details><summary>Não testado (${b.NT.length})</summary><div class="cchips">${chips(b.NT,'cn')}</div></details>`:''}`).join('<hr class="cmp-hr">');
-  return `<div class="sec cmp"><h3><i></i>Compatibilidade em Y</h3><p class="ref-note">Mistura no mesmo equipo ou torneirinha, por pouco tempo. Não vale para misturar na mesma seringa ou bolsa. Na dúvida, use via exclusiva ou lave a via com SF antes e depois.</p>${blocks}<p class="ref-note" style="margin-top:10px">Fonte: planilha de compatibilidade em Y de Priscila Pinheiro, com colaboração de Juan Pablo (alunos FEAV). Confirme no Micromedex ou com a farmácia do seu hospital.</p></div>`;
+  const AS=(typeof YTAB!=='undefined'&&YTAB.byGuide[d.n])||[];
+  const blocks=COMPAT[d.n].map((b,k)=>{const A=AS[k]||'';return `${b.t?`<p class="cmp-t">${esc(b.t)}</p>`:''}
+    ${b.I.length?`<p class="cmp-l">Incompatível (${b.I.length})</p><div class="cchips">${chips(b.I,'ci',A)}</div>`:'<p class="cmp-l">Nenhuma incompatibilidade registrada na planilha.</p>'}
+    ${b.V.length?`<p class="cmp-l">Variável: depende da concentração ou do diluente (${b.V.length})</p><div class="cchips">${chips(b.V,'cv',A)}</div>`:''}
+    ${b.D.length?`<p class="cmp-l">Conferir: a planilha traz resultados diferentes (${b.D.length})</p><div class="cchips">${chips(b.D,'cv',A)}</div>`:''}
+    <details><summary>Compatível (${b.C.length})</summary><div class="cchips">${chips(b.C,'cc',A)}</div></details>
+    ${b.NT.length?`<details><summary>Não testado (${b.NT.length})</summary><div class="cchips">${chips(b.NT,'cn',A)}</div></details>`:''}`}).join('<hr class="cmp-hr">');
+  return `<div class="sec cmp"><h3><i></i>Compatibilidade em Y</h3><p class="ref-note">Mistura no mesmo equipo ou torneirinha, por pouco tempo. Não vale para misturar na mesma seringa ou bolsa. Na dúvida, use via exclusiva ou lave a via com SF antes e depois.</p>${blocks}<p class="ref-note" style="margin-top:10px">Fonte: planilha de compatibilidade em Y de Priscila Pinheiro, com colaboração de Juan Pablo (alunos FEAV). Confirme no Micromedex ou com a farmácia do seu hospital.</p><button type="button" class="btn ghost full" style="margin-top:10px" data-ya="${esc(AS[0]||'')}" data-yb="">Abrir a planilha completa</button></div>`;
 }
+
+/* ---------- planilha de compatibilidade em Y ---------- */
+const YST={C:['Compatível em Y','Podem correr juntos no mesmo equipo ou torneirinha, por pouco tempo.','cc'],I:['Incompatível em Y','Não devem correr juntos: use vias separadas ou lave a via antes e depois.','ci'],V:['Variável','Depende da concentração ou do diluente. Na dúvida, use vias separadas.','cv'],N:['Não testado','Não há dados na planilha. Na dúvida, use vias separadas.','cn'],'?':['Sem informação','Esta célula está vazia na planilha original.','cn']};
+const YL={C:'C',I:'I',V:'V',N:'NT','?':'','-':''};
+let yFrom='guia',yBuilt=false;
+function buildTabela(){if(yBuilt)return;yBuilt=true;
+  const nm=YTAB.names,opts=['<option value="">Escolha um medicamento</option>',...nm.map((n,i)=>[n,i]).sort((x,y)=>x[0].localeCompare(y[0],'pt')).map(([n,i])=>`<option value="${i}">${esc(n)}</option>`)].join('');
+  $('#ytab').innerHTML=`<header class="top"><h1 class="h1p">Compatibilidade em Y</h1><p class="subp">Planilha completa com ${nm.length} medicamentos e soluções.</p></header>
+  <div class="panel"><h2>Consultar dois medicamentos</h2><p class="sub">Escolha os dois ou toque numa célula da tabela.</p>
+    <div class="calc"><div class="field full"><label for="ya">Medicamento 1</label><select id="ya">${opts}</select></div><div class="field full"><label for="yb">Medicamento 2</label><select id="yb">${opts}</select></div></div>
+    <div id="yres" class="yres" hidden></div></div>
+  <div class="panel"><h2>Tabela completa</h2><p class="sub">Arraste para os lados e para baixo. Cada célula mostra o resultado da linha com a coluna.</p>
+    <div class="cchips ylegend"><span class="cchip cc">C · compatível</span><span class="cchip ci">I · incompatível</span><span class="cchip cv">V · variável</span><span class="cchip cn">NT · não testado</span></div>
+    <div class="ytab-wrap"><table class="ytab"><thead><tr><th class="corner">Medicamento</th>${nm.map((n,j)=>`<th class="ch" data-j="${j}"><span>${esc(n)}</span></th>`).join('')}</tr></thead>
+    <tbody>${YTAB.rows.map((r,i)=>`<tr><th class="rh" data-i="${i}">${esc(nm[i])}</th>${[...r].map((c,j)=>`<td class="y${c==='-'?'d':c==='?'?'q':c}" data-i="${i}" data-j="${j}">${YL[c]}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+  <p class="note">Compatibilidade em Y vale para correr junto no mesmo equipo ou torneirinha, por pouco tempo. Não vale para misturar na mesma seringa ou bolsa. Fonte: planilha de compatibilidade em Y de Priscila Pinheiro, com colaboração de Juan Pablo (alunos FEAV). Confirme no Micromedex ou com a farmácia do seu hospital.</p>`;
+  $('#ya').onchange=$('#yb').onchange=()=>showPair(+$('#ya').value,+$('#yb').value,$('#ya').value===''||$('#yb').value==='');
+  $('#ytab').querySelector('tbody').addEventListener('click',e=>{const td=e.target.closest('td[data-i]');if(!td||td.classList.contains('yd'))return;
+    $('#ya').value=td.dataset.i;$('#yb').value=td.dataset.j;showPair(+td.dataset.i,+td.dataset.j,false,true)});
+}
+function showPair(i,j,empty,fromCell){
+  const box=$('#yres');document.querySelectorAll('.ytab .hl').forEach(x=>x.classList.remove('hl'));
+  if(empty||i===j){box.hidden=!(i===j&&!empty);if(i===j&&!empty)box.innerHTML='<p style="margin:0">Escolha dois medicamentos diferentes.</p>';return}
+  const nm=YTAB.names,a=YTAB.rows[i][j],b=YTAB.rows[j][i];
+  document.querySelectorAll(`.ytab td[data-i="${i}"],.ytab th.rh[data-i="${i}"],.ytab td[data-j="${j}"],.ytab th.ch[data-j="${j}"]`).forEach(x=>x.classList.add('hl'));
+  const link=n=>{const g=YTAB.guide[n];const d=g&&D.find(z=>z.n===g);return d?`<button type="button" class="link" data-id="${d.id}">Ver ficha de ${esc(d.n)}</button>`:''};
+  let html;
+  if(a===b||a==='?'||b==='?'){const st=YST[a==='?'?b:a];html=`<p class="yst ${st[2]}">${st[0]}</p><p>${esc(nm[i])} + ${esc(nm[j])}</p><p class="sub" style="margin:0">${st[1]}</p>`}
+  else html=`<p class="yst cv">Conferir: a planilha diverge</p><p>${esc(nm[i])} + ${esc(nm[j])}</p><ul><li>Na linha de ${esc(nm[i])}: <b>${YST[a][0]}</b></li><li>Na linha de ${esc(nm[j])}: <b>${YST[b][0]}</b></li></ul><p class="sub" style="margin:0">Por segurança, trate como incompatível até confirmar no Micromedex ou com a farmácia.</p>`;
+  const links=[link(nm[i]),link(nm[j])].filter(Boolean).join(' · ');
+  box.innerHTML=html+(links?`<p style="margin:10px 0 0">${links}</p>`:'');box.hidden=false;
+  if(!fromCell)setTimeout(()=>{const td=document.querySelector(`.ytab td[data-i="${i}"][data-j="${j}"]`);if(td)td.scrollIntoView({block:'nearest',inline:'center'})},50);
+  else box.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function openTabela(A,B){
+  if(typeof YTAB==='undefined')return;
+  if(view!=='tabela')yFrom=view;buildTabela();show('tabela');window.scrollTo(0,0);
+  const nm=YTAB.names,i=nm.indexOf(A),j=nm.indexOf(B);
+  $('#ya').value=i>=0?i:'';$('#yb').value=j>=0?j:'';
+  if(i>=0&&j>=0)showPair(i,j,false);else{$('#yres').hidden=true;if(i>=0)document.querySelectorAll(`.ytab td[data-i="${i}"],.ytab th.rh[data-i="${i}"]`).forEach(x=>x.classList.add('hl'))}
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ya]');if(b){openTabela(b.dataset.ya,b.dataset.yb)}
+  if(e.target.closest('#open-ytab'))openTabela('','');
+  if(e.target.closest('#ytab-back')){show(yFrom);window.scrollTo(0,0)}});
 
 /* ---------- ficha ---------- */
 let cur=null;

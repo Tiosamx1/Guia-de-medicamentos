@@ -98,6 +98,25 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 .sec a{color:var(--accent);font-weight:600;text-underline-offset:3px}
 .about p{margin:0 0 10px;font-size:15px}
 .formas{display:flex;flex-direction:column;gap:10px}
+button.cchip{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
+.ylink{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;text-align:left;margin-top:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.ylink b{display:block;font-size:15.5px}.ylink small{display:block;color:var(--muted);font-size:13.5px}
+.ylegend{margin-bottom:10px}
+.yres{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.yres p{margin:0 0 6px}.yres ul{margin:0 0 8px;padding-left:20px}
+.yst{font-family:var(--f-display);font-weight:800;font-size:20px}
+.yst.cc{color:var(--ok)}.yst.ci{color:var(--bad)}.yst.cv{color:var(--alert)}.yst.cn{color:var(--muted)}
+.ytab-wrap{overflow:auto;max-height:70vh;border:1px solid var(--line);border-radius:12px;background:var(--surface);-webkit-overflow-scrolling:touch}
+.ytab{border-collapse:separate;border-spacing:0;font-size:11px}
+.ytab th,.ytab td{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ytab thead th{position:sticky;top:0;z-index:2;background:var(--surface);height:150px;vertical-align:bottom;padding:6px 0;font-weight:600}
+.ytab thead th span{writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;display:inline-block}
+.ytab .corner{left:0;z-index:3;text-align:left;padding:6px 8px;vertical-align:bottom;font-size:12px;color:var(--muted)}
+.ytab tbody th{position:sticky;left:0;z-index:1;background:var(--surface);text-align:left;white-space:nowrap;padding:0 8px;font-weight:600;max-width:150px;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+.ytab td{min-width:26px;height:24px;text-align:center;font-weight:700;cursor:pointer;font-family:var(--f-mono);font-size:10px}
+.ytab td.yC{background:var(--ok-soft);color:var(--ok)}.ytab td.yI{background:var(--bad-soft);color:var(--bad)}.ytab td.yV{background:var(--alert-soft);color:var(--alert)}.ytab td.yN,.ytab td.yq{background:var(--surface-2);color:var(--muted)}.ytab td.yd{background:var(--line);cursor:default}
+.ytab .hl{box-shadow:inset 0 0 0 2px var(--accent)}
+.ytab th.hl{color:var(--accent)}
 .legal{line-height:1.6}
 .legal h1{font-size:28px;font-weight:800;margin-bottom:4px}
 .legal h2{font-size:19px;margin:18px 0 6px}
@@ -374,7 +393,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 <label class="search" for="q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar medicamento, classe, uso ou via" autocomplete="off"></label>
 <div class="chips" id="groups"></div><div class="letters" id="letters"></div>
 </div></div>
-<div class="wrap"><p class="count" id="count"></p><div id="list"></div>
+<div class="wrap"><button type="button" class="ylink" id="open-ytab"><span><b>Compatibilidade em Y</b><small>Planilha completa: consulte se dois medicamentos podem correr juntos</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button><p class="count" id="count"></p><div id="list"></div>
 <p class="note">Material de estudo com doses usuais para adultos, escrito com base em referências usuais da prática clínica. Não substitui bula, protocolo institucional ou prescrição. Cada ficha traz a seção "Onde conferir".</p>
 <p class="credit-foot">EnfBase · Guia de Medicamentos · criado por <b>Thiago Moreira Chaves</b>, Estudante de Enfermagem, com o apoio do Claude (Anthropic)</p></div>
 </section>
@@ -382,6 +401,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 <div class="det-bar wrap" id="detbar"><button class="icon-btn" id="back" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg></button><div class="t" id="det-t"></div><button class="icon-btn" id="fav-btn" aria-label="Favoritar"></button></div>
 <div class="wrap" id="det"></div>
 </section>
+<section id="v-tabela" class="view" hidden><div class="det-bar wrap"><button class="icon-btn" id="ytab-back" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg></button></div><div class="wrap" id="ytab"></div></section>
 <section id="v-fav" class="view" hidden><div class="wrap"><header class="top"><h1 class="h1p">Favoritos</h1><p class="subp">Os medicamentos que você marcou para revisar</p></header><div id="fav-list"></div></div></section>
 <section id="v-quiz" class="view" hidden><div class="wrap" id="quiz"></div></section>
 <section id="v-calc" class="view" hidden><div class="wrap">
@@ -433,6 +453,7 @@ h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:
 <script src="/data6.js"></script>
 <script src="/data7.js"></script>
 <script src="/data8.js"></script>
+<script src="/data9.js"></script>
 <script src="/app.js"></script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}</script>
 </body>
