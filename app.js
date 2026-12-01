@@ -215,6 +215,11 @@ const REF={
   hsa:'Diretrizes da AHA/ASA para hemorragia subaracnoide aneurismática',
   flu:'Protocolo de Tratamento de Influenza (Ministério da Saúde)',
   contra:'Protocolos de planejamento reprodutivo e anticoncepção de emergência (Ministério da Saúde)',
+  hiv:'PCDT para Manejo da Infecção pelo HIV e para Prevenção da Transmissão Vertical (Ministério da Saúde)',
+  tb:'Manual de Recomendações para o Controle da Tuberculose no Brasil (Ministério da Saúde)',
+  queim:'Cartilha para Tratamento de Emergência das Queimaduras (Ministério da Saúde)',
+  hm:'Protocolo de hipertermia maligna da Sociedade Brasileira de Anestesiologia',
+  dpoc:'Relatório GOLD (Global Initiative for Chronic Obstructive Lung Disease)',
   atb:'Protocolo da CCIH da instituição, para indicação, dose e ajuste renal de antimicrobianos'
 };
 const REFS={
@@ -230,7 +235,8 @@ const REFS={
   'Diazepam':['epi'],'Fenitoína':['epi'],'Fenobarbital':['epi'],
   'Midazolam':['sedacao','epi'],'Fentanil':['sedacao'],'Propofol':['sedacao','iot'],'Cetamina':['iot'],'Etomidato':['iot'],'Succinilcolina':['iot'],'Rocurônio':['iot'],
   'Flumazenil':['tox'],'Naloxona':['tox'],'Paracetamol':['tox','sbp'],
-  'Manitol 20%':['btf'],'Cisatracúrio':['iot','sedacao'],'Neostigmina':['iot'],'Esmolol':['aha'],'Nimodipino':['hsa'],'Levetiracetam':['epi'],'Valproato':['epi'],'Cloreto de cálcio 10%':['aha'],'Terlipressina':['hda'],'Insulina lispro / asparte':['sbd'],'Insulina glargina':['sbd'],'Oseltamivir':['flu'],'Metilprednisolona':['gina'],'Budesonida':['gina'],'Ipratrópio':['gina'],'Montelucaste':['gina'],'Ácido fólico':['obst'],'Levonorgestrel 1,5 mg':['contra'],'Nifedipino':['has','obst'],'Propranolol':['has','hda'],'Ivermectina':['sbp'],'Loperamida':['sbp'],'Alteplase':['avc'],'Sulfato de protamina':['anticoag'],'Digoxina':['icc'],'Espironolactona':['icc','has'],'Enalapril':['has','icc'],'Atenolol':['has'],'Metildopa':['obst','has'],'Insulina NPH':['sbd'],'Acetilcisteína':['tox'],'Dexmedetomidina':['sedacao'],'Sugamadex':['iot'],'Octreotida':['hda'],'Albumina humana 20%':['hda'],'Cloreto de sódio 20%':['hipona'],'Sulfato ferroso':['sbp'],'Albendazol':['sbp'],'Carbamazepina':['epi'],'Amoxicilina':['sbp'],'Cefalexina':['sbp'],'Azitromicina':['sbp']
+  'Manitol 20%':['btf'],'Cisatracúrio':['iot','sedacao'],'Neostigmina':['iot'],'Esmolol':['aha'],'Nimodipino':['hsa'],'Levetiracetam':['epi'],'Valproato':['epi'],'Cloreto de cálcio 10%':['aha'],'Terlipressina':['hda'],'Insulina lispro / asparte':['sbd'],'Insulina glargina':['sbd'],'Oseltamivir':['flu'],'Metilprednisolona':['gina'],'Budesonida':['gina'],'Ipratrópio':['gina'],'Montelucaste':['gina'],'Ácido fólico':['obst'],'Levonorgestrel 1,5 mg':['contra'],'Nifedipino':['has','obst'],'Propranolol':['has','hda'],'Ivermectina':['sbp'],'Loperamida':['sbp'],'Alteplase':['avc'],'Sulfato de protamina':['anticoag'],'Digoxina':['icc'],'Espironolactona':['icc','has'],'Enalapril':['has','icc'],'Atenolol':['has'],'Metildopa':['obst','has'],'Insulina NPH':['sbd'],'Acetilcisteína':['tox'],'Dexmedetomidina':['sedacao'],'Sugamadex':['iot'],'Octreotida':['hda'],'Albumina humana 20%':['hda'],'Cloreto de sódio 20%':['hipona'],'Sulfato ferroso':['sbp'],'Albendazol':['sbp'],'Carbamazepina':['epi'],'Amoxicilina':['sbp'],'Cefalexina':['sbp'],'Azitromicina':['sbp'],
+  'Zidovudina':['hiv'],'Rifampicina':['tb'],'Benzilpenicilina potássica':['ist'],'Ringer lactato':['sepse','queim'],'Sulfadiazina de prata 1%':['queim'],'Dantroleno':['hm'],'Umeclidínio + vilanterol':['dpoc'],'Rivaroxabana':['anticoag'],'Gliclazida':['sbd'],'Glucagon':['sbd','tox'],'Ocitocina':['obst'],'Misoprostol':['obst'],'Remifentanil':['sedacao'],'Vecurônio':['iot'],'Tiopental':['iot'],'Bupivacaína':['tox'],'Prednisolona':['gina','sbp'],'Permetrina':['sbp'],'Nistatina':['sbp'],'Milrinona':['icc'],'Clonidina':['sedacao','has'],'Fosfato de potássio':['tox']
 };
 function refsFor(d){
   const k=['anvisa',...(REFS[d.n]||[])];
