@@ -344,3 +344,14 @@ Object.assign(ANTI,{
 'Hidroxicloroquina':['Sem antídoto específico','Intoxicação grave: suporte, diazepam e correção do potássio, conforme toxicologia.'],
 'Isoniazida':['Piridoxina (vitamina B6)','Na intoxicação com convulsões, piridoxina IV em dose igual à quantidade ingerida.']
 });
+
+D.push({n:'Ringer simples',a:'Soro Ringer (solução de Ringer, sem lactato)',c:'Solução cristaloide',g:'ele',u:'Reposição de volume e de eletrólitos (sódio, potássio, cálcio e cloreto)',
+ind:['Reposição de volume e hidratação','Perdas de líquido com perda de cloreto (ex.: vômitos)'],
+apr:'Bolsas de 250, 500 e 1.000 mL (por litro, cerca de: sódio 147, potássio 4, cálcio 4,5 e cloreto 156 mEq).',rec:'',
+dil:['Pronto para uso.','Contém cálcio: não infundir junto com ceftriaxona nem com sangue no mesmo equipo.','Diferente do Ringer lactato, não tem lactato (não tem efeito alcalinizante).'],via:'IV',
+pos:['Conforme a prescrição e o balanço hídrico.'],
+ae:['Sobrecarga de volume e edema','Acidose com cloro alto em grandes volumes','Aumento do potássio em pacientes renais'],
+cu:['Controlar balanço hídrico e diurese.','Não confundir com o Ringer lactato na hora de instalar: conferir o rótulo.'],
+q:[['dil','Qual a diferença entre o Ringer simples e o Ringer lactato?','O Ringer simples não tem lactato','O Ringer simples não tem sódio','O Ringer lactato não tem cálcio','São idênticos','O lactato vira bicarbonato no fígado, por isso o RL é mais balanceado.'],
+['dil','Por que o Ringer simples não deve correr junto com a ceftriaxona?','Contém cálcio, que forma precipitado com a ceftriaxona','Porque contém glicose','Porque é ácido demais','Não há problema','A mesma regra vale para o Ringer lactato.']]});
+Object.assign(ANTI,{'Ringer simples':['Sem antídoto específico','Sobrecarga de volume: suspender e dar diurético.']});

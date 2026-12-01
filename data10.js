@@ -59,7 +59,7 @@ cu:['Medicamento controlado.','Monitorar peso, glicemia e prolactina.'],
 q:[['ae','Qual efeito hormonal é típico da risperidona?','Aumento da prolactina','Hipotireoidismo','Diabetes insípido','Hipercortisolismo','Pode causar saída de leite e alteração menstrual.'],
 ['dil','Como é aplicada a risperidona de depósito?','IM a cada 2 semanas','IV diária','SC mensal','VO semanal','Ela libera o medicamento aos poucos.']]},
 
-{n:'Ringer lactato',a:'Solução de Ringer com lactato',c:'Solução cristaloide balanceada',g:'ele',u:'Reposição de volume em sepse, queimados e cirurgias',
+{n:'Ringer lactato',a:'Soro Ringer com lactato (RL)',c:'Solução cristaloide balanceada',g:'ele',u:'Reposição de volume em sepse, queimados e cirurgias',
 ind:['Reposição de volume (sepse, hemorragia, cirurgia)','Queimaduras extensas'],
 apr:'Bolsas de 250, 500 e 1.000 mL (por litro: sódio 130, potássio 4, cálcio 3, cloreto 109 e lactato 28 mEq).',rec:'',
 dil:['Pronto para uso.','Contém cálcio: não infundir junto com ceftriaxona nem com sangue no mesmo equipo.'],via:'IV',
