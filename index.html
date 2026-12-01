@@ -249,7 +249,8 @@ button.cchip{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;font-size:14.5px;z-index:60}
 .gl-list{margin-top:4px}
 .gl-item{border-top:1px solid var(--line);padding:12px 4px}
-.gl-item:first-child{border-top:0}
+.gl-item:first-child,.gl-letter+.gl-item{border-top:0}
+.gl-letter{margin:18px 0 2px 2px}
 .gl-item h3{margin:0 0 3px;font-size:16.5px;font-weight:700;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .gl-item p{margin:0;color:var(--ink);line-height:1.5;font-size:15px}
 .gl-tag{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px}
@@ -415,9 +416,9 @@ button.cchip{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 <section id="v-fav" class="view" hidden><div class="wrap"><header class="top"><h1 class="h1p">Favoritos</h1><p class="subp">Os medicamentos que você marcou para revisar</p></header><div id="fav-list"></div></div></section>
 <section id="v-quiz" class="view" hidden><div class="wrap" id="quiz"></div></section>
 <section id="v-termos" class="view" hidden>
-<header class="top wrap"><h1 class="h1p">Termos técnicos</h1><p class="subp" id="gl-sub">Glossário de termos, siglas, prefixos e sufixos da saúde</p></header>
+<header class="top wrap"><h1 class="h1p">Termos técnicos</h1><p class="subp" id="gl-sub">Termos técnicos de A a Z, siglas e prefixos da saúde, com pesquisa</p></header>
 <div class="sticky"><div class="wrap">
-<label class="search" for="gl-q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gl-q" type="search" placeholder="Pesquisar termo, sigla ou significado" autocomplete="off" enterkeyhint="search"></label>
+<label class="search" for="gl-q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gl-q" type="search" placeholder="Pesquisar termo, sigla, prefixo ou significado" autocomplete="off" enterkeyhint="search"></label>
 <div class="chips" id="gl-types"></div><div class="letters" id="gl-letters"></div>
 </div></div>
 <div class="wrap"><p class="count" id="gl-count"></p><div id="gl-list" class="gl-list"></div><div id="gl-more"></div>
