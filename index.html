@@ -283,6 +283,9 @@ button.cchip{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 .ins-pos figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--surface)}
 .ins-pos .ins-fig{width:100%;height:120px}
 .ins-pos figcaption{font-size:13.5px;line-height:1.4;margin-top:6px}.ins-pos figcaption b{display:block;margin-bottom:2px}
+.pw{position:relative}.pw input{padding-right:48px;width:100%}
+.pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:42px;height:42px;border:0;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;border-radius:10px;cursor:pointer}
+.pw-eye:hover,.pw-eye:focus-visible{color:var(--accent)}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
 .tabbar .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
 .tab{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 1px 8px;font-size:10.5px;font-weight:600;color:var(--muted)}
@@ -403,7 +406,7 @@ button.cchip{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
       <div class="field"><label for="s-name">Seu nome</label><input id="s-name" autocomplete="name" placeholder="ex.: Ana Souza"></div>
       <div class="field"><label for="s-role">O que você faz</label><select id="s-role"></select></div>
       <div class="field" id="s-other-f" hidden><label for="s-other">Conte o que você faz</label><input id="s-other" placeholder="ex.: Residente de pediatria"></div>
-      <div class="field"><label for="s-pass">Senha</label><input id="s-pass" type="password" autocomplete="new-password"><p class="hint">Pelo menos 4 caracteres</p></div>
+      <div class="field"><label for="s-pass">Senha</label><input id="s-pass" type="password" autocomplete="new-password"><p class="hint">Pelo menos 6 caracteres</p></div>
       <div class="field"><label for="s-pass2">Repita a senha</label><input id="s-pass2" type="password" autocomplete="new-password"></div>
       <label class="check"><input id="s-rem" type="checkbox" checked> Salvar login neste aparelho</label>
       <label class="check"><input id="s-terms" type="checkbox"> <span>Li e aceito os <button type="button" class="link" data-doc="termos">Termos de uso</button> e a <button type="button" class="link" data-doc="privacidade">Política de privacidade</button></span></label>
@@ -411,7 +414,7 @@ button.cchip{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
       <button class="btn full" type="submit">Criar conta</button>
     </form>
   </div>
-  <p class="note">Entrando com o Google, sua conta, seus favoritos e seu desempenho ficam salvos na nuvem e voltam em qualquer aparelho. Com nome de usuário, ficam só neste aparelho.</p>
+  <p class="note">Sua conta, seus favoritos e seu desempenho ficam salvos na nuvem, com nome de usuário ou com o Google, e voltam em qualquer aparelho em que você entrar.</p>
   <p class="note" style="margin-top:8px">Material de estudo. Não substitui bula, protocolo institucional ou prescrição.</p>
   <p class="note doc-links"><button type="button" class="link" data-doc="sobre">Sobre o EnfBase</button> · <button type="button" class="link" data-doc="privacidade">Privacidade</button> · <button type="button" class="link" data-doc="termos">Termos de uso</button></p>
 </section>

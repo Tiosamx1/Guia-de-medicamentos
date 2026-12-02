@@ -45,4 +45,4 @@ As contas ficam salvas no navegador de cada aparelho (localStorage), com a senha
 
 ## Aviso, privacidade e termos
 
-No primeiro acesso, a plataforma mostra o aviso de uso educacional, com as opções "Li e concordo — Continuar" e "Sair da plataforma". O aviso fica disponível depois em Perfil → Sobre o EnfBase, junto com a Política de privacidade e os Termos de uso. Os dados ficam só no aparelho do usuário, que pode excluir a conta em Perfil → Excluir minha conta.
+No primeiro acesso, a plataforma mostra o aviso de uso educacional, com as opções "Li e concordo — Continuar" e "Sair da plataforma". O aviso fica disponível depois em Perfil → Sobre o EnfBase, junto com a Política de privacidade e os Termos de uso. As contas (com nome de usuário e senha ou com Google) e os dados de estudo ficam no aparelho e numa cópia privada na nuvem (Vercel Blob, pela função `api/conta.js`). A senha é conferida no servidor e guardada só como hash scrypt com salt; após 5 tentativas erradas o login fica bloqueado por 10 minutos. O usuário pode excluir a conta, no aparelho e na nuvem, em Perfil → Excluir minha conta.

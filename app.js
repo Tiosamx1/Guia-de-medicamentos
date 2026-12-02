@@ -42,6 +42,13 @@ function authTab(t){
   $('#t-login').setAttribute('aria-selected',t==='login');$('#t-signup').setAttribute('aria-selected',t==='signup');
   $('#f-login').hidden=t!=='login';$('#f-signup').hidden=t!=='signup';$('#l-err').textContent='';$('#s-err').textContent='';
 }
+const EYE='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',EYE_OFF='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7c1.9 0 3.6-.6 5-1.5M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/></svg>';
+document.querySelectorAll('input[type=password]').forEach(i=>{
+  const w=document.createElement('div');w.className='pw';i.parentNode.insertBefore(w,i);w.appendChild(i);
+  const b=document.createElement('button');b.type='button';b.className='pw-eye';b.innerHTML=EYE;b.setAttribute('aria-label','Mostrar senha');
+  b.onclick=()=>{const show=i.type==='password';i.type=show?'text':'password';b.innerHTML=show?EYE_OFF:EYE;b.setAttribute('aria-label',show?'Esconder senha':'Mostrar senha')};
+  w.appendChild(b);
+});
 $('#t-login').onclick=()=>authTab('login');$('#t-signup').onclick=()=>authTab('signup');
 const REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function countUp(el,to,suffix=''){
@@ -73,37 +80,73 @@ function startSession(u,remember){
   LS.set(LK,u);
   S=Object.assign(blank(),LS.get(dataKey(u),{}));
   ['#v-welcome','#v-exit','#v-doc','#v-auth','#auth-bg'].forEach(s=>$(s).hidden=true);$('#app').hidden=false;
-  ['#l-pass','#s-pass','#s-pass2'].forEach(i=>$(i).value='');
+  ['#l-pass','#s-pass','#s-pass2'].forEach(i=>{$(i).value='';$(i).type='password'});document.querySelectorAll('.pw-eye').forEach(b=>{b.innerHTML=EYE;b.setAttribute('aria-label','Mostrar senha')});
   QZ.tab='play';QZ.active=false;group='';$('#q').value='';
   renderHello();renderGroups();renderList();renderQuizHome();
   show('guia');window.scrollTo(0,0);
 }
+async function serverPost(acao,body){
+  const r=await fetch('/api/conta?acao='+acao,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  let j={};try{j=await r.json()}catch(e){}return {st:r.status,j};
+}
+async function saveLocalAccount(u,p,profile,extra){
+  const all=accounts(),salt=newSalt();
+  all[u]=Object.assign(all[u]||{created:Date.now()},profile||{},{salt,hash:await hashPw(p,salt)},extra||{});
+  delete all[u].google;LS.set(AK,all);
+}
+function busy(form,on){const b=form.querySelector('button[type=submit]');if(b){b.disabled=on;b.style.opacity=on?.6:1}}
 $('#f-login').addEventListener('submit',async e=>{
-  e.preventDefault();const err=$('#l-err');
-  const u=$('#l-user').value.trim().toLowerCase(),p=$('#l-pass').value;
+  e.preventDefault();const err=$('#l-err'),form=e.target;err.textContent='';
+  const u=$('#l-user').value.trim().toLowerCase(),p=$('#l-pass').value,rem=$('#l-rem').checked;
   const a=accounts()[u];
   if(!u||!p){err.textContent='Preencha o nome de usuário e a senha.';return}
-  if(!a){err.textContent='Não existe conta com esse nome de usuário neste aparelho. Toque em "Criar conta".';return}
-  if(a.google){err.textContent='Esta conta usa o Google. Toque em "Continuar com Google".';return}
-  if(await hashPw(p,a.salt)!==a.hash){err.textContent='Senha incorreta. Confira e tente de novo.';return}
-  startSession(u,$('#l-rem').checked);
+  if(a&&a.google){err.textContent='Esta conta usa o Google. Toque em "Continuar com Google".';return}
+  const localOk=!!(a&&a.hash&&await hashPw(p,a.salt)===a.hash);
+  busy(form,true);
+  let r=null;try{r=await serverPost('entrar',{user:u,pass:p})}catch(x){r=null}
+  busy(form,false);
+  if(!r||r.st>=500){
+    if(localOk){startSession(u,rem);toast('Sem conexão com a nuvem: você entrou com os dados deste aparelho.');return}
+    err.textContent='Sem conexão com a internet. Verifique a conexão e tente de novo.';return;
+  }
+  if(r.st===200){
+    const prof=r.j.data&&r.j.data.profile;
+    await saveLocalAccount(u,p,prof&&prof.role?{name:prof.name,role:prof.role,other:prof.other||''}:(a?{}:{name:u,role:'',other:''}),{cloud:true});
+    setUTok(u,r.j.token,rem);startSession(u,rem);await pullAndMerge();
+    if(!acct().role){renderProfile();show('perfil');window.scrollTo(0,0);toast('Conte o que você faz para completar o perfil.')}
+    return;
+  }
+  if(r.st===404&&localOk){
+    // conta antiga, só deste aparelho: envia para a nuvem
+    const d=Object.assign(blank(),LS.get(dataKey(u),{}));
+    let m=null;try{m=await serverPost('cadastro',{user:u,pass:p,updated:d.updated||Date.now(),profile:{name:a.name,role:a.role,other:a.other||''},S:d})}catch(x){}
+    if(m&&m.st===201){const all=accounts();all[u].cloud=true;LS.set(AK,all);setUTok(u,m.j.token,rem);startSession(u,rem);setSync('ok');toast('Pronto! Sua conta agora está salva na nuvem e funciona em qualquer aparelho.');return}
+    startSession(u,rem);
+    toast(m&&m.st===409?'Outra pessoa já usa esse nome de usuário na nuvem. Seus dados continuam só neste aparelho; veja o Perfil.':'Não foi possível salvar sua conta na nuvem agora. Tentaremos de novo no próximo login.');
+    return;
+  }
+  if(r.st===404){err.textContent='Não existe conta com esse nome de usuário. Confira ou toque em "Criar conta".';return}
+  err.textContent=(r.j&&r.j.erro)||'Não foi possível entrar. Tente de novo.';
 });
 $('#f-signup').addEventListener('submit',async e=>{
-  e.preventDefault();const err=$('#s-err');
-  const u=$('#s-user').value.trim().toLowerCase(),name=$('#s-name').value.trim(),role=$('#s-role').value,other=$('#s-other').value.trim(),p=$('#s-pass').value,p2=$('#s-pass2').value;
+  e.preventDefault();const err=$('#s-err'),form=e.target;err.textContent='';
+  const u=$('#s-user').value.trim().toLowerCase(),name=$('#s-name').value.trim(),role=$('#s-role').value,other=$('#s-other').value.trim(),p=$('#s-pass').value,p2=$('#s-pass2').value,rem=$('#s-rem').checked;
   if(!/^[a-z0-9._]{3,20}$/.test(u)){err.textContent='O nome de usuário precisa ter de 3 a 20 caracteres, só letras, números, ponto ou _.';return}
-  const all=accounts();
-  if(all[u]){err.textContent='Esse nome de usuário já existe neste aparelho. Escolha outro ou entre na conta.';return}
+  if(accounts()[u]){err.textContent='Esse nome de usuário já existe neste aparelho. Toque em "Entrar".';return}
   if(!name){err.textContent='Escreva seu nome.';return}
   if(!role){err.textContent='Escolha o que você faz.';return}
   if(role==='Outro'&&!other){err.textContent='Conte o que você faz.';return}
-  if(p.length<4){err.textContent='A senha precisa ter pelo menos 4 caracteres.';return}
+  if(p.length<6){err.textContent='A senha precisa ter pelo menos 6 caracteres.';return}
   if(p!==p2){err.textContent='As senhas não são iguais.';return}
   if(!$('#s-terms').checked){err.textContent='Para criar a conta, leia e aceite os Termos de uso e a Política de privacidade.';return}
-  const salt=newSalt();
-  all[u]={name,role,other:role==='Outro'?other:'',salt,hash:await hashPw(p,salt),created:Date.now()};
-  LS.set(AK,all);
-  startSession(u,$('#s-rem').checked);
+  const profile={name,role,other:role==='Outro'?other:''};
+  busy(form,true);
+  let r=null;try{r=await serverPost('cadastro',{user:u,pass:p,updated:Date.now(),profile,S:blank()})}catch(x){r=null}
+  busy(form,false);
+  if(!r||r.st>=500){err.textContent='Sem conexão com a internet. Para criar a conta, conecte-se e tente de novo.';return}
+  if(r.st!==201){err.textContent=(r.j&&r.j.erro)||'Não foi possível criar a conta.';return}
+  await saveLocalAccount(u,p,profile,{cloud:true});
+  setUTok(u,r.j.token,rem);startSession(u,rem);setSync('ok');
   toast('Conta criada. Bons estudos, '+name.split(' ')[0]+'!');
 });
 function renderHello(){
@@ -132,7 +175,7 @@ $('#f-prof').addEventListener('submit',e=>{
   const all=accounts();Object.assign(all[USER],{name,role,other:role==='Outro'?other:''});LS.set(AK,all);
   save();renderProfile();renderHello();toast('Perfil salvo');
 });
-$('#logout').onclick=()=>{try{window.google&&google.accounts.id.disableAutoSelect()}catch(e){}LS.del(SK);SS.del(SK);USER=null;S=null;showAuth()};
+$('#logout').onclick=()=>{try{window.google&&google.accounts.id.disableAutoSelect()}catch(e){}if(USER)delUTok(USER);LS.del(SK);SS.del(SK);USER=null;S=null;showAuth()};
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
 
 /* ---------- navegação ---------- */
@@ -586,21 +629,32 @@ function decodeJwt(t){const p=t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'
 /* ---------- nuvem (contas Google) ---------- */
 const TK='enfbase.gtoken',SYNC='enfbase.sync.';
 let GTOKEN=SS.get(TK)||null,pushT=null,tokenWaiter=null;
-function tokenValid(){try{return !!GTOKEN&&decodeJwt(GTOKEN).exp*1000>Date.now()+60000}catch(e){return false}}
+const UTK='enfbase.utoken.';
+function getUTok(u){return u?(LS.get(UTK+u,null)||SS.get(UTK+u)):null}
+function setUTok(u,t,rem){if(rem){LS.set(UTK+u,t);SS.del(UTK+u)}else{LS.del(UTK+u);SS.set(UTK+u,t)}}
+function delUTok(u){LS.del(UTK+u);SS.del(UTK+u)}
 const isGoogle=()=>!!(USER&&acct()&&acct().google);
+const isCloud=()=>isGoogle()||!!getUTok(USER);
+function utokExp(t){try{return JSON.parse(decodeURIComponent(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join(''))).exp}catch(e){return 0}}
+function tokenValid(){
+  if(isGoogle()){try{return !!GTOKEN&&decodeJwt(GTOKEN).exp*1000>Date.now()+60000}catch(e){return false}}
+  const t=getUTok(USER);return !!t&&utokExp(t)>Date.now()+60000;
+}
+const cloudToken=()=>isGoogle()?GTOKEN:getUTok(USER);
 function setSync(st){if(!USER)return;LS.set(SYNC+USER,{st,em:Date.now()});renderSync()}
 function renderSync(){const el=$('#p-sync');if(!el||!USER)return;
-  if(!isGoogle()){el.textContent='Conta com nome de usuário: seus dados ficam só neste aparelho. Para guardar na nuvem e recuperar em qualquer aparelho, entre com o Google.';return}
+  if(!isCloud()){el.textContent='Esta conta ainda está salva só neste aparelho. Saia e entre de novo com internet para guardá-la na nuvem e usar em qualquer aparelho.';return}
+  if(!isGoogle()&&!tokenValid()){el.textContent='Sua sessão na nuvem expirou. Saia e entre de novo com seu usuário e senha para continuar salvando seus dados.';return}
   const x=LS.get(SYNC+USER,null);
-  el.textContent=!x?'Seus dados serão salvos na nuvem na próxima sincronização.':x.st==='ok'?`Seus dados estão salvos na nuvem. Última sincronização: ${new Date(x.em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}.`:'Há alterações ainda não enviadas para a nuvem. Elas serão enviadas na próxima vez que você entrar com o Google.'}
+  el.textContent=!x?'Seus dados serão salvos na nuvem na próxima sincronização.':x.st==='ok'?`Seus dados estão salvos na nuvem e aparecem em qualquer aparelho em que você entrar. Última sincronização: ${new Date(x.em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}.`:'Há alterações ainda não enviadas para a nuvem. Elas serão enviadas na próxima vez que houver internet.'}
 async function api(method,body){
-  const r=await fetch('/api/conta',{method,headers:{'Authorization':'Bearer '+GTOKEN,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  const r=await fetch('/api/conta',{method,headers:{'Authorization':'Bearer '+cloudToken(),'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
   if(!r.ok)throw new Error('http '+r.status);return r.json()}
-function schedulePush(){if(!isGoogle())return;clearTimeout(pushT);pushT=setTimeout(pushNow,1500)}
-async function pushNow(){if(!isGoogle())return;if(!tokenValid()){setSync('pendente');refreshToken();return}
+function schedulePush(){if(!isCloud())return;clearTimeout(pushT);pushT=setTimeout(pushNow,1500)}
+async function pushNow(){if(!isCloud())return;if(!tokenValid()){setSync('pendente');if(isGoogle())refreshToken();return}
   const a=acct();try{await api('PUT',{updated:S.updated||Date.now(),profile:{name:a.name,role:a.role,other:a.other},S:{fav:S.fav,stats:S.stats,hist:S.hist,drug:S.drug}});setSync('ok')}catch(e){setSync('pendente')}}
 async function pullAndMerge(){
-  if(!isGoogle()||!tokenValid())return;
+  if(!isCloud()||!tokenValid())return;
   let res;try{res=await api('GET')}catch(e){setSync('pendente');return}
   const d=res&&res.data,all=accounts(),me=all[USER];
   if(d){
@@ -612,7 +666,7 @@ async function pullAndMerge(){
   renderHello();renderList();if(view==='quiz'&&!QZ.active)renderQuizHome();if(view==='perfil')renderProfile();
 }
 function refreshToken(){try{if(window.google&&google.accounts&&google.accounts.id)google.accounts.id.prompt()}catch(e){}}
-function freshToken(){return new Promise(res=>{if(tokenValid())return res(true);tokenWaiter=res;refreshToken();setTimeout(()=>{if(tokenWaiter){tokenWaiter=null;res(false)}},15000)})}
+function freshToken(){return new Promise(res=>{if(tokenValid())return res(true);if(!isGoogle())return res(false);tokenWaiter=res;refreshToken();setTimeout(()=>{if(tokenWaiter){tokenWaiter=null;res(false)}},15000)})}
 async function onGoogle(r){
   let p;try{p=decodeJwt(r.credential)}catch(e){toast('Não foi possível entrar com o Google. Tente de novo.');return}
   GTOKEN=r.credential;SS.set(TK,GTOKEN);
@@ -641,6 +695,7 @@ function initGoogle(){
   document.head.appendChild(s);
 }
 initGoogle();
+window.addEventListener('online',()=>{if(USER&&isCloud()&&LS.get(SYNC+USER,{}).st==='pendente')pushNow()});
 
 /* ---------- boas-vindas, aviso e documentos ---------- */
 const AVISO_V='2026-11-30',AVK='enfbase.aviso';
@@ -661,7 +716,7 @@ const WELCOME_HTML=`<h1>Bem-vindo ao EnfBase!</h1>
 <p class="tagline">EnfBase — Uma base de conhecimento para quem cuida de pessoas.</p>`;
 const DOCS={
 sobre:['Sobre o EnfBase',()=>WELCOME_HTML+`<p class="upd">Aviso aceito neste aparelho em: ${(()=>{const x=LS.get(AVK,null);return x?new Date(x.em).toLocaleDateString('pt-BR'):'ainda não aceito'})()}.</p>`],
-privacidade:['Política de privacidade',()=>`<h1>Política de privacidade</h1><p class="upd">Atualizada em 30 de novembro de 2026.</p>
+privacidade:['Política de privacidade',()=>`<h1>Política de privacidade</h1><p class="upd">Atualizada em 2 de dezembro de 2026.</p>
 <p>Esta política explica quais dados o EnfBase usa, para quê e como você controla esses dados, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
 <h2>1. Responsável</h2><p>O EnfBase é uma plataforma educacional criada por Thiago Moreira Chaves, Estudante de Enfermagem.</p>
 <h2>2. Dados usados e finalidade</h2><ul>
@@ -669,16 +724,15 @@ privacidade:['Política de privacidade',()=>`<h1>Política de privacidade</h1><p
 <li><b>Entrar com Google:</b> nome, e-mail e foto do perfil enviados pelo Google. Servem para identificar sua conta sem criar senha. O EnfBase não tem acesso à sua senha do Google.</li>
 <li><b>Dados de estudo:</b> favoritos, respostas e desempenho no quiz e histórico de quizzes. Servem para mostrar seu progresso.</li>
 <li><b>Aceite do aviso:</b> data em que você concordou com o aviso de uso educacional. Serve para registrar que o aviso foi apresentado.</li></ul>
-<h2>3. Onde os dados ficam</h2><ul><li><b>Conta com nome de usuário:</b> todos os dados ficam guardados somente no seu aparelho, no armazenamento do navegador.</li><li><b>Conta Google:</b> os dados ficam no seu aparelho e também numa cópia na nuvem, para que você não os perca ao trocar de celular, limpar o navegador ou reinstalar o app. A cópia fica num armazenamento privado da Vercel (Vercel Blob), na região de São Paulo, identificada por um código criptográfico da sua conta Google, e só é acessada depois que o Google confirma o seu login. Ficam na nuvem: seu nome, o que você faz, favoritos, desempenho e histórico do quiz. Seu e-mail e sua foto não são guardados na nuvem.</li></ul><p>O EnfBase não vende nem compartilha seus dados.</p>
+<h2>3. Onde os dados ficam</h2><p>Seus dados ficam no seu aparelho e também numa cópia na nuvem, para que você não os perca ao trocar de celular, limpar o navegador ou reinstalar o app, e possa entrar em qualquer aparelho. A cópia fica num armazenamento privado da Vercel (Vercel Blob), identificada por um código criptográfico da sua conta, e só é acessada depois que o login é confirmado (pela senha, conferida no servidor, ou pelo Google). Ficam na nuvem: nome de usuário, seu nome, o que você faz, favoritos, desempenho e histórico do quiz e, nas contas com senha, o código protegido da senha. Nas contas Google, seu e-mail e sua foto não são guardados na nuvem.</p><p>O EnfBase não vende nem compartilha seus dados.</p>
 <h2>4. Serviços de terceiros</h2><ul>
-<li><b>Vercel</b> (hospedagem do site e armazenamento na nuvem das contas Google): registra dados técnicos de acesso, como endereço IP, para funcionamento e segurança.</li><li><b>Vercel Web Analytics</b> (estatísticas de acesso): conta visitas e páginas vistas de forma anônima, sem cookies e sem identificar quem você é. Serve só para o responsável acompanhar o uso da plataforma; nada disso é exibido no site.</li>
+<li><b>Vercel</b> (hospedagem do site e armazenamento na nuvem das contas): registra dados técnicos de acesso, como endereço IP, para funcionamento e segurança.</li><li><b>Vercel Web Analytics</b> (estatísticas de acesso): conta visitas e páginas vistas de forma anônima, sem cookies e sem identificar quem você é. Serve só para o responsável acompanhar o uso da plataforma; nada disso é exibido no site.</li>
 <li><b>Google</b>: processa o login quando você escolhe "Continuar com Google" e fornece as fontes de texto (Google Fonts), o que envolve o envio do seu endereço IP.</li></ul>
 <p>Cada serviço segue sua própria política de privacidade.</p>
-<h2>5. Proteção das senhas</h2><p>As senhas nunca são guardadas em texto: o EnfBase guarda apenas um código criptográfico (hash SHA-256 com salt). Como esse código fica no seu aparelho, use bloqueio de tela e não repita senhas de outros serviços.</p>
-<h2>6. O que não coletamos</h2><p>O EnfBase <b>não solicita dados de pacientes</b> nem informações clínicas identificáveis. Não insira esse tipo de informação em nenhum campo da plataforma.</p>
+<h2>5. Proteção das senhas</h2><p>As senhas nunca são guardadas em texto. No servidor, guardamos apenas um código criptográfico (hash scrypt com salt), e o login é bloqueado por alguns minutos após várias tentativas erradas. No aparelho fica outro código (SHA-256 com salt), usado só para entrar sem internet. Use uma senha de pelo menos 6 caracteres que você não usa em outros serviços.</p><h2>6. O que não coletamos</h2><p>O EnfBase <b>não solicita dados de pacientes</b> nem informações clínicas identificáveis. Não insira esse tipo de informação em nenhum campo da plataforma.</p>
 <h2>7. Seus direitos</h2><p>Você pode acessar, corrigir e excluir seus dados a qualquer momento:</p><ul>
 <li><b>Corrigir:</b> Perfil → Seus dados.</li>
-<li><b>Excluir:</b> Perfil → Excluir minha conta. Isso apaga na hora a conta, os favoritos e o desempenho deste aparelho e, nas contas Google, também a cópia na nuvem.</li>
+<li><b>Excluir:</b> Perfil → Excluir minha conta. Isso apaga na hora a conta, os favoritos e o desempenho deste aparelho e da nuvem.</li>
 <li>Você também pode apagar os dados do site nas configurações do navegador.</li></ul>
 <h2>8. Alterações</h2><p>Esta política pode ser atualizada. A data no topo indica a versão em vigor.</p>
 <h2>9. Contato</h2><p>Dúvidas sobre privacidade podem ser enviadas ao responsável pela plataforma, Thiago Moreira Chaves.</p>`],
@@ -706,19 +760,19 @@ $('#w-exit').onclick=()=>showScreen('#v-exit');
 $('#x-back').onclick=()=>showWelcome();
 // excluir conta
 async function deleteAccount(){
-  if(isGoogle()){const ok=await freshToken();if(!ok){toast('Não foi possível confirmar sua conta Google. Saia, entre de novo com o Google e tente excluir.');resetDel();return}
+  if(isCloud()){const ok=await freshToken();if(!ok){toast(isGoogle()?'Não foi possível confirmar sua conta Google. Saia, entre de novo com o Google e tente excluir.':'Sua sessão expirou. Saia, entre de novo e tente excluir.');resetDel();return}
     try{await api('DELETE')}catch(e){toast('Não foi possível apagar os dados da nuvem agora. Tente de novo.');resetDel();return}LS.del(SYNC+USER)}
-  const all=accounts();delete all[USER];LS.set(AK,all);LS.del(dataKey(USER));if(LS.get(LK,'')===USER)LS.del(LK);LS.del(SK);SS.del(SK);
-  try{window.google&&google.accounts.id.disableAutoSelect()}catch(e){}USER=null;S=null;resetDel();showAuth();toast('Conta excluída deste aparelho.')}
+  delUTok(USER);const all=accounts();delete all[USER];LS.set(AK,all);LS.del(dataKey(USER));if(LS.get(LK,'')===USER)LS.del(LK);LS.del(SK);SS.del(SK);
+  try{window.google&&google.accounts.id.disableAutoSelect()}catch(e){}USER=null;S=null;resetDel();showAuth();toast('Conta excluída.')}
 function resetDel(){$('#del-box').innerHTML='<button class="btn danger full" id="del-ask">Excluir minha conta</button>';$('#del-ask').onclick=askDel}
-function askDel(){$('#del-box').innerHTML='<p style="margin:0 0 10px;font-weight:600">Tem certeza? Sua conta, seus favoritos e seu desempenho serão apagados deste aparelho.</p><div class="actions" style="margin-top:0"><button class="btn danger wide" id="del-yes">Excluir</button><button class="btn ghost wide" id="del-no">Cancelar</button></div>';
+function askDel(){$('#del-box').innerHTML='<p style="margin:0 0 10px;font-weight:600">Tem certeza? Sua conta, seus favoritos e seu desempenho serão apagados deste aparelho e da nuvem.</p><div class="actions" style="margin-top:0"><button class="btn danger wide" id="del-yes">Excluir</button><button class="btn ghost wide" id="del-no">Cancelar</button></div>';
   $('#del-yes').onclick=deleteAccount;$('#del-no').onclick=resetDel}
 resetDel();
 
 /* ---------- início ---------- */
 function proceed(){
   const u=LS.get(SK,null)||SS.get(SK);
-  if(u&&accounts()[u])startSession(u,LS.get(SK,null)===u);else showAuth();
+  if(u&&accounts()[u]){startSession(u,LS.get(SK,null)===u);if(!isGoogle()&&isCloud())pullAndMerge()}else showAuth();
 }
 (function boot(){
   $('#welcome-body').innerHTML=WELCOME_HTML;
