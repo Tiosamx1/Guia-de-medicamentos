@@ -143,7 +143,7 @@ let view='guia',from='guia';const scrollMem={};
 function show(v){
   scrollMem[view]=window.scrollY;
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
-  const tabV=v==='detalhe'?from:v;
+  let tabV=v==='detalhe'?from:v;if(tabV==='fav'||tabV==='tabela')tabV='guia';
   document.querySelectorAll('.tab').forEach(t=>t.dataset.v===tabV?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current'));
   view=v;
   const sec=document.getElementById('v-'+v);sec.classList.remove('enter');void sec.offsetWidth;sec.classList.add('enter');
@@ -157,6 +157,7 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
   if(v==='quiz'&&!QZ.active)renderQuizHome();
   if(v==='perfil')renderProfile();
   if(v==='termos'&&!$('#gl-list').innerHTML)renderGloss(true);
+  if(v==='instr'&&!$('#in-list').innerHTML)renderInstr();
   show(v);window.scrollTo(0,0);
 }));
 
@@ -202,6 +203,34 @@ $('#gl-types').addEventListener('click',e=>{const b=e.target.closest('.chip');if
 $('#gl-letters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;GLS.letter=GLS.letter===b.dataset.l?'':b.dataset.l;renderGloss(true);
   if(window.scrollY>0)window.scrollTo({top:0,behavior:'smooth'})});
 $('#gl-more').addEventListener('click',e=>{if(e.target.closest('#gl-more-b')){GLS.shown+=200;renderGloss()}});
+
+
+/* ---------- instrumentos ---------- */
+const INS={cat:''};
+function insCell(c){return Array.isArray(c)?`<span class="ins-sw" style="background:${c[0]}" aria-hidden="true"></span>`:esc(c)}
+function insTable(t){return `<div class="ins-tw"><table class="ins-t"><thead><tr>${t.h.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.r.map(r=>`<tr>${r.map(c=>`<td>${insCell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function insBody(it){
+  let h='';
+  if(it.tab)h+=`<h4>${it.id==='jelco'||it.id==='agulha'||it.id==='escalpe'?'Cores, tamanhos e indicações':'Tamanhos e indicações'}</h4>`+insTable(it.tab);
+  if(it.nota)h+=`<p class="ins-note">${esc(it.nota)}</p>`;
+  if(it.tab2)h+=`<h4>Locais e volumes</h4>`+insTable(it.tab2);
+  if(it.pos)h+=`<h4>Posições da alavanca</h4><div class="ins-pos">${TORN_POS.map(([o,t,d])=>`<figure><div class="ins-fig">${ISVG.torneira(o)}</div><figcaption><b>${esc(t)}</b>${esc(d)}</figcaption></figure>`).join('')}</div>`;
+  if(it.ls)h+=`<h4>Como usar</h4><ul>${it.ls.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  if(it.cu)h+=`<h4>Cuidados</h4><ul>${it.cu.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  return h;
+}
+function renderInstr(){
+  if(typeof INSTR==='undefined')return;
+  $('#in-cats').innerHTML=`<button class="chip" data-c="" aria-pressed="${!INS.cat}">Todos</button>`+Object.keys(INSTR_CAT).map(k=>`<button class="chip" data-c="${k}" aria-pressed="${INS.cat===k}">${INSTR_CAT[k]}</button>`).join('');
+  const q=norm($('#in-q').value.trim());
+  const txt=it=>norm([it.n,it.u,(it.ls||[]).join(' '),(it.cu||[]).join(' '),it.tab?it.tab.r.flat().filter(x=>!Array.isArray(x)).join(' '):'',it.tab2?it.tab2.r.flat().join(' '):''].join(' '));
+  const items=INSTR.filter(it=>(!INS.cat||it.cat===INS.cat)&&(!q||txt(it).includes(q)));
+  $('#in-count').textContent=`${items.length} ${items.length===1?'item':'itens'}`;
+  $('#in-list').innerHTML=items.length?items.map(it=>`<article class="ins-card" id="ins-${it.id}"><div class="ins-top"><div class="ins-fig">${it.img()}</div><div><h3>${esc(it.n)}</h3><p>${esc(it.u)}</p></div></div><details${q&&items.length<=3?' open':''}><summary>Ver tamanhos, como usar e cuidados</summary><div class="ins-body">${insBody(it)}</div></details></article>`).join('')
+    :`<div class="gl-empty">Nenhum instrumento encontrado.</div>`;
+}
+$('#in-q').addEventListener('input',renderInstr);
+$('#in-cats').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;INS.cat=b.dataset.c;renderInstr()});
 
 /* ---------- guia ---------- */
 let group='';
@@ -358,6 +387,8 @@ function openTabela(A,B){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ya]');if(b){openTabela(b.dataset.ya,b.dataset.yb)}
   if(e.target.closest('#open-ytab'))openTabela('','');
+  if(e.target.closest('#open-fav')){renderFav();show('fav');window.scrollTo(0,0)}
+  if(e.target.closest('#fav-back')){renderList();show('guia');window.scrollTo(0,0)}
   if(e.target.closest('#ytab-back')){show(yFrom);window.scrollTo(0,0)}});
 
 /* ---------- ficha ---------- */

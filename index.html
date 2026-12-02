@@ -258,6 +258,29 @@ button.cchip{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 .gl-more{display:block;margin:10px auto 0}
 .letters button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
 .gl-empty{padding:28px 4px;color:var(--muted);text-align:center}
+.ins-card{border:1px solid var(--line);background:var(--surface);border-radius:16px;margin:12px 0;overflow:hidden}
+.ins-top{display:flex;flex-direction:column;gap:12px;padding:14px}
+.ins-fig{flex:none;width:100%;height:120px;border-radius:12px;background:#f3f6f9;display:flex;align-items:center;justify-content:center;padding:6px}
+.ins-fig svg{width:100%;height:100%;max-width:320px}
+.ins-top h3{margin:0 0 4px;font-size:16.5px;line-height:1.25}
+.ins-top p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.ins-card details{border-top:1px solid var(--line)}
+.ins-card summary{cursor:pointer;padding:11px 14px;font-weight:700;color:var(--accent);list-style:none}
+.ins-card summary::-webkit-details-marker{display:none}
+.ins-card summary::after{content:" ▾"}.ins-card details[open] summary::after{content:" ▴"}
+.ins-body{padding:0 14px 14px}
+.ins-body h4{margin:14px 0 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.ins-body ul{margin:0;padding-left:20px}.ins-body li{margin:4px 0;line-height:1.5}
+.ins-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px}
+.ins-t{border-collapse:collapse;width:100%;font-size:14px;min-width:420px}
+.ins-t th,.ins-t td{padding:8px 10px;text-align:left;vertical-align:top;border-top:1px solid var(--line)}
+.ins-t th{background:var(--accent-soft);border-top:0;font-size:13px}
+.ins-sw{display:inline-block;width:18px;height:18px;border-radius:5px;border:1px solid rgba(0,0,0,.25);vertical-align:-4px}
+.ins-note{font-size:13.5px;color:var(--muted);margin:8px 0 0;line-height:1.45}
+.ins-pos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.ins-pos figure{margin:0;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--surface)}
+.ins-pos .ins-fig{width:100%;height:120px}
+.ins-pos figcaption{font-size:13.5px;line-height:1.4;margin-top:6px}.ins-pos figcaption b{display:block;margin-bottom:2px}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:max(4px,env(safe-area-inset-left,0px));padding-right:max(4px,env(safe-area-inset-right,0px))}
 .tabbar .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr)}
 .tab{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 1px 8px;font-size:10.5px;font-weight:600;color:var(--muted)}
@@ -404,7 +427,7 @@ button.cchip{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 <label class="search" for="q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar medicamento, classe, uso ou via" autocomplete="off"></label>
 <div class="chips" id="groups"></div><div class="letters" id="letters"></div>
 </div></div>
-<div class="wrap"><button type="button" class="ylink" id="open-ytab"><span><b>Compatibilidade em Y</b><small>Planilha completa: consulte se dois medicamentos podem correr juntos</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button><p class="count" id="count"></p><div id="list"></div>
+<div class="wrap"><button type="button" class="ylink" id="open-fav"><span><b>★ Meus favoritos</b><small id="fav-count">Os medicamentos que você marcou para revisar</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button><button type="button" class="ylink" id="open-ytab"><span><b>Compatibilidade em Y</b><small>Planilha completa: consulte se dois medicamentos podem correr juntos</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 6 6 6-6 6"/></svg></button><p class="count" id="count"></p><div id="list"></div>
 <p class="note">Material de estudo com doses usuais para adultos, escrito com base em referências usuais da prática clínica. Não substitui bula, protocolo institucional ou prescrição. Cada ficha traz a seção "Onde conferir".</p>
 <p class="credit-foot">EnfBase · Guia de Medicamentos · criado por <b>Thiago Moreira Chaves</b>, Estudante de Enfermagem, com o apoio do Claude (Anthropic)</p></div>
 </section>
@@ -413,7 +436,7 @@ button.cchip{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 <div class="wrap" id="det"></div>
 </section>
 <section id="v-tabela" class="view" hidden><div class="det-bar wrap"><button class="icon-btn" id="ytab-back" aria-label="Voltar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg></button></div><div class="wrap" id="ytab"></div></section>
-<section id="v-fav" class="view" hidden><div class="wrap"><header class="top"><h1 class="h1p">Favoritos</h1><p class="subp">Os medicamentos que você marcou para revisar</p></header><div id="fav-list"></div></div></section>
+<section id="v-fav" class="view" hidden><div class="det-bar wrap"><button class="icon-btn" id="fav-back" aria-label="Voltar ao guia"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg></button></div><div class="wrap"><header class="top"><h1 class="h1p">Favoritos</h1><p class="subp">Os medicamentos que você marcou para revisar</p></header><div id="fav-list"></div></div></section>
 <section id="v-quiz" class="view" hidden><div class="wrap" id="quiz"></div></section>
 <section id="v-termos" class="view" hidden>
 <header class="top wrap"><h1 class="h1p">Termos técnicos</h1><p class="subp" id="gl-sub">Termos técnicos de A a Z, siglas e prefixos da saúde, com pesquisa</p></header>
@@ -423,6 +446,15 @@ button.cchip{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 </div></div>
 <div class="wrap"><p class="count" id="gl-count"></p><div id="gl-list" class="gl-list"></div><div id="gl-more"></div>
 <p class="note">Glossário de estudo escrito para o EnfBase. Para a prática, confirme definições e siglas na padronização da sua instituição: uma mesma sigla pode ter significados diferentes conforme o serviço.</p></div>
+</section>
+<section id="v-instr" class="view" hidden>
+<header class="top wrap"><h1 class="h1p">Instrumentos</h1><p class="subp">Materiais de enfermagem: para que servem, tamanhos e como usar</p></header>
+<div class="sticky"><div class="wrap">
+<label class="search" for="in-q"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="in-q" type="search" placeholder="Buscar instrumento (ex.: jelco, 25x7, torneirinha)" autocomplete="off"></label>
+<div class="chips" id="in-cats"></div>
+</div></div>
+<div class="wrap"><p class="count" id="in-count"></p><div id="in-list"></div>
+<p class="note">Desenhos ilustrativos, fora de escala. Cores e tamanhos podem variar entre fabricantes: confira sempre a embalagem e o protocolo da sua instituição.</p></div>
 </section>
 <section id="v-calc" class="view" hidden><div class="wrap">
 <header class="top"><h1 class="h1p">Cálculos</h1><p class="subp">Gotejamento, dose e bomba de infusão</p></header>
@@ -456,7 +488,7 @@ button.cchip{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 </main>
 <nav class="tabbar" aria-label="Seções"><div class="in"><span class="tab-ind" id="tab-ind" aria-hidden="true"></span>
 <button class="tab" data-v="guia" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2H6"/><path d="M9 8h6M9 12h4"/></svg>Guia</button>
-<button class="tab" data-v="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>Favoritos</button>
+<button class="tab" data-v="instr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 2 4 4M17 7l3-3M19 9 8.7 19.3a2.4 2.4 0 0 1-3.4 0l-.6-.6a2.4 2.4 0 0 1 0-3.4L15 5M9 11l4 4M5 19l-3 3M14 4l6 6"/></svg>Instrum.</button>
 <button class="tab" data-v="quiz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><circle cx="12" cy="17.5" r=".6" fill="currentColor"/></svg>Quiz</button>
 <button class="tab" data-v="termos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V5a2 2 0 0 1 2-2h12v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h12"/><path d="M9 7h5M9 10.5h3"/><circle cx="15.5" cy="13" r="2.6"/><path d="m17.4 14.9 2.1 2.1"/></svg>Termos</button>
 <button class="tab" data-v="calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>Cálculos</button>
@@ -483,6 +515,7 @@ button.cchip{font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 <script src="/glos4.js"></script>
 <script src="/glos5.js"></script>
 <script src="/glos6.js"></script>
+<script src="/instr.js"></script>
 <script src="/app.js"></script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}</script>
 </body>
