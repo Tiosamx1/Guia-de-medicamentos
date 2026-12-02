@@ -209,6 +209,11 @@ $('#gl-more').addEventListener('click',e=>{if(e.target.closest('#gl-more-b')){GL
 const INS={cat:''};
 function insCell(c){return Array.isArray(c)?`<span class="ins-sw" style="background:${c[0]}" aria-hidden="true"></span>`:esc(c)}
 function insTable(t){return `<div class="ins-tw"><table class="ins-t"><thead><tr>${t.h.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${t.r.map(r=>`<tr>${r.map(c=>`<td>${insCell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+function insFig(it){
+  const ph=typeof IPHOTO!=='undefined'&&IPHOTO[it.id];
+  if(!ph)return `<div class="ins-fig">${it.img()}</div>`;
+  return `<figure class="ins-photo"><div class="ins-fig ins-real"><img src="/img/instr/${it.id}.jpg" alt="Foto: ${esc(it.n)}" loading="lazy" onerror="this.remove()">${it.img()}</div><figcaption>Foto: ${esc(ph.a)} · ${esc(ph.l)} · <a href="${esc(ph.u)}" target="_blank" rel="noopener">Wikimedia Commons</a></figcaption></figure>`;
+}
 function insBody(it){
   let h='';
   if(it.tab)h+=`<h4>${it.id==='jelco'||it.id==='agulha'||it.id==='escalpe'?'Cores, tamanhos e indicações':'Tamanhos e indicações'}</h4>`+insTable(it.tab);
@@ -226,7 +231,7 @@ function renderInstr(){
   const txt=it=>norm([it.n,it.u,(it.ls||[]).join(' '),(it.cu||[]).join(' '),it.tab?it.tab.r.flat().filter(x=>!Array.isArray(x)).join(' '):'',it.tab2?it.tab2.r.flat().join(' '):''].join(' '));
   const items=INSTR.filter(it=>(!INS.cat||it.cat===INS.cat)&&(!q||txt(it).includes(q)));
   $('#in-count').textContent=`${items.length} ${items.length===1?'item':'itens'}`;
-  $('#in-list').innerHTML=items.length?items.map(it=>`<article class="ins-card" id="ins-${it.id}"><div class="ins-top"><div class="ins-fig">${it.img()}</div><div><h3>${esc(it.n)}</h3><p>${esc(it.u)}</p></div></div><details${q&&items.length<=3?' open':''}><summary>Ver tamanhos, como usar e cuidados</summary><div class="ins-body">${insBody(it)}</div></details></article>`).join('')
+  $('#in-list').innerHTML=items.length?items.map(it=>`<article class="ins-card" id="ins-${it.id}"><div class="ins-top">${insFig(it)}<div><h3>${esc(it.n)}</h3><p>${esc(it.u)}</p></div></div><details${q&&items.length<=3?' open':''}><summary>Ver tamanhos, como usar e cuidados</summary><div class="ins-body">${insBody(it)}</div></details></article>`).join('')
     :`<div class="gl-empty">Nenhum instrumento encontrado.</div>`;
 }
 $('#in-q').addEventListener('input',renderInstr);

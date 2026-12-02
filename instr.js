@@ -270,3 +270,152 @@ const INSTR=[
  tab:{h:['Afastador','Uso'],r:[['Farabeuf','Afastador manual em L, usado aos pares em planos superficiais'],['Balfour','Afastador autostático para cavidade abdominal'],['Gosset','Autostático para incisões abdominais'],['Válvula de Doyen','Afastar a bexiga e órgãos pélvicos (ex.: cesárea)']]}}
 ];
 const INSTR_CAT={pun:'Punção e infusão',agu:'Agulhas e seringas',con:'Conectores',aer:'Vias aéreas e oxigênio',son:'Sondas',sv:'Sinais vitais e outros',cir:'Instrumental cirúrgico'};
+
+/* Fotos reais do Wikimedia Commons, com licença livre. Crédito exibido em cada foto. */
+const IPHOTO={
+"jelco": {
+"a": "آرمین",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Intravenous_cannula_03.JPG"
+},
+"agulha": {
+"a": "Fifo",
+"l": "CC BY-SA 2.5",
+"u": "https://commons.wikimedia.org/wiki/File:Hypodermic_needle_with_needle_cap_2.jpeg"
+},
+"im": {
+"a": "BruceBlaus",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Injection_Sites_Intramuscular_Rear-End_%26_Deltoid.png"
+},
+"sc": {
+"a": "National Institutes of Health (NIH)",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Subcutaneous_injection_es.png"
+},
+"seringa": {
+"a": "多多123",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Baxa_syringe.jpg"
+},
+"insulina": {
+"a": "http://rebcenter-moscow.ru/",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Insulin_syringe_foto.jpg"
+},
+"escalpe": {
+"a": "Alin0Steglinski (en.wikipedia)",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Butterfly_needle.png"
+},
+"equipo": {
+"a": "AfroBrazilian",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Infusion_Set_01.jpg"
+},
+"garrote": {
+"a": "Gobonobo",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Phlebotomy_training_arm.jpg"
+},
+"central": {
+"a": "Mikael Häggström",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Central_venous_catheter_set.jpg"
+},
+"guedel": {
+"a": "ICUnurses",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Oral_Airway_(4)_Adult_Large.JPG"
+},
+"venturi": {
+"a": "Open Critical Care e Organização Mundial da Saúde",
+"l": "CC BY 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Adult_with_air_entrainment_(Venturi)_mask.png"
+},
+"ambu": {
+"a": "Mike6271",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Ambu_Bag_valve_mask.jpg"
+},
+"tot": {
+"a": "ICUnurses",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Endotracheal_Tube_(2).JPG"
+},
+"laringo": {
+"a": "ignis",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Laryngoscope.jpg"
+},
+"sonda": {
+"a": "AlexNB (en.wikipedia)",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Kendall_stomach_tube_Fr18.jpg"
+},
+"svd": {
+"a": "Wayne Noda",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Foley_catheter.png"
+},
+"aspiracao": {
+"a": "Thomasrive",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Yankauer_Suction_Tip.jpg"
+},
+"esteto": {
+"a": "Jacek Halicki",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:2023_Stetoskop.jpg"
+},
+"esfigmo": {
+"a": "rawpixel.com",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Blood_pressure_monitoring.jpg"
+},
+"oximetro": {
+"a": "Silar",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:020220209_134149_pulse_oximeter.jpg"
+},
+"termometro": {
+"a": "Srini297",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Digital_Thermometer.jpg"
+},
+"glico": {
+"a": "Roy Zuo",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:(20250417)_Blood_glucose_meter_09.jpg"
+},
+"coletor": {
+"a": "William Rafti, William Rafti Institute",
+"l": "CC BY 2.5",
+"u": "https://commons.wikimedia.org/wiki/File:Sharps_Container.jpg"
+},
+"kelly": {
+"a": "Saltanat ebli",
+"l": "Public domain",
+"u": "https://commons.wikimedia.org/wiki/File:Hemostat_Clamp.JPG"
+},
+"pinca": {
+"a": "SnowBink",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Adson_00.jpg"
+},
+"tesoura": {
+"a": "Saltanat ebli",
+"l": "CC0",
+"u": "https://commons.wikimedia.org/wiki/File:Metzenbaum_scissors.jpg"
+},
+"porta": {
+"a": "Rschiedon (nl.wikipedia)",
+"l": "CC BY-SA 3.0",
+"u": "https://commons.wikimedia.org/wiki/File:Naaldvoerder_Mathieu.jpg"
+},
+"bisturi": {
+"a": "Dan Bollinger",
+"l": "CC BY-SA 4.0",
+"u": "https://commons.wikimedia.org/wiki/File:Scalpel_on_black_background.jpg"
+}
+};
