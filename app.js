@@ -175,7 +175,7 @@ $('#f-prof').addEventListener('submit',e=>{
   const all=accounts();Object.assign(all[USER],{name,role,other:role==='Outro'?other:''});LS.set(AK,all);
   save();renderProfile();renderHello();toast('Perfil salvo');
 });
-$('#logout').onclick=()=>{try{window.google&&google.accounts.id.disableAutoSelect()}catch(e){}if(USER)delUTok(USER);LS.del(SK);SS.del(SK);USER=null;S=null;showAuth()};
+$('#logout').onclick=async()=>{if(USER&&isCloud()&&(pushT||LS.get(SYNC+USER,{}).st==='pendente')&&tokenValid()){toast('Salvando seus dados…');await pushNow()}try{window.google&&google.accounts.id.disableAutoSelect()}catch(e){}if(USER)delUTok(USER);LS.del(SK);SS.del(SK);USER=null;S=null;showAuth()};
 let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600)}
 
 /* ---------- navegação ---------- */
@@ -636,23 +636,26 @@ function delUTok(u){LS.del(UTK+u);SS.del(UTK+u)}
 const isGoogle=()=>!!(USER&&acct()&&acct().google);
 const isCloud=()=>isGoogle()||!!getUTok(USER);
 function utokExp(t){try{return JSON.parse(decodeURIComponent(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join(''))).exp}catch(e){return 0}}
-function tokenValid(){
-  if(isGoogle()){try{return !!GTOKEN&&decodeJwt(GTOKEN).exp*1000>Date.now()+60000}catch(e){return false}}
-  const t=getUTok(USER);return !!t&&utokExp(t)>Date.now()+60000;
+const gValid=()=>{try{return !!GTOKEN&&decodeJwt(GTOKEN).exp*1000>Date.now()+60000}catch(e){return false}};
+const sessValid=()=>{const t=getUTok(USER);return !!t&&utokExp(t)>Date.now()+60000};
+function tokenValid(){return sessValid()||(isGoogle()&&gValid())}
+const cloudToken=()=>sessValid()?getUTok(USER):GTOKEN;
+async function ensureGSession(){
+  if(!isGoogle()||sessValid()||!gValid())return;
+  try{const r=await fetch('/api/conta?acao=google',{method:'POST',headers:{'Authorization':'Bearer '+GTOKEN}});if(r.ok){const j=await r.json();if(j.token)setUTok(USER,j.token,true)}}catch(e){}
 }
-const cloudToken=()=>isGoogle()?GTOKEN:getUTok(USER);
 function setSync(st){if(!USER)return;LS.set(SYNC+USER,{st,em:Date.now()});renderSync()}
 function renderSync(){const el=$('#p-sync');if(!el||!USER)return;
   if(!isCloud()){el.textContent='Esta conta ainda está salva só neste aparelho. Saia e entre de novo com internet para guardá-la na nuvem e usar em qualquer aparelho.';return}
   if(!isGoogle()&&!tokenValid()){el.textContent='Sua sessão na nuvem expirou. Saia e entre de novo com seu usuário e senha para continuar salvando seus dados.';return}
   const x=LS.get(SYNC+USER,null);
   el.textContent=!x?'Seus dados serão salvos na nuvem na próxima sincronização.':x.st==='ok'?`Seus dados estão salvos na nuvem e aparecem em qualquer aparelho em que você entrar. Última sincronização: ${new Date(x.em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}.`:'Há alterações ainda não enviadas para a nuvem. Elas serão enviadas na próxima vez que houver internet.'}
-async function api(method,body){
-  const r=await fetch('/api/conta',{method,headers:{'Authorization':'Bearer '+cloudToken(),'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+async function api(method,body,keepalive){
+  const r=await fetch('/api/conta',{method,keepalive:!!keepalive,headers:{'Authorization':'Bearer '+cloudToken(),'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
   if(!r.ok)throw new Error('http '+r.status);return r.json()}
 function schedulePush(){if(!isCloud())return;clearTimeout(pushT);pushT=setTimeout(pushNow,1500)}
-async function pushNow(){if(!isCloud())return;if(!tokenValid()){setSync('pendente');if(isGoogle())refreshToken();return}
-  const a=acct();try{await api('PUT',{updated:S.updated||Date.now(),profile:{name:a.name,role:a.role,other:a.other},S:{fav:S.fav,stats:S.stats,hist:S.hist,drug:S.drug}});setSync('ok')}catch(e){setSync('pendente')}}
+async function pushNow(keep){clearTimeout(pushT);pushT=null;if(!isCloud())return;if(!tokenValid()){setSync('pendente');if(isGoogle())refreshToken();return}
+  const a=acct();try{await api('PUT',{updated:S.updated||Date.now(),profile:{name:a.name,role:a.role,other:a.other},S:{fav:S.fav,stats:S.stats,hist:S.hist,drug:S.drug}},keep);setSync('ok')}catch(e){setSync('pendente')}}
 async function pullAndMerge(){
   if(!isCloud()||!tokenValid())return;
   let res;try{res=await api('GET')}catch(e){setSync('pendente');return}
@@ -672,12 +675,13 @@ async function onGoogle(r){
   GTOKEN=r.credential;SS.set(TK,GTOKEN);
   const u='g.'+p.sub;
   if(tokenWaiter){const w=tokenWaiter;tokenWaiter=null;w(true)}
-  if(USER===u){pushNow();return}
+  if(USER===u){await ensureGSession();pushNow();return}
   const all=accounts();
   if(!all[u])all[u]={name:p.name||p.email,role:'',other:'',google:true,email:p.email,pic:p.picture||'',created:Date.now()};
   else Object.assign(all[u],{email:p.email,pic:p.picture||all[u].pic});
   LS.set(AK,all);
   startSession(u,true);
+  await ensureGSession();
   toast('Buscando seus dados…');
   await pullAndMerge();
   if(!acct().role){renderProfile();show('perfil');window.scrollTo(0,0);toast('Bem-vindo! Conte o que você faz para completar o perfil.')}
@@ -696,6 +700,8 @@ function initGoogle(){
 }
 initGoogle();
 window.addEventListener('online',()=>{if(USER&&isCloud()&&LS.get(SYNC+USER,{}).st==='pendente')pushNow()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&USER&&(pushT||LS.get(SYNC+USER,{}).st==='pendente'))pushNow(true)});
+window.addEventListener('pagehide',()=>{if(USER&&pushT)pushNow(true)});
 
 /* ---------- boas-vindas, aviso e documentos ---------- */
 const AVISO_V='2026-11-30',AVK='enfbase.aviso';
@@ -772,7 +778,7 @@ resetDel();
 /* ---------- início ---------- */
 function proceed(){
   const u=LS.get(SK,null)||SS.get(SK);
-  if(u&&accounts()[u]){startSession(u,LS.get(SK,null)===u);if(!isGoogle()&&isCloud())pullAndMerge()}else showAuth();
+  if(u&&accounts()[u]){startSession(u,LS.get(SK,null)===u);if(isCloud()&&tokenValid())pullAndMerge()}else showAuth();
 }
 (function boot(){
   $('#welcome-body').innerHTML=WELCOME_HTML;

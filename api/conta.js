@@ -1,5 +1,6 @@
 // Contas e dados na nuvem do EnfBase.
-// - Contas Google: cada pedido traz o token de login do Google, conferido com o Google.
+// - Contas Google: o token de login do Google é conferido com o Google e trocado por uma sessão
+//   assinada do EnfBase (HMAC), válida por 90 dias.
 // - Contas com nome de usuário: o servidor confere a senha (guardada só como hash scrypt com salt)
 //   e devolve um token de sessão assinado (HMAC), válido por 90 dias.
 // Tudo fica num armazenamento privado (Vercel Blob).
@@ -20,6 +21,18 @@ function makeToken(user, ver) {
   const p = b64u(JSON.stringify({ u: user, v: ver, exp: Date.now() + TOKEN_DAYS * 864e5 }));
   const s = crypto.createHmac('sha256', signKey()).update(p).digest('base64url');
   return 'u1.' + p + '.' + s;
+}
+function makeGToken(sub) {
+  const p = b64u(JSON.stringify({ g: sub, exp: Date.now() + TOKEN_DAYS * 864e5 }));
+  return 'g1.' + p + '.' + crypto.createHmac('sha256', signKey()).update('g:' + p).digest('base64url');
+}
+function checkGToken(t) {
+  const m = /^g1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(t || '');
+  if (!m) return null;
+  const s = crypto.createHmac('sha256', signKey()).update('g:' + m[1]).digest();
+  const got = Buffer.from(m[2], 'base64url');
+  if (got.length !== s.length || !crypto.timingSafeEqual(got, s)) return null;
+  try { const p = JSON.parse(Buffer.from(m[1], 'base64url').toString('utf8')); return p.exp > Date.now() && typeof p.g === 'string' && p.g ? p : null; } catch (e) { return null; }
 }
 function checkToken(t) {
   const m = /^u1\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(t || '');
@@ -120,8 +133,18 @@ module.exports = async (req, res) => {
 
     const auth = req.headers.authorization || '';
     const tok = auth.startsWith('Bearer ') ? auth.slice(7) : '';
+    // login com Google: troca o token do Google (válido por 1 h) por uma sessão do EnfBase de 90 dias
+    if (req.method === 'POST' && acao === 'google') {
+      const g = await verifyGoogle(tok);
+      if (!g) return res.status(401).json({ erro: 'Login do Google inválido ou expirado. Entre de novo.' });
+      return res.status(200).json({ token: makeGToken(g.sub) });
+    }
     let id = null, local = null;
-    if (tok.startsWith('u1.')) {
+    if (tok.startsWith('g1.')) {
+      const p = checkGToken(tok);
+      if (!p) return res.status(401).json({ erro: 'Sessão expirada. Entre de novo com o Google.' });
+      id = p.g;
+    } else if (tok.startsWith('u1.')) {
       const p = checkToken(tok);
       if (p) { const rec = await readJson(authKey(p.u)); if (rec && (rec.ver || 1) === p.v) { id = 'u:' + p.u; local = p.u; } }
       if (!id) return res.status(401).json({ erro: 'Sessão expirada. Entre de novo com seu nome de usuário e senha.' });
