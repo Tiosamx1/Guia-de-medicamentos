@@ -8,7 +8,7 @@ Guia de bolso para estudo de enfermagem: 219 medicamentos hospitalares e de farm
 
 Autoria: **Thiago Moreira Chaves**, Estudante de Enfermagem, com o apoio do Claude (Anthropic).
 
-Site publicado: https://enfbase.vercel.app
+Site publicado: https://enfbase.com.br (o endereço antigo https://enfbase.vercel.app continua funcionando)
 
 > Material de estudo com doses usuais para adultos. Sempre confira a prescrição, a bula e o protocolo da sua instituição.
 
