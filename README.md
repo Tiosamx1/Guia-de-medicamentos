@@ -4,7 +4,7 @@ Conhecimento que fortalece a Enfermagem.
 
 ## Guia de Medicamentos
 
-Guia de bolso para estudo de enfermagem: 219 medicamentos hospitalares e de farmácia, em ordem alfabética, com diluição, reconstituição, posologia, efeitos adversos, indicações e cuidados de enfermagem. Inclui quiz com cerca de 1.200 perguntas, desempenho por matéria, favoritos, login com nome de usuário ou conta Google, aba Termos (glossário com pesquisa), aba Instrumentos e calculadoras (gotejamento, regra de três e drogas vasoativas em BIC).
+Guia de bolso para estudo de enfermagem: 249 medicamentos hospitalares e de farmácia, em ordem alfabética, com diluição, reconstituição, posologia, efeitos adversos, indicações e cuidados de enfermagem. Inclui quiz com cerca de 1.380 perguntas, desempenho por matéria, favoritos, login com nome de usuário ou conta Google, aba Termos (glossário com pesquisa), aba Instrumentos e calculadoras (gotejamento, regra de três e drogas vasoativas em BIC).
 
 Autoria: **Thiago Moreira Chaves**, Estudante de Enfermagem, com o apoio do Claude (Anthropic).
 
@@ -25,6 +25,7 @@ Site publicado: https://enfbase.com.br (o endereço antigo https://enfbase.verce
 | `data9.js` | Planilha completa de compatibilidade em Y (59 × 59), exibida em Guia → Compatibilidade em Y |
 | `data10.js` | Mais 30 medicamentos (letras Q, U e Z, entre outras), com vias, antídotos e perguntas |
 | `data11.js` | Mais 30 medicamentos (soros, cardiologia, psiquiatria, antibióticos, obstetrícia e outros) |
+| `data12.js` | Mais 30 medicamentos (Dorflex, Neosaldina, nimesulida, dabigatrana, tenecteplase, metilergometrina, carvão ativado, azul de metileno e outros) |
 | `glos1.js` a `glos6.js` | Aba Termos: glossário com cerca de 2.270 itens (1.650 termos técnicos), siglas, prefixos, sufixos e radicais, com pesquisa (definições escritas para o EnfBase) |
 | `instr.js` | Aba Instrumentos: cerca de 30 materiais com fotos reais do Wikimedia Commons (licenças livres, com crédito) e desenhos próprios em SVG, tabelas de cores e tamanhos (jelco, agulhas, escalpe, sondas), como usar e cuidados |
 | `sw.js`, `manifest.webmanifest`, `icon.svg` | Instalação como app e uso offline |

@@ -435,7 +435,7 @@ ae:['Cefaleia','Diarreia e náuseas','Hipomagnesemia no uso prolongado','Maior r
 cu:['Descartar se a solução mudar de cor.'],
 q:[['dil','Como reconstituir o omeprazol 40 mg IV?','Com o diluente próprio (10 mL) e aplicar lento em no mínimo 2,5 min','Com 1 mL de lidocaína','Com bicarbonato','Não precisa reconstituir','O pó deve ser reconstituído com o diluente que acompanha o frasco.'],
 ['pos','Na hemorragia digestiva alta, como o omeprazol costuma ser prescrito?','80 mg IV em bolus, depois 8 mg/h','10 mg VO 1x por semana','800 mg IV em bolus','1 mg/h por 1 hora','Esquema clássico de bolus seguido de infusão contínua.']]},
-{n:'Ondansetrona',a:'Zofran, Vonau',c:'Antiemético (antagonista 5-HT3)',g:'gi',u:'Náuseas e vômitos pós-operatórios e por quimioterapia',
+{n:'Ondansetrona',a:'Zofran, Vonau, Vonau Flash',k:'vonal vonaw',c:'Antiemético (antagonista 5-HT3)',g:'gi',u:'Náuseas e vômitos pós-operatórios e por quimioterapia',
 ind:['Náuseas e vômitos por quimioterapia','Náuseas e vômitos pós-operatórios'],
 apr:'Ampolas de 4 mg/2 mL e 8 mg/4 mL.',rec:'',
 dil:['IV lento em 2 a 5 min, sem diluir, ou','Diluir em 50 a 100 mL de SF ou SG 5% e infundir em 15 min.','Também IM.'],via:'IV, IM, VO',
