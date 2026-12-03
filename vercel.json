@@ -1,7 +1,70 @@
 {
   "redirects": [
-    { "source": "/:path*", "has": [{ "type": "host", "value": "enfbase.vercel.app" }], "destination": "https://enfbase.com.br/:path*", "permanent": true },
-    { "source": "/:path*", "has": [{ "type": "host", "value": "guia-de-medicamentos.vercel.app" }], "destination": "https://enfbase.com.br/:path*", "permanent": true },
-    { "source": "/:path*", "has": [{ "type": "host", "value": "guia-de-diluicoes.vercel.app" }], "destination": "https://enfbase.com.br/:path*", "permanent": true }
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "enfbase.vercel.app"
+        }
+      ],
+      "destination": "https://enfbase.com.br/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "enfbase.vercel.app"
+        }
+      ],
+      "destination": "https://enfbase.com.br/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "guia-de-medicamentos.vercel.app"
+        }
+      ],
+      "destination": "https://enfbase.com.br/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "guia-de-medicamentos.vercel.app"
+        }
+      ],
+      "destination": "https://enfbase.com.br/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "guia-de-diluicoes.vercel.app"
+        }
+      ],
+      "destination": "https://enfbase.com.br/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "guia-de-diluicoes.vercel.app"
+        }
+      ],
+      "destination": "https://enfbase.com.br/:path*",
+      "permanent": true
+    }
   ]
 }
